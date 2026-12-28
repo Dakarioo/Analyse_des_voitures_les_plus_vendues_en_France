@@ -1,3 +1,11 @@
+import {
+  ArrowDown,
+  ChartColumnIncreasing,
+  TrendingDown,
+  Database,
+  Trophy,
+  ArrowUpRight,
+} from 'lucide-react'
 import { Author } from '../components/Author'
 import { Plate } from '../components/Plate'
 import { engineering, intelligence, summary } from '../lib/content'
@@ -6,107 +14,131 @@ import { integer, list, percent, signedPercent } from '../lib/format'
 const { marche: market, modeles: models, recent } = summary
 const rivals = models.premiers.filter((item) => item.modele !== 'Renault Clio')
 
-const STEPS = [
-  {
-    name: 'Sources',
-    href: '#donnees',
-    text: `${engineering.fichiers_sources} fichiers publics, de trois producteurs`,
-  },
-  {
-    name: 'ETL',
-    href: '#donnees',
-    text: `Nettoyage, normalisation et ${engineering.controles.length} contrôles`,
-  },
-  {
-    name: 'Modèle analytique',
-    href: '#modele',
-    text: `${engineering.tables_gold} tables, organisées en étoile`,
-  },
-  {
-    name: 'Power BI',
-    href: '#power-bi',
-    text: `${intelligence.pages.length - 1} pages d'analyse, ${intelligence.mesures} mesures`,
-  },
-  { name: 'Résultats', href: '#resultats', text: 'Six constats, avec leurs réserves' },
-]
-
 export function Introduction() {
+  const year = summary.derniere_annee
+  const lines = Math.floor(engineering.lignes_lues / 1e6)
   return (
     <section id="introduction" className="intro" aria-labelledby="titre">
-      <div className="wrap">
-        <div className="hero">
-          <h1 id="titre">Quelles voitures dominent le marché français&nbsp;?</h1>
-          <div>
-            <p className="lead">
-              Une analyse des immatriculations de voitures particulières neuves en France, fondée
-              sur les données de l'Agence européenne pour l'environnement et du SDES, le service
-              statistique du ministère chargé des transports.
+      <div className="cover">
+        <div className="wrap">
+          <div className="cover-art">
+            <img
+              src={`${import.meta.env.BASE_URL}clio.webp`}
+              alt="Illustration d’une Renault Clio sur la route, modèle le plus souvent en tête du classement."
+              width="1536"
+              height="1024"
+              fetchPriority="high"
+            />
+          </div>
+          <div className="hero">
+            <p className="eyebrow">
+              Étude automobile{' '}
+              <span>
+                {summary.premiere_annee} – {recent.annee}
+              </span>
             </p>
-            <p className="byline">
-              Étude réalisée par <Author />. Données de {summary.premiere_annee} à {recent.annee}.
+            <h1 id="titre">
+              Quelles voitures <br />
+              dominent le <br />
+              <em>marché français&nbsp;?</em>
+            </h1>
+            <p className="lead">
+              Analyse des immatriculations de voitures neuves en France par modèle, marque,
+              motorisation et territoire.
             </p>
             <p className="actions">
               <a className="button" href="#resultats">
-                Découvrir les résultats
+                Explorer les résultats <ArrowDown size={18} aria-hidden />
               </a>
-              <a className="button button-plain" href="#methode">
-                Comprendre la méthode
+              <a className="button button-plain" href="#power-bi">
+                <ChartColumnIncreasing size={19} aria-hidden /> Rapport Power BI
               </a>
             </p>
+            <p className="byline">
+              Par <Author />
+            </p>
           </div>
-          <p className="hero-count">
-            <Plate band={String(summary.derniere_annee).slice(2)} size="large">
-              {integer(market.volume)}
-            </Plate>
-            <span>
-              voitures neuves immatriculées en {summary.derniere_annee}, total officiel du SDES
-            </span>
-          </p>
         </div>
+      </div>
+      <div className="wrap">
+        <dl className="metrics" aria-label="Chiffres clés">
+          <div>
+            <dt>
+              Immatriculations<small>Voitures neuves · {year} · SDES</small>
+            </dt>
+            <dd>
+              <Plate year={year}>{integer(market.volume)}</Plate>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              Marché en {year}
+              <small>Par rapport à 2019 · SDES</small>
+            </dt>
+            <dd className="decline">
+              <TrendingDown aria-hidden />
+              {signedPercent(market.variation_2019_pct)}
+            </dd>
+          </div>
+          <div>
+            <dt>
+              Années en tête pour la Clio
+              <small>AEE · {year} provisoire</small>
+            </dt>
+            <dd>
+              <Trophy aria-hidden />
+              {models.annees_en_tete} <span>sur</span> {models.premiers.length}
+            </dd>
+          </div>
+          <div>
+            <dt>
+              Lignes de données lues<small>ETL · France et Europe</small>
+            </dt>
+            <dd>
+              <Database aria-hidden />
+              {lines} M
+            </dd>
+          </div>
+        </dl>
 
         <div className="leaders">
-          <h2>Le modèle le plus immatriculé, année par année</h2>
+          <p className="eyebrow">Classement annuel</p>
+          <div className="leaders-title">
+            <h2>
+              La Clio en tête {models.annees_en_tete} années sur {models.premiers.length}
+            </h2>
+            <a href="#modeles">
+              Voir le top 10 <ArrowUpRight aria-hidden size={18} />
+            </a>
+          </div>
+          <p>
+            Seule la Peugeot 208 passe devant en {list(rivals.map((item) => item.annee))}. Chaque
+            colonne indique le premier modèle et sa part des immatriculations de l’année.
+          </p>
           <ol>
-            {models.premiers.map(({ annee, modele, part_pct }) => {
-              const clio = modele === 'Renault Clio'
-              return (
-                <li key={annee}>
-                  <span className="visually-hidden">
-                    {annee} : {modele}, {percent(part_pct)} des immatriculations
-                  </span>
-                  <span aria-hidden>
-                    <Plate band={String(annee).slice(2)} {...(clio ? {} : { tone: 'accent' })}>
-                      {modele.split(' ')[1]!}
-                    </Plate>
-                    <small>{percent(part_pct)}</small>
-                  </span>
-                </li>
-              )
-            })}
+            {models.premiers.map(({ annee, modele, part_pct }) => (
+              <li key={annee} className={modele === 'Renault Clio' ? undefined : 'rival'}>
+                <time>{annee}</time>
+                <b>
+                  <span className="visually-hidden">{modele.split(' ')[0]} </span>
+                  {modele.split(' ')[1]}
+                </b>
+                <span>{percent(part_pct)}</span>
+              </li>
+            ))}
           </ol>
           <p className="caption">
-            La Renault Clio mène {models.annees_en_tete} années sur {models.premiers.length}. La
-            Peugeot 208 passe devant en {list(rivals.map((item) => item.annee))}. Sous chaque
-            plaque, la part du modèle dans les immatriculations de l'année. Source : AEE, 2025
-            provisoire.
+            <b>Source</b> Agence européenne pour l’environnement (AEE). Données {year} provisoires,
+            générations d’un même modèle regroupées. <a href="#methode">Méthode et limites</a>
           </p>
         </div>
-
-        <div className="question">
-          <h2>La question</h2>
-          <p>
-            Comment les préférences des automobilistes français ont-elles évolué, et quels modèles
-            et constructeurs dominent le marché des voitures neuves&nbsp;?
-          </p>
-        </div>
-
         <div className="key-figures">
           <section aria-labelledby="chiffres-marche">
-            <h3 id="chiffres-marche">Le marché</h3>
+            <h3 id="chiffres-marche">Le marché en transition</h3>
             <dl>
               <div>
-                <dt>par rapport à 2019, dernière année avant la chute</dt>
-                <dd>{signedPercent(market.variation_2019_pct)}</dd>
+                <dt>des voitures neuves de {year} sont hybrides</dt>
+                <dd>{percent(summary.energies.hybrides_pct)}</dd>
               </div>
               <div>
                 <dt>
@@ -115,24 +147,19 @@ export function Introduction() {
                 </dt>
                 <dd>{signedPercent(recent.variation_pct)}</dd>
               </div>
-              <div>
-                <dt>des voitures neuves de {summary.derniere_annee} sont hybrides</dt>
-                <dd>{percent(summary.energies.hybrides_pct)}</dd>
-              </div>
             </dl>
+            <a href="#energies">
+              Comparer les motorisations <ArrowDown size={16} aria-hidden />
+            </a>
           </section>
           <section aria-labelledby="chiffres-projet">
-            <h3 id="chiffres-projet">Le travail sur les données</h3>
+            <h3 id="chiffres-projet">Les contrôles de qualité</h3>
             <dl>
               <div>
                 <dt>
-                  lignes lues dans des fichiers européens et français, toutes années confondues. Ce
-                  ne sont pas des voitures vendues en France
+                  contrôles sans échec critique avant publication des {engineering.tables_gold}{' '}
+                  tables Gold
                 </dt>
-                <dd>{Math.floor(engineering.lignes_lues / 1e6)} millions</dd>
-              </div>
-              <div>
-                <dt>contrôles de qualité, sans échec critique</dt>
                 <dd>{engineering.controles.length}</dd>
               </div>
               <div>
@@ -140,19 +167,11 @@ export function Introduction() {
                 <dd>{integer(intelligence.valeurs_controlees)}</dd>
               </div>
             </dl>
+            <a href="#donnees">
+              Parcourir le pipeline ETL <ArrowDown size={16} aria-hidden />
+            </a>
           </section>
         </div>
-
-        <nav className="steps" aria-label="Démarche de l'étude">
-          <ol>
-            {STEPS.map((step) => (
-              <li key={step.name}>
-                <a href={step.href}>{step.name}</a>
-                <span>{step.text}</span>
-              </li>
-            ))}
-          </ol>
-        </nav>
       </div>
     </section>
   )

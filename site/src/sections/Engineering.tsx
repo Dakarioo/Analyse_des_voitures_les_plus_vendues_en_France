@@ -1,3 +1,4 @@
+import { Chapter } from '../components/Plate'
 import { Check as Tick } from 'lucide-react'
 import { useState } from 'react'
 import { Code } from '../components/Code'
@@ -129,6 +130,7 @@ export function Engineering() {
   return (
     <section id="donnees" className="engineering" aria-labelledby="donnees-titre">
       <div className="wrap">
+        <Chapter number="02">Données et ETL</Chapter>
         <div className="section-head">
           <h2 id="donnees-titre">Des fichiers publics à des tables vérifiées</h2>
           <p>
@@ -138,7 +140,7 @@ export function Engineering() {
           </p>
         </div>
 
-        <h3>Le pipeline</h3>
+        <h3>Les étapes du pipeline ETL</h3>
         <p className="hint">Choisir une étape pour voir ce qu'elle fait.</p>
         <Pipeline />
 

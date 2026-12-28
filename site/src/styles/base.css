@@ -1,27 +1,3 @@
-/* Couleurs du rapport Power BI : docs/10_DESIGN_POWERBI.md */
-:root {
-  --ground: #f1f3f5;
-  --paper: #ffffff;
-  --ink: #23282e;
-  --ink-soft: #5b6470;
-  --night: #1b2f45;
-  --night-deep: #14243a;
-  --accent: #c8442b;
-  --accent-text: #b23a23; /* même teinte, assez foncée pour un petit texte sur fond gris */
-  --rule: #d9dde3;
-  --plate-blue: #2f66b0;
-  --on-night: #e9eef3;
-  --on-night-soft: #b7c3cf;
-  --night-rule: rgb(255 255 255 / 0.2);
-  --radius: 6px;
-  --gutter: clamp(20px, 4vw, 48px);
-  --section: clamp(72px, 9vw, 120px);
-  --text: 'Barlow', 'Segoe UI', system-ui, sans-serif;
-  --digits: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
-  --header: 60px;
-}
-
 *,
 *::before,
 *::after {
@@ -66,14 +42,8 @@ h2,
 h3,
 h4 {
   color: var(--night);
-  font-weight: 600;
+  font-weight: 700;
   text-wrap: balance;
-}
-
-h1 {
-  font-size: clamp(2.6rem, 6.4vw, 5.1rem);
-  line-height: 1.02;
-  letter-spacing: -0.028em;
 }
 
 h2 {
@@ -170,8 +140,10 @@ tbody th {
 }
 
 select {
-  padding: 7px 10px;
-  border: 1px solid #aeb7c2;
+  padding: 8px 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #8797af;
   border-radius: var(--radius);
   background: var(--paper);
   color: var(--ink);
@@ -184,7 +156,7 @@ main > section {
 }
 
 .wrap {
-  width: min(1280px, 100%);
+  width: min(var(--measure), 100%);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -223,157 +195,228 @@ main > section {
   overflow-x: auto;
 }
 
-/* Boutons */
+/* Actions */
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
-  border: 1.5px solid var(--night);
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 20px;
+  line-height: 1.35;
+  border: 1px solid var(--plate-blue);
   border-radius: var(--radius);
-  background: var(--night);
-  color: #fff;
-  font-weight: 500;
+  background: var(--plate-blue);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
   text-decoration: none;
   transition:
-    background-color 0.16s,
-    color 0.16s;
+    background-color 0.17s,
+    border-color 0.17s;
 }
-
 .button:hover {
-  background: var(--night-deep);
+  background: var(--plate-hover);
 }
-
 .button-plain {
-  background: transparent;
+  background: rgb(255 255 255 / 0.48);
+  border-color: #9aa8be;
   color: var(--night);
 }
-
 .button-plain:hover {
-  background: var(--paper);
+  background: white;
+  border-color: var(--night);
 }
-
 .button-light {
   background: #fff;
   border-color: #fff;
   color: var(--night);
 }
-
 .button-light:hover {
-  background: var(--ground);
+  background: var(--tint);
 }
-
 .button-outline {
   background: transparent;
-  border-color: rgb(255 255 255 / 0.55);
+  border-color: var(--on-night-soft);
 }
-
 .button-outline:hover {
-  background: rgb(255 255 255 / 0.1);
+  background: var(--night);
 }
 
-/* En-tête : même bandeau que le rapport Power BI, page active en blanc */
+/* Signature du dossier */
+.wordmark,
+.plate {
+  display: inline-flex;
+  align-items: stretch;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--night);
+  background: white;
+  border: 2px solid var(--night);
+  border-radius: 0.2em;
+  font: 700 1.65rem/1 var(--digits);
+  letter-spacing: 0.015em;
+}
+.wordmark {
+  align-items: center;
+  gap: 0.28em;
+  height: 1.45em;
+}
+.wordmark span,
+.wordmark i,
+.plate-country,
+.plate-year {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  color: white;
+  background: var(--plate-blue);
+}
+.wordmark span {
+  font-size: 0.53em;
+  width: 1.36em;
+  gap: 0.15em;
+}
+.wordmark span::before {
+  content: '';
+  width: 0.68em;
+  height: 0.68em;
+  border: 2px dotted #ffdd62;
+  border-radius: 50%;
+}
+.wordmark i {
+  width: 0.42em;
+  background: linear-gradient(to bottom, var(--plate-blue) 36%, white 36% 64%, var(--accent) 64%);
+}
 .header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--night);
-  color: #fff;
+  background: white;
+  box-shadow: 0 1px 0 rgb(16 35 63 / 0.12);
 }
-
 .header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  width: min(1376px, 100%);
+  gap: 32px;
   min-height: var(--header);
+  width: min(var(--measure), 100%);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-
+.header-name {
+  display: inline-flex;
+}
 .header a {
-  color: #fff;
   text-decoration: none;
 }
-
-.header :focus-visible {
-  outline-color: #fff;
+.header nav {
+  flex: 1;
 }
-
-.header-name {
-  font-weight: 600;
-  line-height: 1.2;
-}
-
 .header nav ul {
   display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
 }
-
+.header nav li:first-child,
+.header nav li:last-child {
+  margin-left: auto;
+}
 .header nav a {
-  display: block;
-  padding: 7px 14px;
-  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
+  min-height: var(--header);
 }
-
-.header nav a:hover {
-  background: rgb(255 255 255 / 0.12);
-}
-
+.header nav a:hover,
 .header nav a[aria-current] {
-  background: #fff;
+  color: var(--plate-blue);
+}
+.header nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--plate-blue);
+}
+.header nav li:last-child a,
+.header-toggle {
+  min-height: 40px;
+  padding: 6px 15px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: white;
   color: var(--night);
 }
-
+.header nav li:last-child a:hover {
+  background: var(--tint);
+}
 .header-toggle {
   display: none;
 }
-
-@media (max-width: 1080px) {
-  .header-name {
-    font-size: 0.98rem;
-    max-width: 15.5rem;
+@media (max-width: 1050px) {
+  .header-inner {
+    justify-content: space-between;
   }
-
   .header-toggle {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 12px;
-    border: 1px solid rgb(255 255 255 / 0.4);
-    border-radius: var(--radius);
-    background: none;
-    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 6px 10px;
   }
-
   .header nav {
     display: none;
     position: absolute;
     inset: 100% 0 auto;
-    padding: 8px var(--gutter) 20px;
-    background: var(--night);
-    border-top: 1px solid var(--night-rule);
-    box-shadow: 0 18px 30px rgb(20 36 58 / 0.3);
+    padding: 10px var(--gutter) 18px;
+    background: white;
+    box-shadow: 0 18px 30px rgb(20 36 58 / 0.17);
+    overflow-y: auto;
+    max-height: calc(100dvh - var(--header));
   }
-
   .header nav.is-open {
     display: block;
   }
-
   .header nav ul {
-    flex-direction: column;
+    display: block;
   }
-
   .header nav a {
-    padding: 12px 14px;
-    font-size: 1.1rem;
+    min-height: 46px;
+    padding-left: 14px;
+  }
+  .header nav a[aria-current]::after {
+    inset: 6px auto 6px 0;
+    width: 3px;
+    height: auto;
+  }
+  .header nav a[aria-current] {
+    background: var(--tint);
+  }
+  .wordmark {
+    font-size: 1.44rem;
   }
 }
 
+.footer-mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-block: 38px 24px;
+}
+.footer-mast a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
 /* Pied de page */
 .footer {
   background: var(--night-deep);
@@ -385,7 +428,11 @@ main > section {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 40px 56px;
-  padding-block: 56px 64px;
+  padding-block: 0 58px;
+}
+.footer-grid > div {
+  border-top: 1px solid var(--night-rule);
+  padding-top: 24px;
 }
 
 .footer h2,
@@ -400,7 +447,8 @@ main > section {
 
 .author {
   font-variant-ligatures: none;
-  letter-spacing: 0.01em;
+  font-kerning: none;
+  letter-spacing: 0.018em;
   white-space: nowrap;
 }
 

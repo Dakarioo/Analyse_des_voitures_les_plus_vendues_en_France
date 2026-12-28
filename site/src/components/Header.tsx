@@ -1,10 +1,11 @@
-import { Menu, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { Wordmark } from './Plate'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { useActiveSection } from '../lib/hooks'
 import { links } from '../lib/links'
 
 const SECTIONS = [
-  { id: 'introduction', label: 'Étude' },
+  { id: 'introduction', label: 'L’étude' },
   { id: 'resultats', label: 'Résultats' },
   { id: 'donnees', label: 'Données et ETL' },
   { id: 'power-bi', label: 'Power BI' },
@@ -13,12 +14,18 @@ const SECTIONS = [
 const IDS = SECTIONS.map((section) => section.id)
 
 export function Header() {
+  const toggle = useRef<HTMLButtonElement>(null)
   const active = useActiveSection(IDS)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
     if (!open) return
-    const close = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false)
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggle.current?.focus()
+      }
+    }
     window.addEventListener('keydown', close)
     return () => window.removeEventListener('keydown', close)
   }, [open])
@@ -26,12 +33,14 @@ export function Header() {
   return (
     <header className="header">
       <div className="header-inner">
-        <a className="header-name" href="#introduction">
-          Analyse des voitures les plus vendues en France
+        <a className="header-name" href="#introduction" onClick={() => setOpen(false)}>
+          <Wordmark />
+          <span className="visually-hidden">Analyse des voitures les plus vendues en France</span>
         </a>
         <button
           type="button"
           className="header-toggle"
+          ref={toggle}
           aria-expanded={open}
           aria-controls="navigation"
           onClick={() => setOpen(!open)}
@@ -54,7 +63,7 @@ export function Header() {
             ))}
             <li>
               <a href={links.repository} onClick={() => setOpen(false)}>
-                GitHub
+                GitHub <ArrowUpRight size={17} aria-hidden />
               </a>
             </li>
           </ul>

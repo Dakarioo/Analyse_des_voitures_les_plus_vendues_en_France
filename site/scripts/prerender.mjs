@@ -11,7 +11,11 @@ try {
   if (!template.includes(empty)) throw new Error('Point de montage introuvable dans index.html')
 
   const assets = await readdir(new URL('../dist/assets/', import.meta.url))
-  const preload = ['barlow-latin-400-normal', 'barlow-latin-600-normal']
+  const preload = [
+    'barlow-latin-400-normal',
+    'barlow-latin-700-normal',
+    'barlow-condensed-latin-700-normal',
+  ]
     .map((stem) => assets.find((name) => name.startsWith(stem) && name.endsWith('.woff2')))
     .map((name) => {
       if (!name) throw new Error('Police introuvable dans dist/assets')

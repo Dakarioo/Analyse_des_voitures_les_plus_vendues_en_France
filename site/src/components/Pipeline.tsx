@@ -1,3 +1,12 @@
+import {
+  Files,
+  Archive,
+  ListFilter,
+  ListChecks,
+  Database,
+  ChartColumnIncreasing,
+  type LucideIcon,
+} from 'lucide-react'
 import type { ReactNode } from 'react'
 import { engineering, intelligence } from '../lib/content'
 import { gigabytes, integer, megabytes } from '../lib/format'
@@ -8,6 +17,7 @@ const critical = engineering.controles.filter((check) => check.niveau === 'Criti
 
 const STAGES: {
   id: string
+  icon: LucideIcon
   name: string
   value: string
   unit: string
@@ -17,6 +27,7 @@ const STAGES: {
 }[] = [
   {
     id: 'sources',
+    icon: Files,
     name: 'Sources',
     value: '4',
     unit: 'jeux de données',
@@ -29,6 +40,7 @@ const STAGES: {
   },
   {
     id: 'bronze',
+    icon: Archive,
     name: 'Bronze',
     value: integer(engineering.fichiers_sources),
     unit: `fichiers d'origine, ${gigabytes(engineering.octets_sources)}`,
@@ -41,6 +53,7 @@ const STAGES: {
   },
   {
     id: 'silver',
+    icon: ListFilter,
     name: 'Silver',
     value: integer(engineering.lignes_retenues),
     unit: `lignes retenues sur ${integer(engineering.lignes_lues)} lues`,
@@ -54,6 +67,7 @@ const STAGES: {
   },
   {
     id: 'validation',
+    icon: ListChecks,
     name: 'Validation',
     value: integer(engineering.controles.length),
     unit: `contrôles, dont ${critical} critiques`,
@@ -67,6 +81,7 @@ const STAGES: {
   },
   {
     id: 'gold',
+    icon: Database,
     name: 'Gold',
     value: integer(engineering.tables_gold),
     unit: `tables, ${integer(engineering.lignes_gold)} lignes`,
@@ -80,6 +95,7 @@ const STAGES: {
   },
   {
     id: 'power-bi-etape',
+    icon: ChartColumnIncreasing,
     name: 'Power BI',
     value: integer(intelligence.mesures),
     unit: 'mesures DAX',
@@ -98,10 +114,13 @@ export function Pipeline() {
       label="Étapes du pipeline"
       className="pipeline"
       initial={2}
-      tabs={STAGES.map((stage) => ({
+      tabs={STAGES.map((stage, index) => ({
         id: stage.id,
         label: (
           <>
+            <span className="stage-id" aria-hidden>
+              <stage.icon size={21} /> 0{index + 1}
+            </span>
             <span className="stage-name">{stage.name}</span>
             <span className="stage-value">{stage.value}</span>
             <span className="stage-unit">{stage.unit}</span>

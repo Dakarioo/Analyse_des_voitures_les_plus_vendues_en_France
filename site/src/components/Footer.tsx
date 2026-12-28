@@ -1,3 +1,5 @@
+import { ArrowUp } from 'lucide-react'
+import { Wordmark } from './Plate'
 import { summary } from '../lib/content'
 import { day } from '../lib/format'
 import { links } from '../lib/links'
@@ -6,6 +8,12 @@ import { Author } from './Author'
 export function Footer() {
   return (
     <footer className="footer">
+      <div className="wrap footer-mast">
+        <Wordmark />
+        <a href="#introduction">
+          Haut de page <ArrowUp aria-hidden size={18} />
+        </a>
+      </div>
       <div className="wrap footer-grid">
         <div>
           <p className="footer-name">

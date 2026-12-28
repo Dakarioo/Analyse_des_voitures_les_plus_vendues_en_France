@@ -1,12 +1,12 @@
 import { scaleBand, scaleLinear } from 'd3-scale'
-import { line } from 'd3-shape'
+import { area, line } from 'd3-shape'
 import { summary } from '../lib/content'
 import { integer, millions, signedPercent } from '../lib/format'
 import { useWidth } from '../lib/hooks'
 import type { MarketSeries } from '../lib/series'
 import { ChartFrame } from './ChartFrame'
 import { CursorArea, TooltipRows, useCursor } from './cursor'
-import { ACCENT, DOWN, INK, UP } from './palette'
+import { ACCENT, DOWN, UP } from './palette'
 
 const TOP = 26
 const LEVEL = 250 // bas de la courbe
@@ -31,7 +31,11 @@ export function MarketChart({ data }: { data: MarketSeries }) {
   const path = line<number>()
     .x((_, i) => center(i))
     .y((value) => y(value))(volumes)
-  const wide = width > 560
+  const fill = area<number>()
+    .x((_, i) => center(i))
+    .y0(LEVEL)
+    .y1((value) => y(value))(volumes)
+  const wide = width > 640
   const split = years.indexOf(2020)
   const marked = [split - 1, years.length - 1] // les deux années comparées dans le texte
   const averages = [
@@ -80,6 +84,7 @@ export function MarketChart({ data }: { data: MarketSeries }) {
                   </text>
                 </g>
               ))}
+              <path d={fill ?? ''} fill="var(--plate-blue)" opacity={0.06} />
               {averages.map(({ from, to, value }) => (
                 <g key={from} className="average">
                   <line
@@ -106,7 +111,7 @@ export function MarketChart({ data }: { data: MarketSeries }) {
                   y2={BARS + 34}
                 />
               )}
-              <path className="line" d={path ?? ''} stroke={INK} />
+              <path className="line" d={path ?? ''} stroke="var(--plate-blue)" />
               {volumes.map((value, i) => (
                 <circle
                   key={years[i]}
@@ -114,7 +119,7 @@ export function MarketChart({ data }: { data: MarketSeries }) {
                   cx={center(i)}
                   cy={y(value)}
                   r={marked.includes(i) || cursor.index === i ? 6 : 3.5}
-                  fill={marked.includes(i) ? ACCENT : INK}
+                  fill={marked.includes(i) ? ACCENT : 'var(--plate-blue)'}
                 />
               ))}
               {marked.map((i) => (

@@ -1,3 +1,4 @@
+import { Chapter } from '../components/Plate'
 import { Deferred } from '../charts/ChartFrame'
 import { ScopeChart } from '../charts/ScopeChart'
 import { engineering, summary } from '../lib/content'
@@ -49,6 +50,7 @@ export function Methodology() {
   return (
     <section id="methode" className="method" aria-labelledby="methode-titre">
       <div className="wrap">
+        <Chapter number="04">Méthode et limites</Chapter>
         <div className="section-head">
           <h2 id="methode-titre">Ce que ces chiffres ne disent pas</h2>
           <p>
@@ -58,9 +60,14 @@ export function Methodology() {
         </div>
 
         <dl className="limits">
-          {LIMITS.map((limit) => (
+          {LIMITS.map((limit, index) => (
             <div key={limit.title}>
-              <dt>{limit.title}</dt>
+              <dt>
+                <span className="note-label">
+                  {index === 0 ? 'À savoir' : index === 1 ? 'Sources' : 'Limite'}
+                </span>
+                {limit.title}
+              </dt>
               <dd>{limit.text}</dd>
             </div>
           ))}

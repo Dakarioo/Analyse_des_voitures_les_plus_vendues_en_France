@@ -9,7 +9,7 @@ import { chromium } from '@playwright/test'
 const site =
   process.env.SITE_URL ??
   'https://dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France/'
-const folder = new URL('../../reports/captures_site/', import.meta.url)
+const folder = new URL('../../reports/captures_site/identite/', import.meta.url)
 await mkdir(folder, { recursive: true })
 
 const browser = await chromium.launch({ channel: 'chrome' })
@@ -41,18 +41,24 @@ await Promise.all([
   })(),
   (async () => {
     const page = await open(desktop)
-    await shoot(page, '.pipeline', '04_pipeline')
+    await shoot(page, '#donnees h3', '04_pipeline')
     await shoot(page, '#power-bi', '05_power_bi')
     await shoot(page, '#modele', '06_modele')
+    await shoot(page, '#power-bi h3', '10_galerie')
+    await shoot(page, '#marche', '11_marche')
+    await shoot(page, '#methode', '12_methode')
+    await shoot(page, '.footer', '13_pied_de_page')
   })(),
   (async () => {
     const page = await open({ viewport: { width: 768, height: 1024 } })
+    await shoot(page, '#introduction', '14_tablette_introduction')
     await shoot(page, '#constructeurs .finding-chart', '07_tablette')
   })(),
   (async () => {
     const page = await open({ viewport: { width: 390, height: 844 }, isMobile: true })
     await shoot(page, '#introduction', '08_telephone_introduction')
     await shoot(page, '#modeles .finding-chart', '09_telephone_classement')
+    await shoot(page, '#power-bi h3', '15_telephone_galerie')
   })(),
 ])
 await browser.close()

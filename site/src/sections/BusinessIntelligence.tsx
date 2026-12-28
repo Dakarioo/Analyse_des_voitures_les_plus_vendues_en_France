@@ -1,3 +1,4 @@
+import { Chapter } from '../components/Plate'
 import { Download, FolderDown } from 'lucide-react'
 import { Code } from '../components/Code'
 import { Gallery } from '../components/Gallery'
@@ -37,6 +38,7 @@ export function BusinessIntelligence() {
   return (
     <section id="power-bi" className="bi" aria-labelledby="power-bi-titre">
       <div className="wrap">
+        <Chapter number="03">Power BI</Chapter>
         <div className="section-head">
           <h2 id="power-bi-titre">Un rapport Power BI pour explorer le marché</h2>
           <p>
@@ -56,7 +58,7 @@ export function BusinessIntelligence() {
 
         <h3>Les pages du rapport</h3>
         <p className="hint">
-          Captures du fichier ouvert dans Power BI Desktop. Un clic les agrandit.
+          Choisissez une page puis ouvrez la capture pour la lire en taille réelle.
         </p>
         <Gallery />
 

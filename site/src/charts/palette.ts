@@ -1,10 +1,10 @@
 import type { AreaEnergy, EnergyKey } from '../lib/series'
 
 /** Couleurs du rapport Power BI (docs/10_DESIGN_POWERBI.md). Une catégorie garde la sienne. */
-export const INK = '#1b2f45'
-export const ACCENT = '#c8442b'
+export const INK = '#10233f'
+export const ACCENT = '#d33039'
 export const UP = '#1f7a5c'
-export const DOWN = '#b3372b'
+export const DOWN = '#b52230'
 
 export const ENERGY: Record<EnergyKey, string> = {
   essence: '#3e6fb0',

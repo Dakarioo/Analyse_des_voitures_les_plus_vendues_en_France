@@ -1,0 +1,32 @@
+:root {
+  --ground: #f3f5f8;
+  --paper: #fff;
+  --ink: #232e3c;
+  --ink-soft: #505e70;
+  --night: #10233f;
+  --night-deep: #091931;
+  --plate-blue: #1247ae;
+  --plate-hover: #083587;
+  --tint: #e9f0fc;
+  --accent: #d33039;
+  --accent-text: #b52230;
+  --warning: #fff2ef;
+  --positive: #1f7a5c;
+  --rule: #d5dce6;
+  --on-night: #edf2fb;
+  --on-night-soft: #c1ccdf;
+  --night-rule: rgb(255 255 255 / 0.22);
+  --radius: 6px;
+  --gutter: clamp(18px, 5.85vw, 88px);
+  --measure: 1440px;
+  --section: clamp(56px, 6vw, 92px);
+  --text: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --digits: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --header: 76px;
+}
+@media (max-width: 760px) {
+  :root {
+    --header: 62px;
+  }
+}

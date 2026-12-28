@@ -40,6 +40,7 @@ export function Gallery() {
   const [index, setIndex] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
   const page = PAGES[index]!
+  const counter = `0${index + 1} / 0${PAGES.length}`
   const go = (step: number) => setIndex((index + step + PAGES.length) % PAGES.length)
   const press = (event: KeyboardEvent) => {
     if (event.key === 'ArrowRight') go(1)
@@ -49,12 +50,14 @@ export function Gallery() {
   return (
     <div className="gallery">
       <figure>
-        <button
-          type="button"
-          className="gallery-open"
-          onClick={() => dialog.current?.showModal()}
-          aria-label={`Agrandir la capture : ${page.title}`}
-        >
+        <button type="button" className="gallery-open" onClick={() => dialog.current?.showModal()}>
+          <span className="gallery-caption">
+            <span>Power BI</span>
+            <b>{counter}</b>
+            <span className="gallery-action">
+              <Maximize2 aria-hidden size={16} /> Agrandir
+            </span>
+          </span>
           <img
             key={page.file}
             src={`${BASE}${page.file}-860.webp`}
@@ -64,12 +67,12 @@ export function Gallery() {
             height={810}
             loading="lazy"
             decoding="async"
-            alt={`Page « ${page.title} » du rapport Power BI. ${page.text}`}
+            alt={`la page « ${page.title} » du rapport`}
           />
-          <span>
-            <Maximize2 aria-hidden size={18} /> Agrandir
-          </span>
         </button>
+        <figcaption className="gallery-text" aria-live="polite">
+          {page.text}
+        </figcaption>
       </figure>
       <ol>
         {PAGES.map((item, i) => (
@@ -81,7 +84,6 @@ export function Gallery() {
           </li>
         ))}
       </ol>
-      <p className="gallery-text">{page.text}</p>
 
       {/* La fenêtre reçoit les flèches gauche et droite ; Échap la ferme. */}
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}

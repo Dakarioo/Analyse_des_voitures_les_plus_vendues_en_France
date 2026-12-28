@@ -175,3 +175,15 @@ test('la page est décrite pour les moteurs et le partage', async ({ page, reque
   for (const file of ['partage.png', 'favicon.svg'])
     expect((await request.get(new URL(file, page.url()).href)).status()).toBe(200)
 })
+
+test('la couverture date le total officiel et distingue les volumes de l’ETL', async ({ page }) => {
+  const metrics = page.locator('.metrics')
+  const plate = metrics.locator('.plate')
+  await expect(plate.locator('.plate-year')).toHaveText(String(resume.derniere_annee).slice(-2))
+  expect(simple(await plate.locator('.plate-text').innerText())).toBe(nombre(resume.marche.volume))
+  const labels = simple(await metrics.innerText())
+  expect(labels).toContain(variation(resume.marche.variation_2019_pct))
+  expect(labels).toContain(Math.floor(lire('src/data/etl.json').lignes_lues / 1e6) + ' M')
+  await expect(page.locator('.leaders li')).toHaveCount(resume.modeles.premiers.length)
+  await expect(page.locator('.byline .author')).toHaveText('Antonin CAVORY--DUPUIS')
+})

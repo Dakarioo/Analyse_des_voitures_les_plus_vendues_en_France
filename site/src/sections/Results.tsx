@@ -1,3 +1,4 @@
+import { Chapter } from '../components/Plate'
 import { BrandsChart } from '../charts/BrandsChart'
 import { BuyersChart } from '../charts/BuyersChart'
 import { Deferred } from '../charts/ChartFrame'
@@ -31,26 +32,31 @@ const rivalYears = models.premiers
 const FINDINGS = [
   {
     id: 'marche',
+    rubric: '01 · Marché',
     title: 'Le marché reste loin de son niveau de 2019',
     figure: signedPercent(market.variation_2019_pct),
   },
   {
     id: 'modeles',
+    rubric: '02 · Modèles',
     title: 'La Renault Clio domine presque sans interruption',
     figure: `${models.annees_en_tete} sur ${models.premiers.length}`,
   },
   {
     id: 'constructeurs',
+    rubric: '03 · Constructeurs',
     title: 'Dacia double sa part, Citroën perd la moitié de la sienne',
     figure: percent(brands.dacia.fin_pct),
   },
   {
     id: 'energies',
+    rubric: '04 · Motorisations',
     title: 'Une voiture neuve sur deux est hybride',
     figure: percent(energy.hybrides_pct),
   },
   {
     id: 'territoires',
+    rubric: '05 · Territoires',
     title: "L'électrique pèse trois fois plus en métropole qu'outre-mer",
     figure: percent(areas.metropole_pct),
   },
@@ -65,11 +71,12 @@ export function Results() {
   return (
     <section id="resultats" className="results" aria-labelledby="resultats-titre">
       <div className="wrap">
+        <Chapter number="01">Résultats</Chapter>
         <div className="section-head">
           <h2 id="resultats-titre">Ce que montrent les immatriculations</h2>
           <p>
-            Six constats, chacun avec son chiffre, son graphique et sa réserve. Les graphiques
-            répondent à la souris, au doigt et aux flèches du clavier.
+            Sélectionnez un constat pour rejoindre son graphique. Explorez les valeurs à la souris,
+            au doigt ou avec les flèches du clavier.
           </p>
         </div>
         <ol className="findings-index">
@@ -206,6 +213,7 @@ export function Results() {
         </Finding>
 
         <div id="recent" className="recent">
+          <p className="kicker">Constat 06 · Actualité</p>
           <h3>{FINDINGS[5].title}</h3>
           <div className="recent-grid">
             <Finding

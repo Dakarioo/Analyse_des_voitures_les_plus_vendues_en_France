@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 export function Finding({
   id,
   title,
+  rubric,
   figure,
   label,
   period,
@@ -16,6 +17,7 @@ export function Finding({
 }: {
   id: string
   title: string
+  rubric?: string
   figure: string
   label: string
   period: string
@@ -33,7 +35,10 @@ export function Finding({
       aria-labelledby={`${id}-t`}
     >
       <div className="finding-text">
-        <Heading id={`${id}-t`}>{title}</Heading>
+        <div>
+          {rubric && <p className="kicker">Constat {rubric}</p>}
+          <Heading id={`${id}-t`}>{title}</Heading>
+        </div>
         <p className="figure">
           <strong>{figure}</strong> <span>{label}</span>
         </p>
