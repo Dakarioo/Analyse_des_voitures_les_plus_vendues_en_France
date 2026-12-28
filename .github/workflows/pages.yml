@@ -1,0 +1,94 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "data/exports/powerbi/**"
+      - "powerbi/exports/captures/**"
+      - ".github/workflows/pages.yml"
+  pull_request:
+    paths: ["site/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+  construire:
+    name: Construire et tester
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      script: ${{ steps.entree.outputs.script }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Analyse statique et format
+        run: npm run lint
+      - name: Types et compilation
+        run: npm run build
+      - name: Tests dans Chrome
+        run: npm test
+      - name: Repérer le fichier publié
+        id: entree
+        run: echo "script=$(basename dist/assets/index-*.js)" >> "$GITHUB_OUTPUT"
+      - name: Conserver les captures d'échec
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: echecs
+          path: site/test-results
+          if-no-files-found: ignore
+      - name: Préparer la publication
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/dist
+
+  publier:
+    name: Publier
+    if: github.ref == 'refs/heads/main'
+    needs: construire
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verifier:
+    name: Contrôler le site public
+    needs: [construire, publier]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Vérifier la version en ligne et ses ressources
+        run: node scripts/verifier.mjs "$SCRIPT"
+        env:
+          SCRIPT: ${{ needs.construire.outputs.script }}
