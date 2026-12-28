@@ -1,0 +1,405 @@
+regle,marque,motif,annee_min,annee_max,modele,note
+RENAULT-01,Renault,^MEGANE E-TECH ELECTRIC,,,Mégane E-Tech Electric,Véhicule distinct vendu sous une désignation propre
+RENAULT-02,Renault,^SCENIC E-TECH ELECTRIC,,,Scénic E-Tech Electric,Véhicule distinct vendu sous une désignation propre
+RENAULT-03,Renault,^5 E-TECH,,,Renault 5 E-Tech Electric,
+RENAULT-04,Renault,^4 E-TECH,,,Renault 4 E-Tech Electric,
+RENAULT-05,Renault,^(GRAND |MEGANE )?(GRAND )?SCENIC\b,,,Scénic,Déclaré MEGANE SCENIC ou SCENIC selon les années ; la source ne sépare les générations d'aucune autre gamme
+RENAULT-06,Renault,^(GRAND )?ESPACE\b,,,Espace,Carrosserie ou version longue de la même gamme
+RENAULT-07,Renault,^(GRAND )?MODUS\b,,,Modus,Carrosserie ou version longue de la même gamme
+RENAULT-08,Renault,^ZOE\b,,,ZOE,
+RENAULT-09,Renault,^CLIO\b,,,Clio,
+RENAULT-10,Renault,^CAPTUR\b,,,Captur,
+RENAULT-11,Renault,^MEGANE\b,,,Mégane,
+RENAULT-12,Renault,^TWINGO\b,,,Twingo,
+RENAULT-13,Renault,^KADJAR\b,,,Kadjar,
+RENAULT-14,Renault,^KANGOO\b,,,Kangoo,
+RENAULT-15,Renault,^LAGUNA\b,,,Laguna,
+RENAULT-16,Renault,^AUSTRAL\b,,,Austral,
+RENAULT-17,Renault,^TRAFIC\b,,,Trafic,
+RENAULT-18,Renault,^ARKANA\b,,,Arkana,
+RENAULT-19,Renault,^TALISMAN\b,,,Talisman,
+RENAULT-20,Renault,^KOLEOS\b,,,Koleos,
+RENAULT-21,Renault,^SYMBIOZ\b,,,Symbioz,
+RENAULT-22,Renault,^RAFALE\b,,,Rafale,
+RENAULT-23,Renault,^LATITUDE\b,,,Latitude,
+RENAULT-24,Renault,^FLUENCE\b,,,Fluence,
+RENAULT-25,Renault,^WIND\b,,,Wind,
+RENAULT-26,Renault,^MASTER\b,,,Master,
+PEUGEOT-01,Peugeot,^(E-?)?(208|308|408|508|2008|3008|5008)\b,,,\2,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+PEUGEOT-02,Peugeot,^206\+,,,206+,
+PEUGEOT-03,Peugeot,^(E-?)?RIFTER\b,,,Rifter,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+PEUGEOT-04,Peugeot,^(E-?)?(EXPERT )?TRAVELLER\b,,,Traveller,Déclaré EXPERT TRAVELLER ou TRAVELLER selon les années
+PEUGEOT-05,Peugeot,^(E-?)?EXPERT\b,,,Expert,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+PEUGEOT-06,Peugeot,^(E-?)?PARTNER\b,,,Partner,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+PEUGEOT-07,Peugeot,^I-?ON\b,,,iOn,
+CITROEN-01,Citroën,^(E-)?C3 AIRCROSS\b,,,C3 Aircross,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+CITROEN-02,Citroën,^C3 PICASSO\b,,,C3 Picasso,
+CITROEN-03,Citroën,^C3 PLURIEL\b,,,C3 Pluriel,
+CITROEN-04,Citroën,^(E-)?C3\b,,,C3,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+CITROEN-05,Citroën,^C4X\b,,,C4 X,
+CITROEN-06,Citroën,^C4 AIRCROSS\b,,,C4 Aircross,
+CITROEN-07,Citroën,^C4 CACTUS\b,,,C4 Cactus,
+CITROEN-08,Citroën,^(GRAND )?C4 (GRAND )?(PICASSO|SPACE ?TOURER)\b,,,C4 Picasso / SpaceTourer,C4 Picasso rebaptisé C4 SpaceTourer en 2018
+CITROEN-09,Citroën,^(E-)?C4 X\b,,,C4 X,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+CITROEN-10,Citroën,^(E-)?C4\b,,,C4,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+CITROEN-11,Citroën,^(E-)?C5 AIRCROSS\b,,,C5 Aircross,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+CITROEN-12,Citroën,^C5 X\b,,,C5 X,
+CITROEN-13,Citroën,^C5\b,,,C5,
+CITROEN-14,Citroën,^(E-)?BERLINGO\b,,,Berlingo,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+CITROEN-15,Citroën,^(E-)?(JUMPY )?SPACE ?TOURER\b,,,SpaceTourer,Déclaré JUMPY SPACE TOURER ou SPACETOURER selon les années
+CITROEN-16,Citroën,^(E-)?JUMPY\b,,,Jumpy,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+CITROEN-17,Citroën,^DS ?3\b,,,DS3,Vendue sous la marque Citroën jusqu'en 2015 ; la suite est sous la marque DS
+CITROEN-18,Citroën,^DS ?4\b,,,DS4,Vendue sous la marque Citroën jusqu'en 2015 ; la suite est sous la marque DS
+CITROEN-19,Citroën,^DS ?5\b,,,DS5,Vendue sous la marque Citroën jusqu'en 2015 ; la suite est sous la marque DS
+CITROEN-20,Citroën,^XSARA PICASSO\b,,,Xsara Picasso,
+CITROEN-21,Citroën,^C-ELYSEE\b,,,C-Élysée,
+CITROEN-22,Citroën,^C-ZERO\b,,,C-Zéro,
+CITROEN-23,Citroën,^C-CROSSER\b,,,C-Crosser,
+CITROEN-24,Citroën,^E-MEHARI\b,,,E-Méhari,
+CITROEN-25,Citroën,^C1\b,,,C1,
+CITROEN-26,Citroën,^C2\b,,,C2,
+CITROEN-27,Citroën,^C6\b,,,C6,
+CITROEN-28,Citroën,^C8\b,,,C8,
+CITROEN-29,Citroën,^NEMO\b,,,Nemo,
+CITROEN-30,Citroën,^JUMPER\b,,,Jumper,
+DS-01,DS,^(DS ?)?3 CROSSBACK\b,,,DS 3 Crossback,Rebaptisé DS 3 à partir de 2022 ; véhicule distinct de la citadine DS 3
+DS-02,DS,^(DS ?)?3\b,2020,,DS 3 Crossback,"Libellé DS 3 après 2019 : le SUV rebaptisé, la citadine n'étant plus vendue"
+DS-03,DS,^(DS ?)?3\b,,,DS 3,
+DS-04,DS,^(DS ?)?4\b,,,DS 4,
+DS-05,DS,^(DS ?)?5\b,,,DS 5,
+DS-06,DS,^(DS ?)?7\b,,,DS 7,DS 7 Crossback rebaptisé DS 7 en 2022
+DS-07,DS,^(DS ?)?9\b,,,DS 9,
+DS-08,DS,^N ?4\b,,,N°4,
+DS-09,DS,^N ?8\b,,,N°8,
+VOLKSWAG-01,Volkswagen,^ID\.? ?BUZZ\b,,,ID. Buzz,
+VOLKSWAG-02,Volkswagen,^ID\.? ?(\d)\b,,,ID.\1,Puissance et finition retirées du libellé
+VOLKSWAG-03,Volkswagen,^GOLF SPORTSVAN\b,,,Golf Sportsvan,Véhicule distinct vendu sous une désignation propre
+VOLKSWAG-04,Volkswagen,^GOLF PLUS\b,,,Golf Plus,Véhicule distinct vendu sous une désignation propre
+VOLKSWAG-05,Volkswagen,^(PASSAT )?CC\b,,,Passat CC,Passat CC rebaptisée CC en 2012
+VOLKSWAG-06,Volkswagen,^NEW BEETLE\b,,,New Beetle,
+VOLKSWAG-07,Volkswagen,^UP\b,,,up!,
+VOLKSWAG-08,Volkswagen,^T-ROC\b,,,T-Roc,
+VOLKSWAG-09,Volkswagen,^T-CROSS\b,,,T-Cross,
+VOLKSWAG-10,Volkswagen,^TIGUAN\b,,,Tiguan,Carrosserie ou version longue de la même gamme
+VOLKSWAG-11,Volkswagen,^POLO\b,,,Polo,
+VOLKSWAG-12,Volkswagen,^GOLF\b,,,Golf,
+VOLKSWAG-13,Volkswagen,^TOURAN\b,,,Touran,
+VOLKSWAG-14,Volkswagen,^PASSAT\b,,,Passat,
+VOLKSWAG-15,Volkswagen,^TAIGO\b,,,Taigo,
+VOLKSWAG-16,Volkswagen,^BEETLE\b,,,Beetle,
+VOLKSWAG-17,Volkswagen,^CADDY\b,,,Caddy,
+VOLKSWAG-18,Volkswagen,^SHARAN\b,,,Sharan,
+VOLKSWAG-19,Volkswagen,^SCIROCCO\b,,,Scirocco,
+VOLKSWAG-20,Volkswagen,^TOUAREG\b,,,Touareg,
+VOLKSWAG-21,Volkswagen,^ARTEON\b,,,Arteon,
+VOLKSWAG-22,Volkswagen,^KOMBI\b,,,Kombi,
+VOLKSWAG-23,Volkswagen,^MULTIVAN\b,,,Multivan,
+VOLKSWAG-24,Volkswagen,^JETTA\b,,,Jetta,
+VOLKSWAG-25,Volkswagen,^EOS\b,,,Eos,
+VOLKSWAG-26,Volkswagen,^CARAVELLE\b,,,Caravelle,
+VOLKSWAG-27,Volkswagen,^FOX\b,,,Fox,
+VOLKSWAG-28,Volkswagen,^TAYRON\b,,,Tayron,
+VOLKSWAG-29,Volkswagen,^CALIFORNIA\b,,,California,
+VOLKSWAG-30,Volkswagen,^TRANSPORTER\b,,,Transporter,
+DACIA-01,Dacia,^SANDERO\b,,,Sandero,
+DACIA-02,Dacia,^DUSTER\b,,,Duster,
+DACIA-03,Dacia,^LOGAN\b,,,Logan,
+DACIA-04,Dacia,^LODGY\b,,,Lodgy,
+DACIA-05,Dacia,^JOGGER\b,,,Jogger,
+DACIA-06,Dacia,^SPRING\b,,,Spring,
+DACIA-07,Dacia,^DOKKER\b,,,Dokker,
+DACIA-08,Dacia,^BIGSTER\b,,,Bigster,
+TOYOTA-01,Toyota,^GR YARIS\b,,,GR Yaris,Véhicule distinct vendu sous une désignation propre
+TOYOTA-02,Toyota,^YARIS CROSS\b,,,Yaris Cross,Véhicule distinct vendu sous une désignation propre
+TOYOTA-03,Toyota,^YARIS\b,,,Yaris,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+TOYOTA-04,Toyota,^AYGO X\b,,,Aygo X,Véhicule distinct vendu sous une désignation propre
+TOYOTA-05,Toyota,^AYGO\b,,,Aygo,
+TOYOTA-06,Toyota,^C-HR\b,,,C-HR,
+TOYOTA-07,Toyota,^(GR )?COROLLA\b,,,Corolla,
+TOYOTA-08,Toyota,^RAV ?4\b,,,RAV4,
+TOYOTA-09,Toyota,^VERSO[- ]S\b,,,Verso-S,Véhicule distinct vendu sous une désignation propre
+TOYOTA-10,Toyota,^PRIUS ?(PLUS\b|\+),,,Prius+,Véhicule distinct vendu sous une désignation propre
+TOYOTA-11,Toyota,^PRIUS\b,,,Prius,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+TOYOTA-12,Toyota,^PROACE CITY\b,,,Proace City,Véhicule distinct vendu sous une désignation propre
+TOYOTA-13,Toyota,^IQ\b,,,iQ,
+TOYOTA-14,Toyota,^BZ4X\b,,,bZ4X,
+TOYOTA-15,Toyota,^(GT ?)?86\b,,,GT86,
+TOYOTA-16,Toyota,^GR ?86\b,,,GR86,Véhicule distinct vendu sous une désignation propre
+TOYOTA-17,Toyota,^AURIS\b,,,Auris,
+TOYOTA-18,Toyota,^VERSO\b,,,Verso,
+TOYOTA-19,Toyota,^AVENSIS\b,,,Avensis,
+TOYOTA-20,Toyota,^PROACE\b,,,Proace,
+TOYOTA-21,Toyota,^LAND CRUISER\b,,,Land Cruiser,
+TOYOTA-22,Toyota,^CAMRY\b,,,Camry,
+TOYOTA-23,Toyota,^URBAN CRUISER\b,,,Urban Cruiser,
+TOYOTA-24,Toyota,^MIRAI\b,,,Mirai,
+TOYOTA-25,Toyota,^HIGHLANDER\b,,,Highlander,
+FORD-01,Ford,^KA ?\+,,,Ka+,Véhicule distinct vendu sous une désignation propre
+FORD-02,Ford,^KA\b,,,Ka,
+FORD-03,Ford,^(GRAND )?C-MAX\b,,,C-Max,Carrosserie ou version longue de la même gamme
+FORD-04,Ford,^B-MAX\b,,,B-Max,
+FORD-05,Ford,^S-MAX\b,,,S-Max,
+FORD-06,Ford,^ECOSPORT\b,,,EcoSport,
+FORD-07,Ford,^MUSTANG MACH-E\b,,,Mustang Mach-E,Véhicule distinct vendu sous une désignation propre
+FORD-08,Ford,^FIESTA\b,,,Fiesta,
+FORD-09,Ford,^KUGA\b,,,Kuga,
+FORD-10,Ford,^FOCUS\b,,,Focus,
+FORD-11,Ford,^PUMA\b,,,Puma,
+FORD-12,Ford,^MONDEO\b,,,Mondeo,
+FORD-13,Ford,^GALAXY\b,,,Galaxy,
+FORD-14,Ford,^TOURNEO COURIER\b,,,Tourneo Courier,
+FORD-15,Ford,^TOURNEO CUSTOM\b,,,Tourneo Custom,
+FORD-16,Ford,^TOURNEO CONNECT\b,,,Tourneo Connect,
+FORD-17,Ford,^TOURNEO\b,,,Tourneo,
+FORD-18,Ford,^TRANSIT CUSTOM\b,,,Transit Custom,
+FORD-19,Ford,^TRANSIT COURIER\b,,,Transit Courier,
+FORD-20,Ford,^TRANSIT\b,,,Transit,
+FORD-21,Ford,^FUSION\b,,,Fusion,
+FORD-22,Ford,^MUSTANG\b,,,Mustang,
+FORD-23,Ford,^EXPLORER\b,,,Explorer,
+FORD-24,Ford,^EDGE\b,,,Edge,
+FORD-25,Ford,^CAPRI\b,,,Capri,
+OPEL-01,Opel,^CROSSLAND\b,,,Crossland,Crossland X rebaptisé Crossland en 2021
+OPEL-02,Opel,^GRANDLAND\b,,,Grandland,Grandland X rebaptisé Grandland en 2021
+OPEL-03,Opel,^MOKKA\b,,,Mokka,"Mokka, Mokka X et Mokka-e"
+OPEL-04,Opel,^ZAFIRA TOURER\b,,,Zafira Tourer,Véhicule distinct vendu sous une désignation propre
+OPEL-05,Opel,^ZAFIRA(-E)? LIFE\b,,,Zafira Life,Véhicule distinct vendu sous une désignation propre
+OPEL-06,Opel,^COMBO(-E)? LIFE\b,,,Combo Life,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+OPEL-07,Opel,^CORSA\b,,,Corsa,
+OPEL-08,Opel,^ASTRA\b,,,Astra,
+OPEL-09,Opel,^MERIVA\b,,,Meriva,
+OPEL-10,Opel,^INSIGNIA\b,,,Insignia,
+OPEL-11,Opel,^ZAFIRA\b,,,Zafira,
+OPEL-12,Opel,^ADAM\b,,,Adam,
+OPEL-13,Opel,^KARL\b,,,Karl,
+OPEL-14,Opel,^AGILA\b,,,Agila,
+OPEL-15,Opel,^VIVARO\b,,,Vivaro,
+OPEL-16,Opel,^FRONTERA\b,,,Frontera,
+OPEL-17,Opel,^ANTARA\b,,,Antara,
+OPEL-18,Opel,^CASCADA\b,,,Cascada,
+OPEL-19,Opel,^COMBO\b,,,Combo,
+OPEL-20,Opel,^AMPERA\b,,,Ampera,
+NISSAN-01,Nissan,^X-TRAIL\b,,,X-Trail,
+NISSAN-02,Nissan,^(E-)?NV ?200\b,,,NV200,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+NISSAN-03,Nissan,^(E-)?NV ?300\b,,,NV300,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+NISSAN-04,Nissan,^QASHQAI\b,,,Qashqai,
+NISSAN-05,Nissan,^JUKE\b,,,Juke,
+NISSAN-06,Nissan,^MICRA\b,,,Micra,
+NISSAN-07,Nissan,^LEAF\b,,,Leaf,
+NISSAN-08,Nissan,^NOTE\b,,,Note,
+NISSAN-09,Nissan,^PULSAR\b,,,Pulsar,
+NISSAN-10,Nissan,^PIXO\b,,,Pixo,
+NISSAN-11,Nissan,^PRIMASTAR\b,,,Primastar,
+NISSAN-12,Nissan,^ARIYA\b,,,Ariya,
+NISSAN-13,Nissan,^PATHFINDER\b,,,Pathfinder,
+NISSAN-14,Nissan,^CUBE\b,,,Cube,
+NISSAN-15,Nissan,^MURANO\b,,,Murano,
+NISSAN-16,Nissan,^TOWNSTAR\b,,,Townstar,
+FIAT-01,Fiat,^500X\b,,,500X,
+FIAT-02,Fiat,^500L\b,,,500L,
+FIAT-03,Fiat,^500[CE]?\b,,,500,"Berline, cabriolet et version électrique"
+FIAT-04,Fiat,^600E?\b,,,600,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+FIAT-05,Fiat,^(GRANDE )?PUNTO\b,,,Punto,"Grande Punto, Punto Evo et Punto"
+FIAT-06,Fiat,^E?-?DOBL,,,Doblò,Accent parfois mal encodé dans la source
+FIAT-07,Fiat,^124 SPIDER\b,,,124 Spider,
+FIAT-08,Fiat,^PANDA\b,,,Panda,
+FIAT-09,Fiat,^TIPO\b,,,Tipo,
+FIAT-10,Fiat,^FREEMONT\b,,,Freemont,
+FIAT-11,Fiat,^FIORINO\b,,,Fiorino,
+FIAT-12,Fiat,^BRAVO\b,,,Bravo,
+FIAT-13,Fiat,^TALENTO\b,,,Talento,
+FIAT-14,Fiat,^SCUDO\b,,,Scudo,
+FIAT-15,Fiat,^SEDICI\b,,,Sedici,
+FIAT-16,Fiat,^QUBO\b,,,Qubo,
+FIAT-17,Fiat,^DUCATO\b,,,Ducato,
+FIAT-18,Fiat,^CROMA\b,,,Croma,
+FIAT-19,Fiat,^ULYSSE\b,,,Ulysse,
+ABARTH-01,Abarth,^(ABARTH )?500[CE]?\b,,,Abarth 500,
+ABARTH-02,Abarth,^(ABARTH )?600E?\b,,,Abarth 600,
+ABARTH-03,Abarth,^(ABARTH )?124\b,,,Abarth 124 Spider,
+ABARTH-04,Abarth,PUNTO,,,Abarth Punto,
+KIA-01,Kia,^CEE'?D\b,,,Ceed,Cee'd rebaptisée Ceed en 2018
+KIA-02,Kia,^XCEED\b,,,XCeed,Véhicule distinct vendu sous une désignation propre
+KIA-03,Kia,^PRO[- _]?CEE'?D\b,,,ProCeed,Véhicule distinct vendu sous une désignation propre
+KIA-04,Kia,^(E-?)?NIRO\b,,,Niro,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+KIA-05,Kia,^(E-?)?SOUL\b,,,Soul,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+KIA-06,Kia,^RIO\b,,,Rio,
+KIA-07,Kia,^SPORTAGE\b,,,Sportage,
+KIA-08,Kia,^PICANTO\b,,,Picanto,
+KIA-09,Kia,^STONIC\b,,,Stonic,
+KIA-10,Kia,^VENGA\b,,,Venga,
+KIA-11,Kia,^CARENS\b,,,Carens,
+KIA-12,Kia,^SORENTO\b,,,Sorento,
+KIA-13,Kia,^OPTIMA\b,,,Optima,
+KIA-14,Kia,^STINGER\b,,,Stinger,
+HYUNDAI-01,Hyundai,^I ?(10|20|30|40)\b,,,i\1,Écrit I20 ou I 20 selon les années
+HYUNDAI-02,Hyundai,^IX ?(20|35|55)\b,,,ix\1,
+HYUNDAI-03,Hyundai,^IONIQ ?([569])\b,,,Ioniq \1,Véhicule distinct vendu sous une désignation propre
+HYUNDAI-04,Hyundai,^IONIQ\b,,,Ioniq,
+HYUNDAI-05,Hyundai,^SANTA ?FE\b,,,Santa Fe,
+HYUNDAI-06,Hyundai,^TUCSON\b,,,Tucson,Déclaré TUCSON IX35 en 2023 et 2024
+HYUNDAI-07,Hyundai,^KONA\b,,,Kona,Déclaré KONA KAUAI en 2023 et 2024
+SKODA-01,Skoda,^FABIA\b,,,Fabia,
+SKODA-02,Skoda,^OCTAVIA\b,,,Octavia,
+SKODA-03,Skoda,^KAMIQ\b,,,Kamiq,
+SKODA-04,Skoda,^SUPERB\b,,,Superb,
+SKODA-05,Skoda,^KAROQ\b,,,Karoq,
+SKODA-06,Skoda,^KODIAQ\b,,,Kodiaq,
+SKODA-07,Skoda,^YETI\b,,,Yeti,
+SKODA-08,Skoda,^SCALA\b,,,Scala,
+SKODA-09,Skoda,^CITIGO\b,,,Citigo,
+SKODA-10,Skoda,^RAPID\b,,,Rapid,
+SKODA-11,Skoda,^ENYAQ\b,,,Enyaq,
+SKODA-12,Skoda,^ROOMSTER\b,,,Roomster,
+SKODA-13,Skoda,^ELROQ\b,,,Elroq,
+SEAT-01,Seat,^IBIZA\b,,,Ibiza,
+SEAT-02,Seat,^ARONA\b,,,Arona,
+SEAT-03,Seat,^LEON\b,,,Leon,
+SEAT-04,Seat,^ATECA\b,,,Ateca,
+SEAT-05,Seat,^ALTEA\b,,,Altea,
+SEAT-06,Seat,^ALHAMBRA\b,,,Alhambra,
+SEAT-07,Seat,^MII\b,,,Mii,
+SEAT-08,Seat,^TARRACO\b,,,Tarraco,
+SEAT-09,Seat,^EXEO\b,,,Exeo,
+SEAT-10,Seat,^TOLEDO\b,,,Toledo,
+CUPRA-01,Cupra,^FORMENTOR\b,,,Formentor,
+CUPRA-02,Cupra,^LEON\b,,,Leon,
+CUPRA-03,Cupra,^BORN\b,,,Born,
+CUPRA-04,Cupra,^TERRAMAR\b,,,Terramar,
+CUPRA-05,Cupra,^TAVASCAN\b,,,Tavascan,
+CUPRA-06,Cupra,^ATECA\b,,,Ateca,
+SUZUKI-01,Suzuki,^SX4\b,,,SX4 / S-Cross,Le libellé SX4 désigne la SX4 puis le S-Cross : la source ne permet pas de les séparer
+SUZUKI-02,Suzuki,^S-CROSS\b,,,SX4 / S-Cross,Le libellé SX4 désigne la SX4 puis le S-Cross : la source ne permet pas de les séparer
+SUZUKI-03,Suzuki,^GRAND VITARA\b,,,Grand Vitara,Véhicule distinct vendu sous une désignation propre
+SUZUKI-04,Suzuki,^E ?VITARA\b,,,e Vitara,Véhicule distinct vendu sous une désignation propre
+SUZUKI-05,Suzuki,^SWIFT\b,,,Swift,
+SUZUKI-06,Suzuki,^VITARA\b,,,Vitara,
+SUZUKI-07,Suzuki,^IGNIS\b,,,Ignis,
+SUZUKI-08,Suzuki,^ALTO\b,,,Alto,
+SUZUKI-09,Suzuki,^JIMNY\b,,,Jimny,
+SUZUKI-10,Suzuki,^CELERIO\b,,,Celerio,
+SUZUKI-11,Suzuki,^BALENO\b,,,Baleno,
+SUZUKI-12,Suzuki,^SPLASH\b,,,Splash,
+SUZUKI-13,Suzuki,^SWACE\b,,,Swace,
+SUZUKI-14,Suzuki,^ACROSS\b,,,Across,
+VOLVO-01,Volvo,^(XC40|EX40)\b,,,XC40 / EX40,XC40 électrique rebaptisé EX40 en 2024
+VOLVO-02,Volvo,^(C40|EC40)\b,,,C40 / EC40,C40 rebaptisé EC40 en 2024
+VOLVO-03,Volvo,^(XC60|XC70|XC90|V40|V50|V60|V70|V90|S40|S60|S80|S90|C30|C70|EX30|EX90)\b,,,\1,Finition et motorisation retirées du libellé
+MAZDA-01,Mazda,^(MAZDA ?)?2 HYBRID\b,,,Mazda2 Hybrid,Véhicule distinct vendu sous une désignation propre
+MAZDA-02,Mazda,^(MAZDA ?)?6E\b,,,Mazda 6e,Véhicule distinct vendu sous une désignation propre
+MAZDA-03,Mazda,^(MAZDA ?)?([2356])\b,,,Mazda\2,"Écrit 3, MAZDA 3 ou MAZDA3 selon les années"
+MAZDA-04,Mazda,^CX ?-?(\d+),,,CX-\1,
+MAZDA-05,Mazda,^MX ?-?(\d+),,,MX-\1,
+JEEP-01,Jeep,^RENEGADE\b,,,Renegade,
+JEEP-02,Jeep,^COMPASS\b,,,Compass,
+JEEP-03,Jeep,^AVENGER\b,,,Avenger,
+JEEP-04,Jeep,^WRANGLER\b,,,Wrangler,
+JEEP-05,Jeep,^GRAND CHEROKEE\b,,,Grand Cherokee,
+JEEP-06,Jeep,^CHEROKEE\b,,,Cherokee,
+JEEP-07,Jeep,^PATRIOT\b,,,Patriot,
+JEEP-08,Jeep,^COMMANDER\b,,,Commander,
+HONDA-01,Honda,^E:NY1\b,,,e:Ny1,
+HONDA-02,Honda,^E$,,,Honda e,
+HONDA-03,Honda,^CIVIC\b,,,Civic,
+HONDA-04,Honda,^JAZZ\b,,,Jazz,
+HONDA-05,Honda,^INSIGHT\b,,,Insight,
+HONDA-06,Honda,^ACCORD\b,,,Accord,
+MG-01,MG,^E?ZS\b,,,ZS,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+MG-02,MG,^E?HS\b,,,HS / EHS,EHS : version hybride rechargeable du HS
+MG-03,MG,^(MG)?([345])\b,,,MG\2,Énergie retirée du libellé
+MG-04,MG,^MARVEL\b,,,Marvel R,
+ALFAROME-01,Alfa Romeo,^(ALFA )?GIULIETTA\b,,,Giulietta,
+ALFAROME-02,Alfa Romeo,^(ALFA )?MITO\b,,,MiTo,
+ALFAROME-03,Alfa Romeo,^159\b,,,159,Carrosserie ou version longue de la même gamme
+ALFAROME-04,Alfa Romeo,^(ALFA )?BRERA\b,,,Brera,
+ALFAROME-05,Alfa Romeo,^STELVIO\b,,,Stelvio,
+ALFAROME-06,Alfa Romeo,^TONALE\b,,,Tonale,
+ALFAROME-07,Alfa Romeo,^GIULIA\b,,,Giulia,
+ALFAROME-08,Alfa Romeo,^JUNIOR\b,,,Junior,
+CHEVROLE-01,Chevrolet,^M300\b,,,Spark,M300 est le code interne de la Spark
+LANDROVE-01,Land Rover,^RANGE ROVER EVOQUE\b,,,Range Rover Evoque,
+LANDROVE-02,Land Rover,^RANGE ROVER SPORT\b,,,Range Rover Sport,
+LANDROVE-03,Land Rover,^RANGE ROVER VELAR\b,,,Range Rover Velar,
+LANDROVE-04,Land Rover,^RANGE ROVER\b,,,Range Rover,
+LANDROVE-05,Land Rover,^DISCOVERY SPORT\b,,,Discovery Sport,
+LANDROVE-06,Land Rover,^DISCOVERY\b,,,Discovery,
+LANDROVE-07,Land Rover,^DEFENDER\b,,,Defender,
+LANDROVE-08,Land Rover,^FREELANDER\b,,,Freelander,
+SMART-01,Smart,^(EQ )?FORTWO\b,,,Fortwo,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+SMART-02,Smart,^(EQ )?FORFOUR\b,,,Forfour,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+LEXUS-01,Lexus,^(UX|NX|RX|CT|IS|ES|RC|GS|LS|LC|RZ|LM|GX|LX) ?\d,,,\1,Puissance et énergie retirées du libellé
+LANCIA-01,Lancia,^Y(PSILON)?\b,,,Ypsilon,
+JAGUAR-01,Jaguar,^(X[EFJK])(R|\b),,,\1,Carrosserie et version retirées du libellé
+JAGUAR-02,Jaguar,^([EFI]-(PACE|TYPE))\b,,,\1,
+BYD-01,BYD,^SEAL U\b,,,Seal U,
+BYD-02,BYD,^SEALION 7\b,,,Sealion 7,
+BYD-03,BYD,^SEAL\b,,,Seal,
+BYD-04,BYD,^DOLPHIN SURF\b,,,Dolphin Surf,
+BYD-05,BYD,^DOLPHIN\b,,,Dolphin,
+BYD-06,BYD,^ATTO 2\b,,,Atto 2,
+BYD-07,BYD,^ATTO 3\b,,,Atto 3,
+BYD-08,BYD,^TANG\b,,,Tang,
+BYD-09,BYD,^HAN\b,,,Han,
+ALPINE-01,Alpine,^A110,,,A110,
+ALPINE-02,Alpine,^A290,,,A290,
+INFINITI-01,Infiniti,^(Q|QX|EX|FX|M|G) ?(\d\d)\w*\b,,,\1\2,Finition et énergie retirées du libellé
+MASERATI-01,Maserati,^GHIBLI\b,,,Ghibli,
+MASERATI-02,Maserati,^LEVANTE\b,,,Levante,
+MASERATI-03,Maserati,^QUATTROPORTE\b,,,Quattroporte,
+MASERATI-04,Maserati,^GRANTURISMO\b,,,Granturismo,
+MASERATI-05,Maserati,^GRANCABRIO\b,,,Grancabrio,
+MASERATI-06,Maserati,^GRECALE\b,,,Grecale,
+MASERATI-07,Maserati,^MC20\b,,,MC20,
+LOTUS-01,Lotus,^ELISE\b,,,Elise,
+LOTUS-02,Lotus,^EXIGE\b,,,Exige,
+LOTUS-03,Lotus,^EVORA\b,,,Evora,
+BENTLEY-01,Bentley,^CONTINENTAL\b,,,Continental,
+BENTLEY-02,Bentley,^BENTAYGA\b,,,Bentayga,
+BENTLEY-03,Bentley,^FLYING SPUR\b,,,Flying Spur,
+BLUECAR-01,Bluecar,^BLUECAR\b,,,Bluecar,
+BLUECAR-02,Bluecar,^BLUESUMMER\b,,,Bluesummer,
+LYNKCO-01,Lynk & Co,01$,,,01,
+LYNKCO-02,Lynk & Co,02$,,,02,
+BMW-01,BMW,^SERIE X\b,,,X (modèle non précisé),Libellé des SUV BMW dans les déclarations de 2010 à 2012 surtout
+BMW-02,BMW,^SERIE Z\b,,,Z (modèle non précisé),
+BMW-03,BMW,^SERIE I\b,,,i (modèle non précisé),i3 ou i8
+BMW-04,BMW,^Z4\b,,,Z4,
+BMW-05,BMW,^XM\b,,,XM,
+BMW-06,BMW,^(SERIE |ACTIVEHYBRID )([1-8])\b,,,Série \2,
+BMW-07,BMW,^M ?([1-8])\d\d,,,Série \1,Série déduite du premier chiffre du libellé
+BMW-08,BMW,^([1-8])(\d\d|ER\b),,,Série \1,Série déduite du premier chiffre du libellé ; carrosseries non distinguées
+BMW-09,BMW,^M([2-8])\b,,,Série \1,Version sportive de la série
+BMW-10,BMW,^X([1-7])\b,,,X\1,
+BMW-11,BMW,^IX([1-3])\b,,,iX\1,Véhicule distinct vendu sous une désignation propre
+BMW-12,BMW,^IX\b,,,iX,
+BMW-13,BMW,^I3,,,i3,
+BMW-14,BMW,^I([4-8])\b,,,i\1,Véhicule distinct vendu sous une désignation propre
+MERCEDES-01,Mercedes-Benz,^GT\b|^(MERCEDES-)?AMG GT\b,,,AMG GT,
+MERCEDES-02,Mercedes-Benz,^SLS\b,,,SLS AMG,
+MERCEDES-03,Mercedes-Benz,^(?:CLASSE |AMG |MERCEDES-AMG |MAYBACH )*(GLA|GLB|GLC|GLE|GLS|GLK|GL|CLA|CLS|CLE|CLK|CL|SLK|SLC|SL)\b,,,\1,Puissance et finition retirées du libellé
+MERCEDES-04,Mercedes-Benz,^(?:AMG |CLASSE )*(EQ[ABCESV])\b,,,\1,Modèle électrique vendu sous une désignation propre
+MERCEDES-05,Mercedes-Benz,^E?CITAN\b|^T-CLASS\b|^EQT\b,,,Citan / Classe T,"Classe T et EQT dérivés du Citan, déclarés ensemble"
+MERCEDES-06,Mercedes-Benz,^(E?VITO)\b,,,Vito,Version électrique ou hybride de la même gamme : l'énergie est portée par la motorisation
+MERCEDES-07,Mercedes-Benz,^V-KLASSE\b|^CLASSE V\b|^MARCO POLO\b,,,Classe V,Écrit V-KLASSE à partir de 2020
+MERCEDES-08,Mercedes-Benz,^(?:CLASSE |AMG |MAYBACH )*([ABCEGMRS])(?= |\d|$),,,Classe \1,Classe déduite de la lettre du libellé
+MERCEDES-09,Mercedes-Benz,^VIANO\b,,,Viano,
+MERCEDES-10,Mercedes-Benz,^SPRINTER\b,,,Sprinter,
+AUDI-01,Audi,E-TRON GT\b,,,e-tron GT,Véhicule distinct vendu sous une désignation propre
+AUDI-02,Audi,^[AS]6 (AV|SB|AVANT|SPORTBACK) E-TRON\b,,,A6 e-tron,Véhicule distinct vendu sous une désignation propre
+AUDI-03,Audi,^S?Q8 (SPORTBACK )?(\d\d )?E-TRON\b|^E-TRON\b,,,e-tron / Q8 e-tron,e-tron rebaptisé Q8 e-tron en 2023
+AUDI-04,Audi,^S?Q4\b,,,Q4 e-tron,
+AUDI-05,Audi,^S?Q6\b,,,Q6 e-tron,
+AUDI-06,Audi,^(?:RS ?|S)?Q([23578])\b,,,Q\1,"Carrosseries, versions sportives et hybrides rechargeables rattachées à la gamme"
+AUDI-07,Audi,^(?:A|RS ?|S)([1-8])L?\b,,,A\1,"Carrosseries, versions sportives et hybrides rechargeables rattachées à la gamme"
+AUDI-08,Audi,^TT,,,TT,Versions TTS et TT RS comprises
+AUDI-09,Audi,^R8\b,,,R8,
+PORSCHE-01,Porsche,^(718|987|BOXSTER|CAYMAN)\b,,,Boxster / Cayman,"Déclarés 987, BOXSTER, CAYMAN ou 718 selon les années"
+PORSCHE-02,Porsche,^911\b,,,911,
+PORSCHE-03,Porsche,^CAYENNE\b,,,Cayenne,
+PORSCHE-04,Porsche,^MACAN\b,,,Macan,
+PORSCHE-05,Porsche,^PANAMERA\b,,,Panamera,
+PORSCHE-06,Porsche,^TAYCAN\b,,,Taycan,
+MINI-01,Mini,COUNTRYMAN,,,Countryman,Isolé dans la source à partir de 2016 seulement
+MINI-02,Mini,CLUBMAN,,,Clubman,Isolé dans la source à partir de 2013 seulement
+MINI-03,Mini,ACEMAN,,,Aceman,
+MINI-04,Mini,^,,,Mini (gamme non précisée),"Libellés MINI, ONE, COOPER… : 3 et 5 portes et cabriolet, plus Countryman et Clubman jusqu'en 2015"

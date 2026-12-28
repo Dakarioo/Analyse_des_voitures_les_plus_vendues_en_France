@@ -1,0 +1,119 @@
+marque_source,motif_libelle,marque,note
+RENAULT,,Renault,
+PEUGEOT,,Peugeot,
+CITROEN,,Citroën,
+VOLKSWAGEN,,Volkswagen,
+DACIA,,Dacia,
+TOYOTA,,Toyota,
+FORD,,Ford,
+OPEL,,Opel,
+AUDI,,Audi,
+NISSAN,,Nissan,
+BMW,,BMW,
+KIA,,Kia,
+HYUNDAI,,Hyundai,
+MERCEDES BENZ,,Mercedes-Benz,
+MERCEDES-BENZ,,Mercedes-Benz,
+SKODA,,Skoda,
+MINI,,Mini,
+SUZUKI,,Suzuki,
+VOLVO,,Volvo,
+DS,,DS,
+TESLA,,Tesla,
+MAZDA,,Mazda,
+JEEP,,Jeep,
+HONDA,,Honda,
+MG,,MG,
+ALFA ROMEO,,Alfa Romeo,
+CHEVROLET,,Chevrolet,
+LAND ROVER,,Land Rover,
+SMART,,Smart,
+LEXUS,,Lexus,
+PORSCHE,,Porsche,
+CUPRA,,Cupra,
+MITSUBISHI,,Mitsubishi,
+LANCIA,,Lancia,
+JAGUAR,,Jaguar,
+BYD,,BYD,
+ALPINE,,Alpine,
+INFINITI,,Infiniti,
+SUBARU,,Subaru,
+ABARTH,,Abarth,
+LYNK&CO,,Lynk & Co,
+SSANGYONG,,SsangYong,
+MASERATI,,Maserati,
+FERRARI,,Ferrari,
+LEAPMOTOR,,Leapmotor,
+XPENG,,Xpeng,
+BLUECAR,,Bluecar,
+LOTUS,,Lotus,
+DAIHATSU,,Daihatsu,
+ASTON MARTIN,,Aston Martin,
+CATERHAM,,Caterham,
+BENTLEY,,Bentley,
+AIWAYS,,Aiways,
+LAMBORGHINI,,Lamborghini,
+CHRYSLER,,Chrysler,
+LADA,,Lada,
+DODGE,,Dodge,
+SAAB,,Saab,
+MORGAN,,Morgan,
+DFSK,,DFSK,
+MIA,,Mia,
+SECMA,,Secma,
+SKYWORTH,,Skyworth,
+CADILLAC,,Cadillac,
+DANGEL,,Dangel,
+YUDO,,Yudo,
+POLESTAR,,Polestar,
+FISKER,,Fisker,
+ALPINA,,Alpina,
+MPM MOTORS,,MPM Motors,
+PGO,,PGO,
+ROLLS-ROYCE,,Rolls-Royce,
+VINFAST,,VinFast,
+THINK,,Think,
+SERES,,Seres,
+GEELY,,Geely,
+MCLAREN,,McLaren,
+MOKE,,Moke,
+WESTFIELD,,Westfield,
+HUMMER,,Hummer,
+MOBILIZE,,Mobilize,
+SANTANA,,Santana,
+DR,,DR,
+KTM,,KTM,
+GENESIS,,Genesis,
+BUGATTI,,Bugatti,
+INEOS,,Ineos,
+JAECOO,,Jaecoo,
+FIAT,ABARTH,Abarth,"Versions Abarth déclarées sous Fiat : rattachées à la marque Abarth, comme à partir de 2021 dans la source"
+FIAT,,Fiat,
+SEAT,^CUPRA,Cupra,Cupra déclarée sous Seat avant sa création comme marque
+SEAT,,Seat,
+BMW I,,BMW,Gamme électrique de BMW
+MERCEDES AMG,,Mercedes-Benz,Division sportive de Mercedes-Benz
+MERCEDES-AMG,,Mercedes-Benz,Division sportive de Mercedes-Benz
+QUATTRO,,Audi,"quattro GmbH, division sportive d'Audi"
+VAUXHALL,,Opel,"Nom britannique d'Opel, déclaré par erreur pour des ventes françaises"
+"VOLKSWAGEN, VW",,Volkswagen,Libellé composite de 2018
+DS AUTOMOBILES,,DS,Libellé apparu en 2025
+FORD-CNG-TECHNIK,,Ford,"Constructeur au sens de l'homologation, véhicules Ford"
+GMC,^M300,Chevrolet,Déclaration de GM Daewoo en 2010 : M300 est le code de la Chevrolet Spark
+JAGUAR LAND ROVER LIMITED,^(X[EFJK]|[EFI]-),Jaguar,Constructeur commun : marque déduite du modèle
+JAGUAR LAND ROVER LIMITED,,Land Rover,Constructeur commun : marque déduite du modèle
+JAGUAR CARS LIMITED,,Jaguar,Raison sociale
+MITSUBISHI MOTORS CORPORATION,,Mitsubishi,Raison sociale
+MITSUBISHI MOTORS THAILAND,,Mitsubishi,Raison sociale
+MITSUBISHI MOTORS (THAILAND),,Mitsubishi,Raison sociale
+AUTOMOBILI LAMBORGHINI S.P.A.,,Lamborghini,Raison sociale
+CECOMP,,Bluecar,Assembleur de la Bluecar
+VEPB,,Bluecar,"Véhicules électriques Pininfarina-Bolloré, constructeur de la Bluecar"
+LINK&CO,,Lynk & Co,Faute de frappe de la source
+MC LAREN,,McLaren,Variante d'écriture
+ROLLS ROYCE,,Rolls-Royce,Variante d'écriture
+MAYBACH,,Mercedes-Benz,Label de Mercedes-Benz
+RENAULT TECH,,Renault,Filiale de transformation de Renault
+POSSL,,Pössl,Accents retirés à la comparaison
+PA–SSL,,Pössl,Accent mal encodé dans la source
+P?SSL,,Pössl,Accent mal encodé dans la source

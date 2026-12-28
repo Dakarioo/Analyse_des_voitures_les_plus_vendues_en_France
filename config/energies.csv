@@ -1,0 +1,29 @@
+source,energie_source,mode_energie_source,annee_min,annee_max,code_motorisation,note
+aee_co2,petrol,H,,,ESSENCE_HYB,
+aee_co2,petrol,,,2018,ESSENCE_ND,
+aee_co2,petrol,,2019,,ESSENCE,
+aee_co2,e85,H,,,ESSENCE_HYB,"Superéthanol, classé en essence par le SDES"
+aee_co2,e85,,,2018,ESSENCE_ND,"Superéthanol, classé en essence par le SDES"
+aee_co2,e85,,2019,,ESSENCE,"Superéthanol, classé en essence par le SDES"
+aee_co2,diesel,H,,,DIESEL_HYB,
+aee_co2,diesel,,,2018,DIESEL_ND,
+aee_co2,diesel,,2019,,DIESEL,
+aee_co2,petrol/electric,,,,HYB_RECH,
+aee_co2,petrol-electric,,,,HYB_RECH,
+aee_co2,diesel/electric,,,,HYB_RECH,
+aee_co2,diesel-electric,,,,HYB_RECH,
+aee_co2,hybrid/petrol/e,,,,HYB_RECH,
+aee_co2,electric,,,,ELECTRIQUE,
+aee_co2,hydrogen,,,,ELECTRIQUE,
+aee_co2,lpg,,,,GAZ_ND,
+aee_co2,ng,,,,GAZ_ND,
+aee_co2,ng-biomethane,,,,GAZ_ND,
+aee_co2,unknown,,,,GAZ_ND,Énergie absente ou inconnue
+aee_co2,,,,,GAZ_ND,Énergie absente ou inconnue
+sdes_annuel,Essence - thermique,,,,ESSENCE,
+sdes_annuel,Essence - hybride NR,,,,ESSENCE_HYB,
+sdes_annuel,Diesel - thermique,,,,DIESEL,
+sdes_annuel,Diesel - hybride NR,,,,DIESEL_HYB,
+sdes_annuel,Hybride rechargeable,,,,HYB_RECH,
+sdes_annuel,Electrique et hydrogène,,,,ELECTRIQUE,
+sdes_annuel,Gaz et ND,,,,GAZ_ND,
