@@ -1,0 +1,77 @@
+/// Année x département x motorisation x statut de l'utilisateur
+table fait_immatriculations_geographiques
+	lineageTag: 4b188953-82af-516f-8a54-e6345e5578bf
+
+	/// Année civile d'immatriculation
+	column annee
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1c10ca3-2bdb-550f-9607-89977672fd3f
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	/// Département
+	column id_geographie
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c9082eb6-faf4-5cfe-b543-be37c69ad0c9
+		summarizeBy: none
+		sourceColumn: id_geographie
+
+		annotation SummarizationSetBy = User
+
+	/// Motorisation
+	column id_motorisation
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 150e0dd6-fe74-5c1d-ad0b-66e1f4f0cd1e
+		summarizeBy: none
+		sourceColumn: id_motorisation
+
+		annotation SummarizationSetBy = User
+
+	/// Personne physique, personne morale ou inconnu
+	column statut_utilisateur
+		dataType: string
+		lineageTag: 83e026ae-0b4e-5c49-978b-7610ea90068a
+		summarizeBy: none
+		sourceColumn: statut_utilisateur
+
+		annotation SummarizationSetBy = User
+
+	/// Source de la mesure
+	column id_source
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20e431d7-bdba-5768-94b3-63a51e7d1248
+		summarizeBy: none
+		sourceColumn: id_source
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre de voitures particulières neuves immatriculées
+	column volume
+		dataType: int64
+		formatString: #,0
+		lineageTag: cc7e3a25-8049-51a4-8f8f-a86dd9eb336e
+		summarizeBy: sum
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = User
+
+	partition fait_immatriculations_geographiques = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "fait_immatriculations_geographiques.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

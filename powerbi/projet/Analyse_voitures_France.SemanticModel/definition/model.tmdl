@@ -1,0 +1,37 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DossierExports", "dim_annee", "dim_date", "dim_marque", "dim_modele", "dim_motorisation", "dim_geographie", "dim_source", "fait_immatriculations_modeles", "fait_immatriculations_geographiques", "fait_marche_mensuel", "indicateurs_modeles", "indicateurs_marques", "indicateurs_marche", "ref_correspondance_modeles", "ref_controles_qualite", "comparateur_modele_a", "comparateur_modele_b", "classe_carte", "Mesures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_annee
+ref table dim_date
+ref table dim_marque
+ref table dim_modele
+ref table dim_motorisation
+ref table dim_geographie
+ref table dim_source
+ref table fait_immatriculations_modeles
+ref table fait_immatriculations_geographiques
+ref table fait_marche_mensuel
+ref table indicateurs_modeles
+ref table indicateurs_marques
+ref table indicateurs_marche
+ref table ref_correspondance_modeles
+ref table ref_controles_qualite
+ref table comparateur_modele_a
+ref table comparateur_modele_b
+ref table classe_carte
+ref table Mesures
+
+ref cultureInfo fr-FR
+

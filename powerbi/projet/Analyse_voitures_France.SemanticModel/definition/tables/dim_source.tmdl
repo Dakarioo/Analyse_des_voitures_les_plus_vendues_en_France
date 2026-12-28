@@ -1,0 +1,113 @@
+/// Une ligne par source
+table dim_source
+	isHidden
+	lineageTag: 1cfceffd-61d7-5557-89a6-d7b0fb71fadc
+
+	/// Clé technique
+	column id_source
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 22c9c77b-7ac8-52f6-83e7-318def36ff5a
+		summarizeBy: none
+		sourceColumn: id_source
+
+		annotation SummarizationSetBy = User
+
+	/// Identifiant de la source dans le projet
+	column source
+		dataType: string
+		lineageTag: cd88c89a-fac7-5d76-a405-d84e9aa4d2f2
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = User
+
+	/// Intitulé du jeu de données
+	column libelle
+		dataType: string
+		lineageTag: 5482d4e8-ea01-54ee-917d-9bf05d1ee37f
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = User
+
+	/// Organisme producteur
+	column producteur
+		dataType: string
+		lineageTag: 399e4f57-2d2f-5e96-a02e-cf16569ea344
+		summarizeBy: none
+		sourceColumn: producteur
+
+		annotation SummarizationSetBy = User
+
+	/// Conditions de réutilisation
+	column licence
+		dataType: string
+		lineageTag: 74738509-0ccd-5e73-a443-a01316f8aa2d
+		summarizeBy: none
+		sourceColumn: licence
+
+		annotation SummarizationSetBy = User
+
+	/// Mention à faire figurer sous les visuels
+	column attribution
+		dataType: string
+		lineageTag: f6d0d935-71f3-5fd4-9c17-962925ceac4e
+		summarizeBy: none
+		sourceColumn: attribution
+
+		annotation SummarizationSetBy = User
+
+	/// Page de présentation
+	column page
+		dataType: string
+		lineageTag: 986de1a9-9fbc-5889-ae85-a62f60540788
+		summarizeBy: none
+		sourceColumn: page
+
+		annotation SummarizationSetBy = User
+
+	/// Rôle dans le projet
+	column usage
+		dataType: string
+		lineageTag: 52eda66f-3077-57ad-a51d-84a8cceb9ea8
+		summarizeBy: none
+		sourceColumn: usage
+
+		annotation SummarizationSetBy = User
+
+	/// Date de publication du fichier le plus récent
+	column derniere_publication
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 197fa2c7-030c-5b29-8bc6-5747854f2fd4
+		summarizeBy: none
+		sourceColumn: derniere_publication
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Date de téléchargement du fichier le plus récent
+	column date_recuperation
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 26dc057e-7330-534a-982a-45ddcda981c1
+		summarizeBy: none
+		sourceColumn: date_recuperation
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_source = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "dim_source.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

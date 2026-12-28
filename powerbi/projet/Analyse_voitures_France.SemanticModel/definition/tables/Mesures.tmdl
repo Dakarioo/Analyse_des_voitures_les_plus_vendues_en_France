@@ -1,0 +1,1129 @@
+/// Toutes les mesures du rapport, rangées par dossier.
+table Mesures
+	lineageTag: 826b2f0f-fbd0-5515-856a-c3539404f7c6
+
+	/// Voitures particulières neuves immatriculées. Source : SDES, total officiel du marché. Vide en 2026, le fichier annuel s'arrêtant à 2025.
+	measure 'Immatriculations marché' = SUM ( fait_immatriculations_geographiques[volume] )
+		formatString: #,0
+		displayFolder: A. Marché national
+		lineageTag: 3fc0526e-bbc1-5012-ae28-96fd57450ad3
+
+	/// Immatriculations de l'année précédente (SDES). Vide si plusieurs années sont sélectionnées, et en 2011 : l'année 2010 est hors de la période de référence.
+	measure 'Immatriculations marché N-1' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Annee ),
+			        CALCULATE (
+			            [Immatriculations marché],
+			            REMOVEFILTERS ( dim_annee ),
+			            dim_annee[annee] = Annee - 1,
+			            dim_annee[periode_reference] = TRUE ()
+			        )
+			    )
+		formatString: #,0
+		displayFolder: A. Marché national
+		lineageTag: 196c8aa3-6fa3-5e0a-ba89-0f6663bc5be9
+
+	/// Écart en voitures avec l'année précédente (SDES).
+	measure 'Variation marché (volume)' =
+			VAR Actuel = [Immatriculations marché]
+			VAR Precedent = [Immatriculations marché N-1]
+			RETURN
+			    IF ( NOT ISBLANK ( Actuel ) && NOT ISBLANK ( Precedent ), Actuel - Precedent )
+		formatString: +#,0;-#,0;0
+		displayFolder: A. Marché national
+		lineageTag: 2110a829-070a-5120-a578-ea4f909bccfe
+
+	/// Variation annuelle des immatriculations (SDES). Vide si l'une des deux années manque.
+	measure 'Variation marché %' = DIVIDE ( [Variation marché (volume)], [Immatriculations marché N-1] )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: A. Marché national
+		lineageTag: b5a978a0-bb3e-5677-bbd0-200cbf71bfaa
+
+	/// Écart avec 2019, dernière année avant la chute de 2020 (SDES).
+	measure 'Variation marché depuis 2019 %' =
+			VAR Actuel = [Immatriculations marché]
+			VAR Base2019 =
+			    CALCULATE ( [Immatriculations marché], REMOVEFILTERS ( dim_annee ), dim_annee[annee] = 2019 )
+			RETURN
+			    IF ( NOT ISBLANK ( Actuel ), DIVIDE ( Actuel - Base2019, Base2019 ) )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: A. Marché national
+		lineageTag: 158d1de5-5a5b-5751-ab79-a26c74dde7a2
+
+	/// Immatriculations moyennes par année sur la période sélectionnée (SDES).
+	measure 'Moyenne annuelle marché' =
+			AVERAGEX (
+			    FILTER ( VALUES ( dim_annee[annee] ), NOT ISBLANK ( [Immatriculations marché] ) ),
+			    [Immatriculations marché]
+			)
+		formatString: #,0
+		displayFolder: A. Marché national
+		lineageTag: 54ea1cd0-0027-524c-8319-d5916396a836
+
+	/// Volume annuel, affiché seulement quand le marché varie d'au moins 10 % en un an. Sert à repérer les ruptures sur la courbe nationale.
+	measure 'Rupture du marché' =
+			VAR Seuil = 0.1
+			RETURN
+			    IF ( ABS ( [Variation marché %] ) >= Seuil, [Immatriculations marché] )
+		formatString: #,0
+		displayFolder: A. Marché national
+		lineageTag: 1170c086-3213-5cbf-88df-555decdf777c
+
+	/// Immatriculations par mois, France entière (SDES, série mensuelle). La somme des douze mois est égale au total annuel.
+	measure 'Immatriculations mensuelles' = SUM ( fait_marche_mensuel[volume] )
+		formatString: #,0
+		displayFolder: A. Marché national
+		lineageTag: ff3c4545-03db-5971-bfc2-dc672b5b1c0d
+
+	/// Cumul des immatriculations mensuelles depuis le 1er janvier. Vide pour les mois non publiés.
+	measure 'Cumul depuis janvier' =
+			IF (
+			    NOT ISBLANK ( [Immatriculations mensuelles] ),
+			    TOTALYTD ( [Immatriculations mensuelles], dim_date[date] )
+			)
+		formatString: #,0
+		displayFolder: A. Marché national
+		lineageTag: 727f9a88-ff1f-5c39-9acf-3a5d359e01a8
+
+	/// Cumul de l'année précédente sur les mêmes mois que l'année affichée : janvier à novembre 2025 pour 2026.
+	measure 'Cumul N-1 à période comparable' =
+			VAR DernierMois =
+			    CALCULATE (
+			        MAX ( fait_marche_mensuel[date] ),
+			        REMOVEFILTERS ( dim_date ),
+			        REMOVEFILTERS ( dim_annee )
+			    )
+			VAR JoursPublies =
+			    CALCULATETABLE (
+			        VALUES ( dim_date[date] ),
+			        KEEPFILTERS ( dim_date[date] <= EOMONTH ( DernierMois, 0 ) )
+			    )
+			VAR JoursCumules = DATESYTD ( TREATAS ( JoursPublies, dim_date[date] ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Immatriculations mensuelles] ),
+			        CALCULATE (
+			            [Immatriculations mensuelles],
+			            REMOVEFILTERS ( dim_date ),
+			            REMOVEFILTERS ( dim_annee ),
+			            SAMEPERIODLASTYEAR ( JoursCumules )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: A. Marché national
+		lineageTag: 9bb9e30a-5f88-550f-8fee-77952d42ddbb
+
+	/// Cumul depuis janvier comparé au cumul des mêmes mois de l'année précédente. Seule comparaison valable pour 2026.
+	measure 'Variation à période comparable %' =
+			VAR Actuel = [Cumul depuis janvier]
+			VAR Precedent = [Cumul N-1 à période comparable]
+			RETURN
+			    IF ( NOT ISBLANK ( Actuel ), DIVIDE ( Actuel - Precedent, Precedent ) )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: A. Marché national
+		lineageTag: 8a2029c0-1fb2-5ea4-8128-4d5636913368
+
+	/// Dernière année présente dans la série mensuelle, quels que soient les filtres.
+	measure 'Dernière année publiée' =
+			YEAR (
+			    CALCULATE (
+			        MAX ( fait_marche_mensuel[date] ),
+			        REMOVEFILTERS ( dim_date ),
+			        REMOVEFILTERS ( dim_annee )
+			    )
+			)
+		formatString: 0
+		displayFolder: A. Marché national
+		lineageTag: a191a6f8-b658-54a0-91a7-e4f7f7e0b2cd
+
+	/// Cumul depuis janvier de la dernière année publiée. Ne dépend pas de l'année choisie dans la page.
+	measure 'Cumul de l''année en cours' =
+			VAR Derniere = [Dernière année publiée]
+			RETURN
+			    CALCULATE (
+			        [Cumul depuis janvier],
+			        REMOVEFILTERS ( dim_date ),
+			        REMOVEFILTERS ( dim_annee ),
+			        dim_annee[annee] = Derniere
+			    )
+		formatString: #,0
+		displayFolder: A. Marché national
+		lineageTag: 9bb2d644-da61-5391-9df8-8e78ee50423e
+
+	/// Variation à période comparable de la dernière année publiée. Ne dépend pas de l'année choisie dans la page.
+	measure 'Variation de l''année en cours %' =
+			VAR Derniere = [Dernière année publiée]
+			RETURN
+			    CALCULATE (
+			        [Variation à période comparable %],
+			        REMOVEFILTERS ( dim_date ),
+			        REMOVEFILTERS ( dim_annee ),
+			        dim_annee[annee] = Derniere
+			    )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: A. Marché national
+		lineageTag: ffe427e8-bbe9-53d5-9f91-421dad70d004
+
+	/// Voitures neuves décrites par marque et par modèle. Source : AEE. Le périmètre diffère du SDES : ne pas additionner les deux.
+	measure 'Immatriculations modèles' = SUM ( fait_immatriculations_modeles[volume] )
+		formatString: #,0
+		displayFolder: B. Constructeurs
+		lineageTag: d77a8ce4-622e-5e94-9a3a-e8c81cd26cb4
+
+	/// Dénominateur des parts de marché : toutes marques et tous modèles de l'AEE. L'année et la motorisation filtrées sont conservées.
+	measure 'Total AEE' =
+			CALCULATE (
+			    [Immatriculations modèles],
+			    REMOVEFILTERS ( dim_modele ),
+			    REMOVEFILTERS ( dim_marque )
+			)
+		formatString: #,0
+		displayFolder: B. Constructeurs
+		lineageTag: 61245b46-d6c5-531e-9a65-c0f10d891cc1
+
+	/// Part d'une marque ou d'un modèle dans le total de l'AEE. Avec un filtre d'énergie, part parmi les voitures de cette énergie.
+	measure 'Part de marché' = DIVIDE ( [Immatriculations modèles], [Total AEE] )
+		formatString: 0.00 %
+		displayFolder: B. Constructeurs
+		lineageTag: 069e1922-1518-5963-91fe-82c9266b6815
+
+	/// Volume AEE de l'année précédente. Vide si plusieurs années sont sélectionnées.
+	measure 'Immatriculations modèles N-1' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Annee ),
+			        CALCULATE (
+			            [Immatriculations modèles],
+			            REMOVEFILTERS ( dim_annee ),
+			            dim_annee[annee] = Annee - 1
+			        )
+			    )
+		formatString: #,0
+		displayFolder: B. Constructeurs
+		lineageTag: a8d5e936-a8ae-5ec3-b376-a1348f2a11f1
+
+	/// Écart en voitures avec l'année précédente (AEE). Vide si l'une des deux années manque.
+	measure 'Variation modèles (volume)' =
+			VAR Actuel = [Immatriculations modèles]
+			VAR Precedent = [Immatriculations modèles N-1]
+			RETURN
+			    IF ( NOT ISBLANK ( Actuel ) && NOT ISBLANK ( Precedent ), Actuel - Precedent )
+		formatString: +#,0;-#,0;0
+		displayFolder: B. Constructeurs
+		lineageTag: 865ed669-938c-5c93-b483-0d4d1cec72ee
+
+	/// Variation annuelle d'une marque ou d'un modèle (AEE), sans tenir compte des ruptures de périmètre.
+	measure 'Variation modèles %' = DIVIDE ( [Variation modèles (volume)], [Immatriculations modèles N-1] )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: B. Constructeurs
+		lineageTag: 9034fa01-22b4-5b6b-bc3f-b1649d54cd82
+
+	/// Variation annuelle, vide les années où le périmètre de l'AEE change : 2012, 2015, 2016, 2019 et 2020.
+	measure 'Variation comparable %' =
+			IF (
+			    SELECTEDVALUE ( dim_annee[rupture_perimetre] ) == FALSE (),
+			    [Variation modèles %]
+			)
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: B. Constructeurs
+		lineageTag: 35d3bee2-76a0-527c-b23f-9d9c263c24d8
+
+	/// Rang national de la marque, pour l'année et l'énergie filtrées. Un filtre de marque ne change pas ce rang.
+	measure 'Rang marque' =
+			VAR Volume = [Immatriculations modèles]
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_marque[id_marque] ) && NOT ISBLANK ( Volume ),
+			        RANKX ( ALL ( dim_marque ), [Immatriculations modèles], Volume, DESC, SKIP )
+			    )
+		formatString: 0
+		displayFolder: B. Constructeurs
+		lineageTag: 281cd78c-1d58-5a41-acf3-c333db09b705
+
+	/// Places gagnées (+) ou perdues (-) par la marque en un an.
+	measure 'Variation du rang marque' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			VAR Actuel = [Rang marque]
+			VAR Precedent =
+			    CALCULATE ( [Rang marque], REMOVEFILTERS ( dim_annee ), dim_annee[annee] = Annee - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( Actuel ) && NOT ISBLANK ( Precedent ), Precedent - Actuel )
+		formatString: +0;-0;0
+		displayFolder: B. Constructeurs
+		lineageTag: 676a9e43-2497-5a1d-a451-9ccc0591cff9
+
+	/// Points de croissance du total AEE dus à la marque ou au modèle : variation en volume rapportée au total de l'année précédente.
+	measure 'Contribution à la variation du marché' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			VAR TotalPrecedent =
+			    CALCULATE ( [Total AEE], REMOVEFILTERS ( dim_annee ), dim_annee[annee] = Annee - 1 )
+			RETURN
+			    100 * DIVIDE ( [Variation modèles (volume)], TotalPrecedent )
+		formatString: +0.00" pt";-0.00" pt";0.00" pt"
+		displayFolder: B. Constructeurs
+		lineageTag: ee57a3bd-e13c-5de0-aac5-a48b33503185
+
+	/// Marques ayant au moins une immatriculation (AEE).
+	measure 'Nombre de marques' = DISTINCTCOUNT ( fait_immatriculations_modeles[id_marque] )
+		formatString: #,0
+		displayFolder: B. Constructeurs
+		lineageTag: 1c8aefe4-9e09-5a3d-a0bb-d9d7ec4c8ab2
+
+	/// Indice de Herfindahl-Hirschman : somme des carrés des parts de marché en pourcentage. Plus il est élevé, plus le marché est concentré.
+	measure 'Indice de concentration des marques' =
+			VAR Total = [Total AEE]
+			RETURN
+			    SUMX (
+			        ALL ( dim_marque ),
+			        VAR PartPourCent = 100 * DIVIDE ( CALCULATE ( [Immatriculations modèles], REMOVEFILTERS ( dim_modele ) ), Total )
+			        RETURN PartPourCent * PartPourCent
+			    )
+		formatString: #,0
+		displayFolder: B. Constructeurs
+		lineageTag: 342e1ee4-5419-54a3-b902-a93ee3b7a7ec
+
+	/// Volume AEE des modèles identifiés. Exclut les lignes où la source s'arrête à la marque, comme Mini, qui ne peuvent pas être classées.
+	measure 'Immatriculations classées' =
+			CALCULATE (
+			    [Immatriculations modèles],
+			    KEEPFILTERS ( dim_modele[gamme_identifiee] = TRUE () )
+			)
+		formatString: #,0
+		displayFolder: C. Modèles
+		lineageTag: 193af1cc-650b-5b78-97db-9109112f60b0
+
+	/// Rang national du modèle, pour l'année et l'énergie filtrées. Un filtre de marque ne change pas ce rang.
+	measure 'Rang modèle' =
+			VAR Volume = [Immatriculations classées]
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_modele[id_modele] ) && NOT ISBLANK ( Volume ),
+			        CALCULATE (
+			            RANKX (
+			                FILTER ( ALL ( dim_modele ), dim_modele[gamme_identifiee] ),
+			                [Immatriculations modèles],
+			                Volume,
+			                DESC,
+			                SKIP
+			            ),
+			            REMOVEFILTERS ( dim_marque )
+			        )
+			    )
+		formatString: 0
+		displayFolder: C. Modèles
+		lineageTag: 76569b53-ef80-5bff-85d1-76fbd3f2b58e
+
+	/// Places gagnées (+) ou perdues (-) par le modèle en un an, sur le rang national.
+	measure 'Variation du rang' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			VAR Actuel = [Rang modèle]
+			VAR Precedent =
+			    CALCULATE ( [Rang modèle], REMOVEFILTERS ( dim_annee ), dim_annee[annee] = Annee - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( Actuel ) && NOT ISBLANK ( Precedent ), Precedent - Actuel )
+		formatString: +0;-0;0
+		displayFolder: C. Modèles
+		lineageTag: 40543ad5-5b32-5535-9cb9-4c0f364b23bc
+
+	/// Modèles identifiés ayant au moins une immatriculation (AEE). Les générations d'un même modèle sont confondues.
+	measure 'Nombre de modèles' =
+			CALCULATE (
+			    DISTINCTCOUNT ( fait_immatriculations_modeles[id_modele] ),
+			    KEEPFILTERS ( dim_modele[gamme_identifiee] = TRUE () )
+			)
+		formatString: #,0
+		displayFolder: C. Modèles
+		lineageTag: 9bca7313-a5a1-5757-b169-6f48e4f8dbab
+
+	/// Part cumulée des 10 modèles les plus immatriculés dans le total AEE. À égalité, l'ordre alphabétique départage.
+	measure 'Part du Top 10' =
+			VAR Premiers =
+			    TOPN (
+			        10,
+			        FILTER ( ALL ( dim_modele ), dim_modele[gamme_identifiee] ),
+			        CALCULATE ( [Immatriculations modèles], REMOVEFILTERS ( dim_marque ) ), DESC,
+			        dim_modele[modele_complet], ASC
+			    )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Immatriculations modèles], Premiers, REMOVEFILTERS ( dim_marque ) ),
+			        [Total AEE]
+			    )
+		formatString: 0.0 %
+		displayFolder: C. Modèles
+		lineageTag: b0c577ca-5638-5466-989b-3967af7ce2a0
+
+	/// Part cumulée des 20 modèles les plus immatriculés dans le total AEE. À égalité, l'ordre alphabétique départage.
+	measure 'Part du Top 20' =
+			VAR Premiers =
+			    TOPN (
+			        20,
+			        FILTER ( ALL ( dim_modele ), dim_modele[gamme_identifiee] ),
+			        CALCULATE ( [Immatriculations modèles], REMOVEFILTERS ( dim_marque ) ), DESC,
+			        dim_modele[modele_complet], ASC
+			    )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Immatriculations modèles], Premiers, REMOVEFILTERS ( dim_marque ) ),
+			        [Total AEE]
+			    )
+		formatString: 0.0 %
+		displayFolder: C. Modèles
+		lineageTag: d6143328-027c-5513-9f06-0f1245712cfb
+
+	/// Nom du modèle le plus immatriculé pour l'année et l'énergie filtrées (AEE).
+	measure 'Premier modèle' =
+			CONCATENATEX (
+			    TOPN (
+			        1,
+			        FILTER ( ALL ( dim_modele ), dim_modele[gamme_identifiee] ),
+			        CALCULATE ( [Immatriculations modèles], REMOVEFILTERS ( dim_marque ) ), DESC,
+			        dim_modele[modele_complet], ASC
+			    ),
+			    dim_modele[modele_complet]
+			)
+		displayFolder: C. Modèles
+		lineageTag: adf259f2-3453-5f15-a80e-2ec6dec25f30
+
+	/// Nom de la marque la plus immatriculée pour l'année et l'énergie filtrées (AEE).
+	measure 'Première marque' =
+			CONCATENATEX (
+			    TOPN (
+			        1,
+			        ALL ( dim_marque ),
+			        CALCULATE ( [Immatriculations modèles], REMOVEFILTERS ( dim_modele ) ), DESC,
+			        dim_marque[marque], ASC
+			    ),
+			    dim_marque[marque]
+			)
+		displayFolder: C. Modèles
+		lineageTag: 3636755f-7ab6-5413-9c04-f65cb36b4442
+
+	/// Part d'une motorisation dans le marché (SDES). Les filtres d'année, de département et de type d'acheteur sont conservés.
+	measure 'Part de la motorisation' =
+			DIVIDE (
+			    [Immatriculations marché],
+			    CALCULATE ( [Immatriculations marché], REMOVEFILTERS ( dim_motorisation ) )
+			)
+		formatString: 0.0 %
+		displayFolder: D. Motorisations
+		lineageTag: 43c73302-1edb-5331-9b63-913841a3920f
+
+	/// Part de la motorisation l'année précédente (SDES). Vide en 2011.
+	measure 'Part de la motorisation N-1' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Annee ),
+			        CALCULATE (
+			            [Part de la motorisation],
+			            REMOVEFILTERS ( dim_annee ),
+			            dim_annee[annee] = Annee - 1,
+			            dim_annee[periode_reference] = TRUE ()
+			        )
+			    )
+		formatString: 0.0 %
+		displayFolder: D. Motorisations
+		lineageTag: 51056161-2699-5652-8323-a81f906879e1
+
+	/// Écart de part de marché en points avec l'année précédente (SDES).
+	measure 'Variation de part (points)' =
+			VAR Actuel = [Part de la motorisation]
+			VAR Precedent = [Part de la motorisation N-1]
+			RETURN
+			    IF ( NOT ISBLANK ( Actuel ) && NOT ISBLANK ( Precedent ), 100 * ( Actuel - Precedent ) )
+		formatString: +0.0" pt";-0.0" pt";0.0" pt"
+		displayFolder: D. Motorisations
+		lineageTag: 272d9518-8a2e-5cc3-9b39-4fbf69dadb4a
+
+	/// Voitures électriques à batterie et à hydrogène (SDES). Les hybrides rechargeables n'en font pas partie.
+	measure 'Immatriculations électriques' =
+			CALCULATE (
+			    [Immatriculations marché],
+			    dim_motorisation[groupe_motorisation] = "Électrique et hydrogène",
+			    REMOVEFILTERS ( dim_motorisation )
+			)
+		formatString: #,0
+		displayFolder: D. Motorisations
+		lineageTag: 56d4ddb1-3769-5ee8-a772-f33210370186
+
+	/// Part de l'électrique et de l'hydrogène dans le marché (SDES). Un filtre de motorisation ne la modifie pas.
+	measure 'Part électrique' =
+			VAR Total = CALCULATE ( [Immatriculations marché], REMOVEFILTERS ( dim_motorisation ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Total ), DIVIDE ( [Immatriculations électriques], Total, 0 ) + 0 )
+		formatString: 0.0 %
+		displayFolder: D. Motorisations
+		lineageTag: c272f881-2376-5120-818a-a9ede88c0823
+
+	/// Part électrique de l'année précédente (SDES). Vide en 2011.
+	measure 'Part électrique N-1' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Annee ),
+			        CALCULATE (
+			            [Part électrique],
+			            REMOVEFILTERS ( dim_annee ),
+			            dim_annee[annee] = Annee - 1,
+			            dim_annee[periode_reference] = TRUE ()
+			        )
+			    )
+		formatString: 0.0 %
+		displayFolder: D. Motorisations
+		lineageTag: 90e34bdf-b2ba-5758-99df-4f48e1c140f6
+
+	/// Progression de la part électrique en points sur un an (SDES).
+	measure 'Variation part électrique (points)' =
+			VAR Actuel = [Part électrique]
+			VAR Precedent = [Part électrique N-1]
+			RETURN
+			    IF ( NOT ISBLANK ( Actuel ) && NOT ISBLANK ( Precedent ), 100 * ( Actuel - Precedent ) )
+		formatString: +0.0" pt";-0.0" pt";0.0" pt"
+		displayFolder: D. Motorisations
+		lineageTag: 953cde6c-76f1-531f-abf2-1d13ab5e2895
+
+	/// Variation annuelle du nombre de voitures électriques (SDES).
+	measure 'Progression électrique %' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			VAR Actuel = [Immatriculations électriques]
+			VAR Precedent =
+			    CALCULATE (
+			        [Immatriculations électriques],
+			        REMOVEFILTERS ( dim_annee ),
+			        dim_annee[annee] = Annee - 1,
+			        dim_annee[periode_reference] = TRUE ()
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( Actuel ) && NOT ISBLANK ( Precedent ), DIVIDE ( Actuel - Precedent, Precedent ) )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: D. Motorisations
+		lineageTag: b261382f-fa32-5d79-8956-d3899a10e674
+
+	/// Part des voitures essence et diesel sans hybridation (SDES).
+	measure 'Part thermique' =
+			VAR Total = CALCULATE ( [Immatriculations marché], REMOVEFILTERS ( dim_motorisation ) )
+			VAR Volume =
+			    CALCULATE (
+			        [Immatriculations marché],
+			        dim_motorisation[famille_motorisation] = "Thermique",
+			        REMOVEFILTERS ( dim_motorisation )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( Total ), DIVIDE ( Volume, Total, 0 ) + 0 )
+		formatString: 0.0 %
+		displayFolder: D. Motorisations
+		lineageTag: 949fffd7-bb76-5b20-9eec-70be1bd73095
+
+	/// Part des hybrides, rechargeables ou non (SDES).
+	measure 'Part hybride' =
+			VAR Total = CALCULATE ( [Immatriculations marché], REMOVEFILTERS ( dim_motorisation ) )
+			VAR Volume =
+			    CALCULATE (
+			        [Immatriculations marché],
+			        dim_motorisation[famille_motorisation] = "Hybride",
+			        REMOVEFILTERS ( dim_motorisation )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( Total ), DIVIDE ( Volume, Total, 0 ) + 0 )
+		formatString: 0.0 %
+		displayFolder: D. Motorisations
+		lineageTag: 4ded0d52-483c-574b-8863-67840642bf12
+
+	/// Part du diesel, thermique et hybride non rechargeable (SDES). Comparable depuis 2011.
+	measure 'Part diesel' =
+			VAR Total = CALCULATE ( [Immatriculations marché], REMOVEFILTERS ( dim_motorisation ) )
+			VAR Volume =
+			    CALCULATE (
+			        [Immatriculations marché],
+			        dim_motorisation[energie_principale] = "Diesel",
+			        REMOVEFILTERS ( dim_motorisation )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( Total ), DIVIDE ( Volume, Total, 0 ) + 0 )
+		formatString: 0.0 %
+		displayFolder: D. Motorisations
+		lineageTag: 8067bb49-dfff-594b-bf2a-3ee43a0bf6d0
+
+	/// Part du département ou de la région dans les immatriculations françaises (SDES).
+	measure 'Part nationale du territoire' =
+			DIVIDE (
+			    [Immatriculations marché],
+			    CALCULATE ( [Immatriculations marché], REMOVEFILTERS ( dim_geographie ) )
+			)
+		formatString: 0.00 %
+		displayFolder: E. Territoires
+		lineageTag: 8fa32a28-c27e-515d-8ad4-23ef68a709a2
+
+	/// Part électrique du territoire moins part électrique de la France, en points (SDES).
+	measure 'Écart à la part électrique nationale' =
+			VAR Territoire = [Part électrique]
+			VAR France = CALCULATE ( [Part électrique], REMOVEFILTERS ( dim_geographie ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Territoire ), 100 * ( Territoire - France ) )
+		formatString: +0.0" pt";-0.0" pt";0.0" pt"
+		displayFolder: E. Territoires
+		lineageTag: 8df9ee02-9ff5-5f54-b71b-0449e8340358
+
+	/// Rang du département parmi les 101 départements, selon la part électrique (SDES). Les volumes non localisés sont exclus.
+	measure 'Rang départemental de la part électrique' =
+			VAR Part = [Part électrique]
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_geographie[id_geographie] )
+			            && SELECTEDVALUE ( dim_geographie[code_departement] ) <> "00"
+			            && NOT ISBLANK ( Part ),
+			        RANKX (
+			            FILTER ( ALL ( dim_geographie ), dim_geographie[code_departement] <> "00" ),
+			            [Part électrique],
+			            Part,
+			            DESC,
+			            SKIP
+			        )
+			    )
+		formatString: 0
+		displayFolder: E. Territoires
+		lineageTag: 9d73326b-9452-5eee-9a0b-6472d576c1e0
+
+	/// Part des personnes physiques, des personnes morales ou des acheteurs de statut inconnu dans le marché (SDES).
+	measure 'Part du type d''acheteur' =
+			DIVIDE (
+			    [Immatriculations marché],
+			    CALCULATE (
+			        [Immatriculations marché],
+			        REMOVEFILTERS ( fait_immatriculations_geographiques[statut_utilisateur] )
+			    )
+			)
+		formatString: 0.0 %
+		displayFolder: E. Territoires
+		lineageTag: 714ce1e4-5722-5543-90d2-504360cb9b20
+
+	/// Part électrique parmi les voitures immatriculées par des personnes physiques (SDES).
+	measure 'Part électrique, personnes physiques' =
+			CALCULATE (
+			    [Part électrique],
+			    fait_immatriculations_geographiques[statut_utilisateur] = "Personne physique"
+			)
+		formatString: 0.0 %
+		displayFolder: E. Territoires
+		lineageTag: f4cd027c-df5d-5aaf-8738-697c3c9d05e9
+
+	/// Part électrique parmi les voitures immatriculées par des personnes morales : entreprises, loueurs, administrations (SDES).
+	measure 'Part électrique, personnes morales' =
+			CALCULATE (
+			    [Part électrique],
+			    fait_immatriculations_geographiques[statut_utilisateur] = "Personne morale"
+			)
+		formatString: 0.0 %
+		displayFolder: E. Territoires
+		lineageTag: 8db25c47-ca57-569a-9858-dcfa418610f6
+
+	/// Borne supérieure de la classe de la carte : quintiles de la part électrique des 101 départements, pour les filtres de la page.
+	measure 'Borne de classe' =
+			VAR Classe = SELECTEDVALUE ( classe_carte[classe] )
+			VAR Parts =
+			    FILTER (
+			        ADDCOLUMNS (
+			            FILTER ( ALL ( dim_geographie ), dim_geographie[code_departement] <> "00" ),
+			            "@part", [Part électrique]
+			        ),
+			        NOT ISBLANK ( [@part] )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( Classe ), PERCENTILEX.INC ( Parts, [@part], Classe / 5 ) )
+		formatString: 0.0 %
+		displayFolder: E. Territoires
+		lineageTag: d7a9dfdf-a839-594d-a4a1-d348d35345a7
+
+	/// Classe du département, de 1 (part électrique la plus faible) à 5 (la plus forte). Chaque classe compte un cinquième des départements.
+	measure 'Classe de la carte' =
+			VAR Part = [Part électrique]
+			VAR Parts =
+			    FILTER (
+			        ADDCOLUMNS (
+			            FILTER ( ALL ( dim_geographie ), dim_geographie[code_departement] <> "00" ),
+			            "@part", [Part électrique]
+			        ),
+			        NOT ISBLANK ( [@part] )
+			    )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_geographie[id_geographie] ) && NOT ISBLANK ( Part ),
+			        SWITCH (
+			            TRUE (),
+			            Part <= PERCENTILEX.INC ( Parts, [@part], 0.2 ), 1,
+			            Part <= PERCENTILEX.INC ( Parts, [@part], 0.4 ), 2,
+			            Part <= PERCENTILEX.INC ( Parts, [@part], 0.6 ), 3,
+			            Part <= PERCENTILEX.INC ( Parts, [@part], 0.8 ), 4,
+			            5
+			        )
+			    )
+		formatString: 0
+		displayFolder: E. Territoires
+		lineageTag: a29cca9f-25ac-5797-97c9-1faaaf7113af
+
+	/// Couleur de la classe du département. Gris si aucune donnée.
+	measure 'Couleur de la carte' =
+			SWITCH (
+			    [Classe de la carte],
+			    1, "#D5EAE6",
+			    2, "#9ECFC5",
+			    3, "#66B3A6",
+			    4, "#388478",
+			    5, "#0A5449",
+			    "#C9CED6"
+			)
+		displayFolder: E. Territoires
+		lineageTag: c706a5c1-4a1c-5f10-8b9b-cbc84d2853e1
+
+	/// Couleur associée à chaque classe dans la légende de la carte.
+	measure 'Couleur de la légende' =
+			SWITCH (
+			    SELECTEDVALUE ( classe_carte[classe] ),
+			    1, "#D5EAE6",
+			    2, "#9ECFC5",
+			    3, "#66B3A6",
+			    4, "#388478",
+			    5, "#0A5449"
+			)
+		displayFolder: E. Territoires
+		lineageTag: a4f576c4-d347-5946-bc5a-bc9c829ce63d
+
+	/// Intervalle de part électrique de chaque classe de la carte.
+	measure 'Libellé de la légende' =
+			VAR Classe = SELECTEDVALUE ( classe_carte[classe] )
+			VAR Haute = [Borne de classe]
+			VAR Basse = CALCULATE ( [Borne de classe], classe_carte[classe] = Classe - 1 )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Classe ) || ISBLANK ( Haute ), BLANK (),
+			        Classe = 1, "jusqu'à " & FORMAT ( Haute, "0.0 %", "fr-FR" ),
+			        Classe = 5, "plus de " & FORMAT ( Basse, "0.0 %", "fr-FR" ),
+			        FORMAT ( 100 * Basse, "0.0", "fr-FR" ) & " à " & FORMAT ( Haute, "0.0 %", "fr-FR" )
+			    )
+		displayFolder: E. Territoires
+		lineageTag: 96988ba4-854b-50cd-9498-f79a5b606477
+
+	/// Volume annuel du modèle choisi dans la liste A (AEE). Vide si aucun modèle ou plusieurs modèles sont choisis.
+	measure 'Modèle A' =
+			VAR Choix = SELECTEDVALUE ( comparateur_modele_a[id_modele] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Choix ),
+			        CALCULATE (
+			            [Immatriculations modèles],
+			            REMOVEFILTERS ( dim_marque ),
+			            REMOVEFILTERS ( dim_modele ),
+			            dim_modele[id_modele] = Choix
+			        )
+			    )
+		formatString: #,0
+		displayFolder: F. Comparateur
+		lineageTag: 93c05c81-43ee-5308-80d8-11bb182cf740
+
+	/// Part de marché du modèle A dans le total AEE.
+	measure 'Part modèle A' = DIVIDE ( [Modèle A], [Total AEE] )
+		formatString: 0.00 %
+		displayFolder: F. Comparateur
+		lineageTag: e1983f5c-e158-5af0-8b9f-80c8ab9e6ff8
+
+	/// Rang national du modèle A pour l'année affichée.
+	measure 'Rang modèle A' =
+			VAR Choix = SELECTEDVALUE ( comparateur_modele_a[id_modele] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Choix ),
+			        CALCULATE (
+			            [Rang modèle],
+			            REMOVEFILTERS ( dim_marque ),
+			            REMOVEFILTERS ( dim_modele ),
+			            dim_modele[id_modele] = Choix
+			        )
+			    )
+		formatString: 0
+		displayFolder: F. Comparateur
+		lineageTag: e5b02cd6-68dd-57a8-9f0a-6d3689924bbe
+
+	/// Volume annuel du modèle choisi dans la liste B (AEE). Vide si aucun modèle ou plusieurs modèles sont choisis.
+	measure 'Modèle B' =
+			VAR Choix = SELECTEDVALUE ( comparateur_modele_b[id_modele] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Choix ),
+			        CALCULATE (
+			            [Immatriculations modèles],
+			            REMOVEFILTERS ( dim_marque ),
+			            REMOVEFILTERS ( dim_modele ),
+			            dim_modele[id_modele] = Choix
+			        )
+			    )
+		formatString: #,0
+		displayFolder: F. Comparateur
+		lineageTag: cd887215-ea89-51af-9b38-56ed5c25cbd4
+
+	/// Part de marché du modèle B dans le total AEE.
+	measure 'Part modèle B' = DIVIDE ( [Modèle B], [Total AEE] )
+		formatString: 0.00 %
+		displayFolder: F. Comparateur
+		lineageTag: 631dbc99-d6be-5381-8457-6a59fa8f3883
+
+	/// Rang national du modèle B pour l'année affichée.
+	measure 'Rang modèle B' =
+			VAR Choix = SELECTEDVALUE ( comparateur_modele_b[id_modele] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Choix ),
+			        CALCULATE (
+			            [Rang modèle],
+			            REMOVEFILTERS ( dim_marque ),
+			            REMOVEFILTERS ( dim_modele ),
+			            dim_modele[id_modele] = Choix
+			        )
+			    )
+		formatString: 0
+		displayFolder: F. Comparateur
+		lineageTag: a6c4ba06-186a-5de6-83b2-88e285dee982
+
+	/// Volume du modèle A moins volume du modèle B (AEE).
+	measure 'Écart A - B' =
+			VAR VolumeA = [Modèle A]
+			VAR VolumeB = [Modèle B]
+			RETURN
+			    IF ( NOT ISBLANK ( VolumeA ) && NOT ISBLANK ( VolumeB ), VolumeA - VolumeB )
+		formatString: +#,0;-#,0;0
+		displayFolder: F. Comparateur
+		lineageTag: 4ab08bdd-ed03-5771-b0b4-a56e21fc8924
+
+	/// Titre du comparateur, avec les deux modèles choisis.
+	measure 'Titre comparateur' =
+			VAR NomA = SELECTEDVALUE ( comparateur_modele_a[modele_complet] )
+			VAR NomB = SELECTEDVALUE ( comparateur_modele_b[modele_complet] )
+			RETURN
+			    IF (
+			        ISBLANK ( NomA ) || ISBLANK ( NomB ),
+			        "Comparer deux modèles : choisir un modèle dans chaque liste",
+			        NomA & " et " & NomB & " : immatriculations par an"
+			    )
+		displayFolder: G. Textes et affichage
+		lineageTag: ed7dd1b4-630a-5f74-b3a2-9e58d9782b93
+
+	/// Phrase de synthèse du comparateur, sur la dernière année AEE disponible.
+	measure 'Bilan comparateur' =
+			VAR Derniere =
+			    CALCULATE (
+			        MAX ( fait_immatriculations_modeles[annee] ),
+			        ALL ( fait_immatriculations_modeles )
+			    )
+			VAR NomA = SELECTEDVALUE ( comparateur_modele_a[modele_complet] )
+			VAR NomB = SELECTEDVALUE ( comparateur_modele_b[modele_complet] )
+			VAR VolumeA = CALCULATE ( [Modèle A], REMOVEFILTERS ( dim_annee ), dim_annee[annee] = Derniere )
+			VAR VolumeB = CALCULATE ( [Modèle B], REMOVEFILTERS ( dim_annee ), dim_annee[annee] = Derniere )
+			VAR RangA = CALCULATE ( [Rang modèle A], REMOVEFILTERS ( dim_annee ), dim_annee[annee] = Derniere )
+			VAR RangB = CALCULATE ( [Rang modèle B], REMOVEFILTERS ( dim_annee ), dim_annee[annee] = Derniere )
+			RETURN
+			    IF (
+			        ISBLANK ( NomA ) || ISBLANK ( NomB ),
+			        "Les volumes par modèle sont comparables de 2020 à 2025.",
+			        "En " & Derniere & " (provisoire), " & NomA & " : "
+			            & IF ( ISBLANK ( VolumeA ), "aucune immatriculation", FORMAT ( VolumeA, "#,0", "fr-FR" ) & ", rang " & RangA )
+			            & " ; " & NomB & " : "
+			            & IF ( ISBLANK ( VolumeB ), "aucune immatriculation", FORMAT ( VolumeB, "#,0", "fr-FR" ) & ", rang " & RangB )
+			            & "."
+			    )
+		displayFolder: G. Textes et affichage
+		lineageTag: 0bde8b99-38ce-5461-91bf-3cdf5352bb66
+
+	/// Titre du classement des marques, avec l'année affichée.
+	measure 'Titre marques' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			VAR Statut = SELECTEDVALUE ( dim_annee[statut_aee] )
+			RETURN
+			    "Dix premières marques, " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee ) & IF ( Statut = "Provisoire", " (provisoire)" )
+		displayFolder: G. Textes et affichage
+		lineageTag: 214a6756-5538-5f16-a2c2-a27cec2d47cb
+
+	/// Titre du classement des modèles, avec l'année affichée.
+	measure 'Titre modèles' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			VAR Statut = SELECTEDVALUE ( dim_annee[statut_aee] )
+			RETURN
+			    "Dix premiers modèles, " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee ) & IF ( Statut = "Provisoire", " (provisoire)" )
+		displayFolder: G. Textes et affichage
+		lineageTag: a3f8df7c-a912-50fc-a165-517adcd5a48b
+
+	/// Titre du tableau détaillé, avec l'année affichée.
+	measure 'Titre tableau modèles' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			VAR Statut = SELECTEDVALUE ( dim_annee[statut_aee] )
+			RETURN
+			    "Classement détaillé des modèles, " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee ) & IF ( Statut = "Provisoire", " (provisoire)" )
+		displayFolder: G. Textes et affichage
+		lineageTag: c33610b5-c1e8-5c18-b053-97533a8cc6cc
+
+	/// Titre de la répartition par motorisation, avec l'année affichée.
+	measure 'Titre motorisations' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    "Répartition par motorisation, " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee )
+		displayFolder: G. Textes et affichage
+		lineageTag: 1a7c556b-1d2a-54be-bc93-f9ff3ee01aec
+
+	/// Titre de la carte, avec l'année affichée.
+	measure 'Titre carte' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    "Part de l'électrique par département, " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee )
+		displayFolder: G. Textes et affichage
+		lineageTag: 4a4d6a5d-5f73-5db7-a156-a6a57a5d0af9
+
+	/// Titre du tableau des départements, avec l'année affichée.
+	measure 'Titre départements' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    "Départements classés par part électrique, " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee )
+		displayFolder: G. Textes et affichage
+		lineageTag: c90e0f2a-9c72-55f6-9f4f-03527cff9ac6
+
+	/// Titre de la comparaison des régions, avec l'année affichée.
+	measure 'Titre régions' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    "Motorisations par région, " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee )
+		displayFolder: G. Textes et affichage
+		lineageTag: e0afa7e6-e590-5b8b-a9fd-272152d6a807
+
+	/// Libellé de la carte du volume annuel.
+	measure 'Libellé immatriculations' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    "Immatriculations en " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee )
+		displayFolder: G. Textes et affichage
+		lineageTag: c4312c12-27fb-53c2-9cbd-1bcf024b8003
+
+	/// Libellé de la carte de la part électrique.
+	measure 'Libellé électrique' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    "Part de l'électrique en " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee )
+		displayFolder: G. Textes et affichage
+		lineageTag: 8764ee68-0716-598a-98a3-975fd5456c31
+
+	/// Libellé de la carte du nombre de marques.
+	measure 'Libellé marques' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    "Marques présentes en " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee )
+		displayFolder: G. Textes et affichage
+		lineageTag: 717a6fe2-d5ef-56fe-bf5b-45dd9b024f59
+
+	/// Libellé de la carte du nombre de modèles.
+	measure 'Libellé modèles' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    "Modèles distincts en " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee )
+		displayFolder: G. Textes et affichage
+		lineageTag: f2f64835-a486-5330-b858-2795866112e7
+
+	/// Libellé de la carte du cumul de l'année en cours, avec les mois couverts.
+	measure 'Libellé année en cours' =
+			VAR DernierMois =
+			    CALCULATE (
+			        MAX ( fait_marche_mensuel[date] ),
+			        REMOVEFILTERS ( dim_date ),
+			        REMOVEFILTERS ( dim_annee )
+			    )
+			RETURN
+			    "Cumul janvier-" & FORMAT ( DernierMois, "mmmm", "fr-FR" ) & " " & YEAR ( DernierMois )
+		displayFolder: G. Textes et affichage
+		lineageTag: daf63806-e3f6-58b1-a222-6118fbbc930b
+
+	/// Constat calculé : volume de l'année, variation annuelle et écart avec 2019 (SDES).
+	measure 'Constat marché' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			VAR Volume = [Immatriculations marché]
+			VAR Variation = [Variation marché %]
+			VAR Depuis2019 = [Variation marché depuis 2019 %]
+			RETURN
+			    IF (
+			        ISBLANK ( Annee ) || ISBLANK ( Volume ),
+			        "Choisir une seule année pour lire le constat.",
+			        "En " & Annee & ", " & FORMAT ( Volume, "#,0", "fr-FR" ) & " voitures neuves ont été immatriculées"
+			            & IF ( NOT ISBLANK ( Variation ), ", soit " & FORMAT ( Variation, "+0.0 %;-0.0 %", "fr-FR" ) & " en un an" )
+			            & IF ( Annee > 2019, " et " & FORMAT ( Depuis2019, "+0.0 %;-0.0 %", "fr-FR" ) & " par rapport à 2019" )
+			            & "."
+			    )
+		displayFolder: G. Textes et affichage
+		lineageTag: 33a79c7c-2ad9-5b7c-884a-f37f5b68f6ad
+
+	/// Constat calculé : parts de l'électrique, des hybrides et du diesel (SDES).
+	measure 'Constat motorisation' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Annee ) && NOT ISBLANK ( [Immatriculations marché] ),
+			        "L'électrique représente " & FORMAT ( [Part électrique], "0.0 %", "fr-FR" )
+			            & " du marché, les hybrides " & FORMAT ( [Part hybride], "0.0 %", "fr-FR" )
+			            & " et le diesel " & FORMAT ( [Part diesel], "0.0 %", "fr-FR" ) & "."
+			    )
+		displayFolder: G. Textes et affichage
+		lineageTag: d94f5eae-82a6-5912-bb04-db6f3925f413
+
+	/// Constat calculé : première marque et premier modèle de l'année (AEE).
+	measure 'Constat modèles' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			VAR Marque = [Première marque]
+			VAR Modele = [Premier modèle]
+			VAR PartMarque =
+			    CALCULATE ( [Part de marché], REMOVEFILTERS ( dim_marque ), dim_marque[marque] = Marque )
+			VAR PartModele =
+			    CALCULATE (
+			        [Part de marché],
+			        REMOVEFILTERS ( dim_marque ),
+			        REMOVEFILTERS ( dim_modele ),
+			        dim_modele[modele_complet] = Modele
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Annee ) && NOT ISBLANK ( [Immatriculations modèles] ),
+			        Marque & " est la première marque (" & FORMAT ( PartMarque, "0.0 %", "fr-FR" ) & " du total AEE) et la "
+			            & Modele & " le premier modèle (" & FORMAT ( PartModele, "0.0 %", "fr-FR" ) & ")."
+			    )
+		displayFolder: G. Textes et affichage
+		lineageTag: e7ebec7c-a3b4-556c-b21c-85948261f702
+
+	/// Couleur d'une variation : vert pour une hausse, rouge pour une baisse, gris sinon. Le signe reste toujours affiché.
+	measure 'Couleur variation' =
+			VAR Valeur = [Variation marché %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Valeur ), "#5B6470", Valeur > 0, "#1F7A5C", Valeur < 0, "#B3372B", "#5B6470" )
+		displayFolder: G. Textes et affichage
+		lineageTag: 23bc1ddd-fb8e-596c-84a3-b93105d354d9
+
+	/// Couleur de la variation annuelle d'un modèle ou d'une marque.
+	measure 'Couleur variation modèle' =
+			VAR Valeur = [Variation comparable %]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Valeur ), "#5B6470", Valeur > 0, "#1F7A5C", Valeur < 0, "#B3372B", "#5B6470" )
+		displayFolder: G. Textes et affichage
+		lineageTag: eeab8dcd-ea02-593f-a54a-d9281c621708
+
+	/// Couleur de la variation de rang d'un modèle.
+	measure 'Couleur variation rang' =
+			VAR Valeur = [Variation du rang]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Valeur ), "#5B6470", Valeur > 0, "#1F7A5C", Valeur < 0, "#B3372B", "#5B6470" )
+		displayFolder: G. Textes et affichage
+		lineageTag: c4d100db-28a8-5c2c-9403-ae26acecb00f
+
+	/// Fond de la matrice des rangs : foncé pour la première place, de plus en plus clair ensuite, blanc au-delà de la dixième.
+	measure 'Couleur du rang' =
+			VAR Rang = [Rang modèle]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Rang ), "#FFFFFF",
+			        Rang = 1, "#1B2F45",
+			        Rang <= 3, "#5F7F9F",
+			        Rang <= 5, "#A9BED3",
+			        Rang <= 10, "#DCE5EE",
+			        "#FFFFFF"
+			    )
+		displayFolder: G. Textes et affichage
+		lineageTag: ce7a9b01-04f7-5ef4-ac5a-efcc566f4161
+
+	/// Texte blanc sur les fonds foncés de la matrice des rangs, anthracite ailleurs.
+	measure 'Couleur texte du rang' =
+			VAR Rang = [Rang modèle]
+			RETURN
+			    IF ( NOT ISBLANK ( Rang ) && Rang <= 3, "#FFFFFF", "#23282E" )
+		displayFolder: G. Textes et affichage
+		lineageTag: 013a03d4-debb-53e7-af8d-fa79304fb795
+
+	/// Titre de la comparaison mensuelle des deux dernières années publiées.
+	measure 'Titre marché mensuel' =
+			VAR Derniere = [Dernière année publiée]
+			RETURN
+			    "Immatriculations par mois, " & ( Derniere - 1 ) & " et " & Derniere
+		displayFolder: G. Textes et affichage
+		lineageTag: 1b79c820-e99b-51c9-8dfa-f41efacfe2e5
+
+	/// Volume annuel, affiché seulement pour le maximum, le minimum et la dernière année de la période visible.
+	measure 'Point repère du marché' =
+			VAR Volume = [Immatriculations marché]
+			VAR Annees =
+			    FILTER (
+			        ADDCOLUMNS ( ALLSELECTED ( dim_annee[annee] ), "@volume", [Immatriculations marché] ),
+			        NOT ISBLANK ( [@volume] )
+			    )
+			VAR Derniere = MAXX ( Annees, dim_annee[annee] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Volume )
+			            && ( Volume = MAXX ( Annees, [@volume] )
+			                || Volume = MINX ( Annees, [@volume] )
+			                || SELECTEDVALUE ( dim_annee[annee] ) = Derniere ),
+			        Volume
+			    )
+		formatString: #,0
+		displayFolder: A. Marché national
+		lineageTag: 4af73d91-321f-5c03-9f8c-3b29d50c45b7
+
+	/// Immatriculations mensuelles des deux dernières années publiées, pour les comparer mois par mois.
+	measure 'Immatriculations mensuelles récentes' =
+			VAR Derniere = [Dernière année publiée]
+			RETURN
+			    IF ( SELECTEDVALUE ( dim_annee[annee] ) >= Derniere - 1, [Immatriculations mensuelles] )
+		formatString: #,0
+		displayFolder: A. Marché national
+		lineageTag: c89ce645-e8f7-58a7-9110-7984e72f319e
+
+	/// Écart entre le total AEE et le total SDES d'une même année. Mesure la différence de périmètre entre les deux sources.
+	measure 'Écart AEE / SDES %' =
+			VAR TotalSDES = [Immatriculations marché]
+			VAR TotalAEE = [Immatriculations modèles]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( TotalSDES ) && NOT ISBLANK ( TotalAEE ),
+			        DIVIDE ( TotalAEE - TotalSDES, TotalSDES )
+			    )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: B. Constructeurs
+		lineageTag: b76709f7-1cbf-5092-977b-cdecc2031212
+
+	/// Couleur d'accent les années où le périmètre de l'AEE change.
+	measure 'Couleur écart AEE' = IF ( SELECTEDVALUE ( dim_annee[rupture_perimetre] ), "#C8442B", "#8FA3B8" )
+		displayFolder: G. Textes et affichage
+		lineageTag: 99a7df99-8812-5358-9229-b005b5235618
+
+	/// Titre du classement court des marques, avec l'année affichée.
+	measure 'Titre marques, vue d''ensemble' =
+			VAR Annee = SELECTEDVALUE ( dim_annee[annee] )
+			VAR Statut = SELECTEDVALUE ( dim_annee[statut_aee] )
+			RETURN
+			    "Huit premières marques, part en " & IF ( ISBLANK ( Annee ), "plusieurs années", "" & Annee ) & IF ( Statut = "Provisoire", " (provisoire)" )
+		displayFolder: G. Textes et affichage
+		lineageTag: f08289de-fd1a-5298-84ca-bc2f8faffaf0
+
+	column vide
+		dataType: string
+		isHidden
+		lineageTag: cbf292b3-dfb5-5239-9356-56d64c5906f7
+		summarizeBy: none
+		sourceColumn: vide
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mesures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [vide = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

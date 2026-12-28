@@ -1,0 +1,54 @@
+/// Une ligne par marque commerciale
+table dim_marque
+	lineageTag: adaedbd7-3c31-5cfb-9bbe-a623b29327eb
+
+	/// Clé technique, recalculée à chaque construction
+	column id_marque
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c3487f9c-7c2f-5111-84cf-839fe060b446
+		summarizeBy: none
+		sourceColumn: id_marque
+
+		annotation SummarizationSetBy = User
+
+	/// Marque commerciale normalisée
+	column marque
+		dataType: string
+		lineageTag: 0039f8ca-caa7-5a5c-9bd5-b51bc162862c
+		summarizeBy: none
+		sourceColumn: marque
+
+		annotation SummarizationSetBy = User
+
+	/// Première année présente dans les données
+	column premiere_annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c404d10-1714-5a3f-b84c-c6edb44c7c64
+		summarizeBy: none
+		sourceColumn: premiere_annee
+
+		annotation SummarizationSetBy = User
+
+	/// Dernière année présente dans les données
+	column derniere_annee
+		dataType: int64
+		formatString: 0
+		lineageTag: e9e5c6d9-c53c-54b9-b372-1bdf0aa52afd
+		summarizeBy: none
+		sourceColumn: derniere_annee
+
+		annotation SummarizationSetBy = User
+
+	partition dim_marque = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "dim_marque.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

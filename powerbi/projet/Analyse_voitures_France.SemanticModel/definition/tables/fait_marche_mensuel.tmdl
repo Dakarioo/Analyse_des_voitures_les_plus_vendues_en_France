@@ -1,0 +1,69 @@
+/// Une ligne par mois, France entière
+table fait_marche_mensuel
+	lineageTag: 2c84983e-e6a5-5d7f-9f68-4746daa99b96
+
+	/// Premier jour du mois
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 78dd0593-f269-5954-be2f-89517ff8658f
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Source de la mesure
+	column id_source
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e8e120b6-f324-598a-a268-beac688e3788
+		summarizeBy: none
+		sourceColumn: id_source
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre de voitures particulières neuves immatriculées
+	column volume
+		dataType: int64
+		formatString: #,0
+		lineageTag: 19bad29f-59e9-50d1-9ddb-2f1d240a75c4
+		summarizeBy: sum
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = User
+
+	/// Volume corrigé des saisons et des jours ouvrables
+	column volume_cvs_cjo
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c6eeb95-0344-5818-b114-7d3e1c02c0a7
+		summarizeBy: none
+		sourceColumn: volume_cvs_cjo
+
+		annotation SummarizationSetBy = User
+
+	/// Cumul depuis janvier : ne jamais additionner
+	column cumul_annuel
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 89538f31-f3d9-57dc-bdc2-cdb9963783ca
+		summarizeBy: none
+		sourceColumn: cumul_annuel
+
+		annotation SummarizationSetBy = User
+
+	partition fait_marche_mensuel = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "fait_marche_mensuel.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

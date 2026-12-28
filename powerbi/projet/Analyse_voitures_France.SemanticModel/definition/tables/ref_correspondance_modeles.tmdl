@@ -1,0 +1,92 @@
+/// Une ligne par libellé d'origine et règle appliquée
+table ref_correspondance_modeles
+	isHidden
+	lineageTag: b91fe7b2-c88c-5045-8cc8-1855cf3eda5f
+
+	/// Modèle
+	column id_modele
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 64b8801c-1d1d-57c2-9e5e-b4cd9fbe81af
+		summarizeBy: none
+		sourceColumn: id_modele
+
+		annotation SummarizationSetBy = User
+
+	/// Marque telle que publiée
+	column marque_source
+		dataType: string
+		lineageTag: 7c7fc3a2-0465-5020-b0e7-074d84b32396
+		summarizeBy: none
+		sourceColumn: marque_source
+
+		annotation SummarizationSetBy = User
+
+	/// Dénomination commerciale telle que publiée
+	column libelle_source
+		dataType: string
+		lineageTag: c656f058-5624-583e-92fa-6f3df4808e13
+		summarizeBy: none
+		sourceColumn: libelle_source
+
+		annotation SummarizationSetBy = User
+
+	/// Ligne de config/marques.csv, ou libelle_nettoye
+	column regle_marque
+		dataType: string
+		lineageTag: 31b85490-45da-5248-825a-922b6b2e07b3
+		summarizeBy: none
+		sourceColumn: regle_marque
+
+		annotation SummarizationSetBy = User
+
+	/// Règle de config/model_mapping.csv, ou libelle_nettoye
+	column regle_modele
+		dataType: string
+		lineageTag: 3a85ce9a-e30f-512c-9035-efd89dd5ad0a
+		summarizeBy: none
+		sourceColumn: regle_modele
+
+		annotation SummarizationSetBy = User
+
+	/// Première année du libellé
+	column premiere_annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 88d30313-a59d-51ad-8ffc-fca5784311f4
+		summarizeBy: none
+		sourceColumn: premiere_annee
+
+		annotation SummarizationSetBy = User
+
+	/// Dernière année du libellé
+	column derniere_annee
+		dataType: int64
+		formatString: 0
+		lineageTag: f5da2d27-08e3-53f8-a1c0-ed664f157cbc
+		summarizeBy: none
+		sourceColumn: derniere_annee
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre de voitures particulières neuves immatriculées
+	column volume
+		dataType: int64
+		formatString: #,0
+		lineageTag: d1be1d2a-cc0d-5f20-91e4-f881ee1a42de
+		summarizeBy: none
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = User
+
+	partition ref_correspondance_modeles = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "ref_correspondance_modeles.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

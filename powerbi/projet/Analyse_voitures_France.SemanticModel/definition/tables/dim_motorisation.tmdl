@@ -1,0 +1,110 @@
+/// Une ligne par catégorie de motorisation
+table dim_motorisation
+	lineageTag: ee3d8d76-01c3-5e21-b25d-7c3f2ba20091
+
+	/// Clé technique
+	column id_motorisation
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 67cb4807-f3c5-52bf-a1e6-fd76675ecf6f
+		summarizeBy: none
+		sourceColumn: id_motorisation
+
+		annotation SummarizationSetBy = User
+
+	/// Catégorie détaillée
+	column motorisation
+		dataType: string
+		lineageTag: 517178ec-0a1a-5d84-a692-a3d0be8905ac
+		summarizeBy: none
+		sourceColumn: motorisation
+		sortByColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	/// Regroupement comparable sur toute la période
+	column energie_principale
+		dataType: string
+		lineageTag: cc53b1b3-c6f3-5a55-a502-a4303f7b5c6c
+		summarizeBy: none
+		sourceColumn: energie_principale
+
+		annotation SummarizationSetBy = User
+
+	/// Ordre d'affichage
+	column ordre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dea070e0-43df-58c0-990f-6fc55949619a
+		summarizeBy: none
+		sourceColumn: ordre
+
+		annotation SummarizationSetBy = User
+
+	/// Précision de périmètre
+	column note
+		dataType: string
+		lineageTag: fd017b37-2638-580e-a956-fe0b31389d98
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = User
+
+	/// Regroupement affiché dans le rapport : les hybrides non rechargeables essence et diesel sont réunis
+	column groupe_motorisation
+		dataType: string
+		lineageTag: e8cc5774-96c3-5b4e-8137-851cddfd4fa9
+		summarizeBy: none
+		sourceColumn: groupe_motorisation
+		sortByColumn: ordre_groupe
+
+		annotation SummarizationSetBy = User
+
+	/// Ordre d'affichage de groupe_motorisation
+	column ordre_groupe
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d065f063-ab29-53ac-8dcd-41cec642c39d
+		summarizeBy: none
+		sourceColumn: ordre_groupe
+
+		annotation SummarizationSetBy = User
+
+	/// Thermique, hybride, électrique ou autre
+	column famille_motorisation
+		dataType: string
+		lineageTag: 3a187e5a-4f81-518c-90ff-b06b9fbf2957
+		summarizeBy: none
+		sourceColumn: famille_motorisation
+		sortByColumn: ordre_famille
+
+		annotation SummarizationSetBy = User
+
+	/// Ordre d'affichage de famille_motorisation
+	column ordre_famille
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 23bd588a-247b-5865-8b67-10af8ebbc595
+		summarizeBy: none
+		sourceColumn: ordre_famille
+
+		annotation SummarizationSetBy = User
+
+	partition dim_motorisation = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "dim_motorisation.parquet")),
+				    Groupe = Table.AddColumn(Source, "groupe_motorisation", each if [motorisation] = "Essence hybride non rechargeable" or [motorisation] = "Diesel hybride non rechargeable" then "Hybride non rechargeable" else [motorisation], type text),
+				    OrdreGroupe = Table.AddColumn(Groupe, "ordre_groupe", each List.PositionOf({"Essence thermique", "Essence (hybridation non distinguée)", "Diesel thermique", "Diesel (hybridation non distinguée)", "Hybride non rechargeable", "Hybride rechargeable", "Électrique et hydrogène", "Gaz et autres"}, [groupe_motorisation]) + 1, Int64.Type),
+				    Famille = Table.AddColumn(OrdreGroupe, "famille_motorisation", each if [motorisation] = "Essence thermique" or [motorisation] = "Diesel thermique" then "Thermique" else if Text.Contains([motorisation], "non distinguée") then "Thermique ou hybride" else if Text.Contains(Text.Lower([motorisation]), "hybride") then "Hybride" else [motorisation], type text),
+				    Resultat = Table.AddColumn(Famille, "ordre_famille", each List.PositionOf({"Thermique", "Thermique ou hybride", "Hybride", "Électrique et hydrogène", "Gaz et autres"}, [famille_motorisation]) + 1, Int64.Type)
+				in
+				    Resultat
+
+	annotation PBI_ResultType = Table
+

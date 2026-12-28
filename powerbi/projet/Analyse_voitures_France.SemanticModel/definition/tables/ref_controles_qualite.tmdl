@@ -1,0 +1,78 @@
+/// Une ligne par contrôle
+table ref_controles_qualite
+	lineageTag: 7ec7ff4b-7d4c-51ba-a8ef-cca9e3de1f3c
+
+	/// Identifiant du contrôle
+	column controle
+		dataType: string
+		lineageTag: b46cecbb-4e9f-5ba6-85a3-92d949440027
+		summarizeBy: none
+		sourceColumn: controle
+
+		annotation SummarizationSetBy = User
+
+	/// Structure, métier, historique ou agrégats
+	column famille
+		dataType: string
+		lineageTag: 1691a2a8-ab7c-5d95-b043-e65492804b97
+		summarizeBy: none
+		sourceColumn: famille
+
+		annotation SummarizationSetBy = User
+
+	/// Ce qui est vérifié
+	column libelle
+		dataType: string
+		lineageTag: dfaf1503-fbd9-5381-91db-232835f231a1
+		summarizeBy: none
+		sourceColumn: libelle
+
+		annotation SummarizationSetBy = User
+
+	/// Critique (bloque Gold) ou alerte
+	column niveau
+		dataType: string
+		lineageTag: 440fa5fd-ba09-538b-8987-221d8b30952b
+		summarizeBy: none
+		sourceColumn: niveau
+
+		annotation SummarizationSetBy = User
+
+	/// Réussi, échoué ou non exécuté
+	column statut
+		dataType: string
+		lineageTag: 6e69d579-9352-57cd-9767-a953e1f81665
+		summarizeBy: none
+		sourceColumn: statut
+
+		annotation SummarizationSetBy = User
+
+	/// Résultat observé
+	column mesure
+		dataType: string
+		lineageTag: ec958b41-426a-599a-80d8-a0a7e1feba0d
+		summarizeBy: none
+		sourceColumn: mesure
+
+		annotation SummarizationSetBy = User
+
+	/// Résultat affiché dans le rapport : Réussi, Alerte pour un contrôle d'alerte non satisfait, Échoué pour un contrôle critique non satisfait
+	column resultat
+		dataType: string
+		lineageTag: 96d3102b-e81e-562a-a9d5-303bbe0a1843
+		summarizeBy: none
+		sourceColumn: resultat
+
+		annotation SummarizationSetBy = User
+
+	partition ref_controles_qualite = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "ref_controles_qualite.parquet")),
+				    Resultat = Table.AddColumn(Source, "resultat", each if [statut] = "Échoué" and [niveau] = "Alerte" then "Alerte" else [statut], type text)
+				in
+				    Resultat
+
+	annotation PBI_ResultType = Table
+

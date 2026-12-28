@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Analyse_voitures_France"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6bd0515c-f2ad-5237-9cab-bed3d6d9dc31"
+  }
+}

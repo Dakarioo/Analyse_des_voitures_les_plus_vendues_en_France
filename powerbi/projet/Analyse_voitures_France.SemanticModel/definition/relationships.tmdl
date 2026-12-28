@@ -1,0 +1,48 @@
+relationship 5fbb807c-c786-5314-83b6-700137d84f73
+	fromColumn: fait_immatriculations_modeles.annee
+	toColumn: dim_annee.annee
+
+relationship 8a1bd946-9823-5c17-81c4-7d76033b71ae
+	fromColumn: fait_immatriculations_geographiques.annee
+	toColumn: dim_annee.annee
+
+relationship 2b36fb36-14c3-52bf-89c9-b8bbce30b05e
+	fromColumn: dim_date.annee
+	toColumn: dim_annee.annee
+
+relationship 3b43f52f-c018-5c4a-b7e5-7682121b32dc
+	fromColumn: fait_marche_mensuel.date
+	toColumn: dim_date.date
+
+relationship 2b6d0100-4f50-5b0e-8d41-b5e453444621
+	fromColumn: fait_immatriculations_modeles.id_marque
+	toColumn: dim_marque.id_marque
+
+relationship d1865c9b-9c66-518b-a771-792608df4cad
+	fromColumn: fait_immatriculations_modeles.id_modele
+	toColumn: dim_modele.id_modele
+
+relationship e584d297-2fb2-53a9-b8a6-6ee310fb6abd
+	fromColumn: fait_immatriculations_modeles.id_motorisation
+	toColumn: dim_motorisation.id_motorisation
+
+relationship 1d374401-3f24-5943-841c-b5877090742b
+	fromColumn: fait_immatriculations_geographiques.id_motorisation
+	toColumn: dim_motorisation.id_motorisation
+
+relationship a00a511c-dac7-5bf7-9acd-81d819a11af2
+	fromColumn: fait_immatriculations_geographiques.id_geographie
+	toColumn: dim_geographie.id_geographie
+
+relationship d4aeb6ad-57b6-5920-a17e-9bb8eaa3dac1
+	fromColumn: fait_immatriculations_modeles.id_source
+	toColumn: dim_source.id_source
+
+relationship 790eface-7b90-5c0e-9ba8-9cb20e6893ec
+	fromColumn: fait_immatriculations_geographiques.id_source
+	toColumn: dim_source.id_source
+
+relationship b91b06f7-227e-524c-abfb-f78035c7f8d0
+	fromColumn: fait_marche_mensuel.id_source
+	toColumn: dim_source.id_source
+

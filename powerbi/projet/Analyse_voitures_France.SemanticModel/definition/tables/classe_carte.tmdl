@@ -1,0 +1,25 @@
+/// Cinq classes de la légende de la carte. Sans relation.
+table classe_carte
+	isHidden
+	lineageTag: 3632b3af-2760-5969-96ab-96352ddf7b99
+
+	/// Numéro de classe, de 1 à 5
+	column classe
+		dataType: int64
+		formatString: 0
+		lineageTag: 3624c839-8d09-52a7-b7ce-b72c82afae7a
+		summarizeBy: none
+		sourceColumn: classe
+
+		annotation SummarizationSetBy = User
+
+	partition classe_carte = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromColumns({{1, 2, 3, 4, 5}}, type table [classe = Int64.Type])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

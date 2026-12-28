@@ -1,0 +1,124 @@
+/// Une ligne par jour, du 1er janvier de la première année au 31 décembre de la dernière
+table dim_date
+	lineageTag: 19ce60d0-9dd1-53a5-b15a-a111c92323c4
+	dataCategory: Time
+
+	/// Jour
+	column date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 2390545d-0131-5a5a-9b8a-c6bd1fcaf094
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Année civile
+	column annee
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d4ab4943-214e-5b19-895b-73c029953c96
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	/// Trimestre, de 1 à 4
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 227e522b-c599-5106-8e83-9c99a1da5c9a
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = User
+
+	/// Mois, de 1 à 12
+	column mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 02727a2c-d7f0-5a78-8b82-24dc9073d81a
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	/// Nom du mois ; à trier par la colonne mois
+	column nom_mois
+		dataType: string
+		lineageTag: fd83e60a-7e28-50e7-b29a-f10d0adcd4c8
+		summarizeBy: none
+		sourceColumn: nom_mois
+		sortByColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	/// Mois au format AAAA-MM
+	column annee_mois
+		dataType: string
+		lineageTag: 1aae60fd-3498-5800-80e1-a65192c137fd
+		summarizeBy: none
+		sourceColumn: annee_mois
+
+		annotation SummarizationSetBy = User
+
+	/// Mois abrégé en français, trié par mois
+	column mois_court
+		dataType: string
+		lineageTag: cd48733c-469d-5a76-94d7-08dec4aa9511
+		summarizeBy: none
+		sourceColumn: mois_court
+		sortByColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	/// Année et mois au format AAAAMM, ordre chronologique
+	column annee_mois_num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f23aab23-0459-55b5-80f3-08521d23987c
+		summarizeBy: none
+		sourceColumn: annee_mois_num
+
+		annotation SummarizationSetBy = User
+
+	/// Mois abrégé et année, trié chronologiquement
+	column libelle_mois
+		dataType: string
+		lineageTag: b9c9e377-bfa9-501a-bdee-b8b9ac546c62
+		summarizeBy: none
+		sourceColumn: libelle_mois
+		sortByColumn: annee_mois_num
+
+		annotation SummarizationSetBy = User
+
+	/// Vrai si les douze mois de l'année sont publiés, repris de dim_annee
+	column annee_complete
+		dataType: boolean
+		lineageTag: ba5955c1-076e-57ed-808c-1f35a99a76dd
+		summarizeBy: none
+		sourceColumn: annee_complete
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "dim_date.parquet")),
+				    Abreviations = {"janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."},
+				    MoisCourt = Table.AddColumn(Source, "mois_court", each Abreviations{[mois] - 1}, type text),
+				    Ordre = Table.AddColumn(MoisCourt, "annee_mois_num", each [annee] * 100 + [mois], Int64.Type),
+				    Libelle = Table.AddColumn(Ordre, "libelle_mois", each [mois_court] & " " & Text.From([annee]), type text),
+				    Jointure = Table.NestedJoin(Libelle, {"annee"}, dim_annee, {"annee"}, "a", JoinKind.LeftOuter),
+				    Resultat = Table.ExpandTableColumn(Jointure, "a", {"annee_complete"}, {"annee_complete"})
+				in
+				    Resultat
+
+	annotation PBI_ResultType = Table
+

@@ -19,6 +19,11 @@ data/silver/
 data/gold/
 data/quarantine/
 
+# Power BI Desktop : cache des données et réglages propres au poste
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+
 # Éditeurs et système
 .vscode/
 .idea/

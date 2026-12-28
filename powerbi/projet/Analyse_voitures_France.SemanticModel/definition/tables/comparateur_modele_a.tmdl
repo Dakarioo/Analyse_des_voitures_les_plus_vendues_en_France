@@ -1,0 +1,35 @@
+/// Liste indépendante pour choisir le modèle A du comparateur. Sans relation : seules les mesures du dossier F la lisent.
+table comparateur_modele_a
+	lineageTag: a0c07d86-192a-5a93-975e-488e8b14f664
+
+	/// Clé technique du modèle
+	column id_modele
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 204aae0e-1dcc-5101-bd64-cbc6ac010852
+		summarizeBy: none
+		sourceColumn: id_modele
+
+		annotation SummarizationSetBy = User
+
+	/// Marque et modèle
+	column modele_complet
+		dataType: string
+		lineageTag: 2a9044e2-5cef-545a-aa21-e13c652719ad
+		summarizeBy: none
+		sourceColumn: modele_complet
+
+		annotation SummarizationSetBy = User
+
+	partition comparateur_modele_a = m
+		mode: import
+		source =
+				let
+				    Actifs = Table.SelectRows(dim_modele, each [gamme_identifiee] and [derniere_annee] >= 2020),
+				    Resultat = Table.SelectColumns(Actifs, {"id_modele", "modele_complet"})
+				in
+				    Resultat
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,114 @@
+/// Une ligne par année complète
+table indicateurs_marche
+	lineageTag: d2557cd7-4cf7-5397-bb93-470c31fbc992
+
+	/// Année civile d'immatriculation
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: 76b47e2e-dc03-50bd-b140-62e9897c9698
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	/// Total officiel du marché, source SDES
+	column volume_sdes
+		dataType: int64
+		formatString: 0
+		lineageTag: 156bb9c5-c13a-5887-8f1b-4817d4139e48
+		summarizeBy: none
+		sourceColumn: volume_sdes
+
+		annotation SummarizationSetBy = User
+
+	/// Évolution annuelle du total SDES
+	column evolution_sdes_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 46b63251-a83c-53f0-96e1-d3527dbcf6af
+		summarizeBy: none
+		sourceColumn: evolution_sdes_pct
+
+		annotation SummarizationSetBy = User
+
+	/// Total de la source par modèle, source AEE
+	column volume_aee
+		dataType: int64
+		formatString: 0
+		lineageTag: b572abd0-8d3a-5ce4-ac7e-fc3936488b8c
+		summarizeBy: none
+		sourceColumn: volume_aee
+
+		annotation SummarizationSetBy = User
+
+	/// 100 x (volume_aee - volume_sdes) / volume_sdes
+	column ecart_aee_sdes_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 64ae434f-dd55-5ba8-a1c4-74d091db6d6d
+		summarizeBy: none
+		sourceColumn: ecart_aee_sdes_pct
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre de marques présentes
+	column marques
+		dataType: int64
+		formatString: 0
+		lineageTag: 89a1e00e-bab7-57f2-8cc0-3094ae8b7d42
+		summarizeBy: none
+		sourceColumn: marques
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre de modèles identifiés présents
+	column modeles
+		dataType: int64
+		formatString: 0
+		lineageTag: 33acd638-7137-549b-8342-a9c3634e5678
+		summarizeBy: none
+		sourceColumn: modeles
+
+		annotation SummarizationSetBy = User
+
+	/// Part des dix premiers modèles dans le total AEE
+	column part_top_10_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 48734f37-de73-50a5-ab94-4aaee914dcdc
+		summarizeBy: none
+		sourceColumn: part_top_10_pct
+
+		annotation SummarizationSetBy = User
+
+	/// Part des vingt premiers modèles dans le total AEE
+	column part_top_20_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 02f34db6-0aa8-53cf-8624-e479ddbe557f
+		summarizeBy: none
+		sourceColumn: part_top_20_pct
+
+		annotation SummarizationSetBy = User
+
+	/// Somme des carrés des parts des marques, de 0 à 10 000
+	column hhi_marques
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 01d5d22d-d161-5d9a-b7c1-1cd0eaf73f7d
+		summarizeBy: none
+		sourceColumn: hhi_marques
+
+		annotation SummarizationSetBy = User
+
+	partition indicateurs_marche = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "indicateurs_marche.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

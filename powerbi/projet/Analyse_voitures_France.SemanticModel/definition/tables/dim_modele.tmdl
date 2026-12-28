@@ -1,0 +1,91 @@
+/// Une ligne par gamme commerciale au sein d'une marque
+table dim_modele
+	lineageTag: ace48602-847f-5de1-afc9-b31896bbf5ea
+
+	/// Clé technique, recalculée à chaque construction
+	column id_modele
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 510d39ce-298c-5586-aaab-341a53050bfd
+		summarizeBy: none
+		sourceColumn: id_modele
+
+		annotation SummarizationSetBy = User
+
+	/// Marque commerciale normalisée
+	column marque
+		dataType: string
+		lineageTag: 63c4c92a-4c0c-56eb-8441-f5595af37edf
+		summarizeBy: none
+		sourceColumn: marque
+
+		annotation SummarizationSetBy = User
+
+	/// Gamme commerciale, générations confondues
+	column modele
+		dataType: string
+		lineageTag: cbcc6b26-0b05-57ba-9a17-f86f532962c6
+		summarizeBy: none
+		sourceColumn: modele
+
+		annotation SummarizationSetBy = User
+
+	/// Marque et modèle, unique : libellé pour les visuels
+	column modele_complet
+		dataType: string
+		lineageTag: 67914332-10f2-5fb6-a2cc-dc7acc8f3a49
+		summarizeBy: none
+		sourceColumn: modele_complet
+
+		annotation SummarizationSetBy = User
+
+	/// Faux si la source ne précise pas le modèle
+	column gamme_identifiee
+		dataType: boolean
+		lineageTag: 177aa52e-ed3a-5e17-82de-551c88ef10ca
+		summarizeBy: none
+		sourceColumn: gamme_identifiee
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre de libellés d'origine regroupés
+	column libelles_source
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bd92ce5-bfb2-5508-ac89-42e509474b67
+		summarizeBy: none
+		sourceColumn: libelles_source
+
+		annotation SummarizationSetBy = User
+
+	/// Première année présente dans les données
+	column premiere_annee
+		dataType: int64
+		formatString: 0
+		lineageTag: dcb46c6a-8ffd-596b-a60e-c623ba2e1034
+		summarizeBy: none
+		sourceColumn: premiere_annee
+
+		annotation SummarizationSetBy = User
+
+	/// Dernière année présente dans les données
+	column derniere_annee
+		dataType: int64
+		formatString: 0
+		lineageTag: b8cdca94-da45-5de1-88b3-a6500a58b473
+		summarizeBy: none
+		sourceColumn: derniere_annee
+
+		annotation SummarizationSetBy = User
+
+	partition dim_modele = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "dim_modele.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

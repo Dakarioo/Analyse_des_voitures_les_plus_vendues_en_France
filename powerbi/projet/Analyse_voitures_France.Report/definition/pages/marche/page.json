@@ -1,0 +1,330 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "marche",
+  "displayName": "Vue d'ensemble",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F1F3F5'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F1F3F5'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "marche_s_annee",
+      "target": "marche_courbe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_annee",
+      "target": "marche_mois",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_annee",
+      "target": "marche_k_cumul",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_annee",
+      "target": "marche_s_periode",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_periode",
+      "target": "marche_s_annee",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_periode",
+      "target": "marche_k_marche",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_periode",
+      "target": "marche_k_elec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_periode",
+      "target": "marche_k_cumul",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_periode",
+      "target": "marche_k_marques",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_periode",
+      "target": "marche_k_modeles",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_periode",
+      "target": "marche_motorisations",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_periode",
+      "target": "marche_marques",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_periode",
+      "target": "marche_mois",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_s_periode",
+      "target": "marche_constat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_s_annee",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_s_periode",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_k_marche",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_k_elec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_k_cumul",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_k_marques",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_k_modeles",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_motorisations",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_marques",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_mois",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_courbe",
+      "target": "marche_constat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_s_annee",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_s_periode",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_k_marche",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_k_elec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_k_cumul",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_k_marques",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_k_modeles",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_courbe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_motorisations",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_marques",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_mois",
+      "target": "marche_constat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_motorisations",
+      "target": "marche_constat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_motorisations",
+      "target": "marche_k_marche",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_motorisations",
+      "target": "marche_k_elec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_motorisations",
+      "target": "marche_k_marques",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_motorisations",
+      "target": "marche_k_modeles",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_motorisations",
+      "target": "marche_k_cumul",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_motorisations",
+      "target": "marche_courbe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_motorisations",
+      "target": "marche_mois",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_motorisations",
+      "target": "marche_marques",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_marques",
+      "target": "marche_constat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_marques",
+      "target": "marche_k_marche",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_marques",
+      "target": "marche_k_elec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_marques",
+      "target": "marche_k_marques",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_marques",
+      "target": "marche_k_modeles",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_marques",
+      "target": "marche_k_cumul",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_marques",
+      "target": "marche_courbe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_marques",
+      "target": "marche_mois",
+      "type": "NoFilter"
+    },
+    {
+      "source": "marche_marques",
+      "target": "marche_motorisations",
+      "type": "NoFilter"
+    }
+  ]
+}

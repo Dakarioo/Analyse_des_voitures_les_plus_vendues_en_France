@@ -1,0 +1,70 @@
+/// Une ligne par département, plus une ligne pour les volumes non localisés
+table dim_geographie
+	lineageTag: 8576eb0b-cc14-5ee6-9c0d-491e2b1de366
+
+	/// Clé technique
+	column id_geographie
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c39598b0-ba53-5fa8-9fd1-03952db6a24d
+		summarizeBy: none
+		sourceColumn: id_geographie
+
+		annotation SummarizationSetBy = User
+
+	/// Code Insee du département, en texte
+	column code_departement
+		dataType: string
+		lineageTag: 5c9304a6-0a7d-5c32-8e4e-c4497d4a885e
+		summarizeBy: none
+		sourceColumn: code_departement
+
+		annotation SummarizationSetBy = User
+
+	/// Nom du département
+	column departement
+		dataType: string
+		lineageTag: 8c756802-6f01-52b1-bd55-d195d7ffed46
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = User
+
+	/// Code Insee de la région, en texte
+	column code_region
+		dataType: string
+		lineageTag: 45699d2e-9c70-5c54-b056-662314663d22
+		summarizeBy: none
+		sourceColumn: code_region
+
+		annotation SummarizationSetBy = User
+
+	/// Nom de la région
+	column region
+		dataType: string
+		lineageTag: d3808b00-0527-557e-9f80-6512bace10cf
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	/// Métropole, Outre-mer ou Non localisé
+	column zone
+		dataType: string
+		lineageTag: dee8977c-844b-52d2-bade-e22d4db332c8
+		summarizeBy: none
+		sourceColumn: zone
+
+		annotation SummarizationSetBy = User
+
+	partition dim_geographie = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "dim_geographie.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

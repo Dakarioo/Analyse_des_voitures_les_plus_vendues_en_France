@@ -1,0 +1,125 @@
+/// Année x modèle
+table indicateurs_modeles
+	isHidden
+	lineageTag: 6d2b70ef-f35d-50eb-a001-49904353734f
+
+	/// Année civile d'immatriculation
+	column annee
+		dataType: int64
+		formatString: 0
+		lineageTag: baa0e6c1-3ff6-5c91-af4b-d1e4e4cd6235
+		summarizeBy: none
+		sourceColumn: annee
+
+		annotation SummarizationSetBy = User
+
+	/// Modèle
+	column id_modele
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 32bd2c7f-a38a-5596-bfa5-3d9f1e4158d9
+		summarizeBy: none
+		sourceColumn: id_modele
+
+		annotation SummarizationSetBy = User
+
+	/// Nombre de voitures particulières neuves immatriculées
+	column volume
+		dataType: int64
+		formatString: #,0
+		lineageTag: 76077613-8785-519a-a429-8426dc600286
+		summarizeBy: none
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = User
+
+	/// 100 x volume / total AEE de l'année
+	column part_marche_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: caf3321a-f756-5220-a3c6-32b0afab7dd9
+		summarizeBy: none
+		sourceColumn: part_marche_pct
+
+		annotation SummarizationSetBy = User
+
+	/// Rang annuel par volume décroissant ; vide hors classement
+	column rang
+		dataType: int64
+		formatString: 0
+		lineageTag: 71046fb3-5c29-5b50-94c2-6411717020e0
+		summarizeBy: none
+		sourceColumn: rang
+
+		annotation SummarizationSetBy = User
+
+	/// Part cumulée des rangs 1 à n ; vide hors classement
+	column part_cumulee_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a5c99b17-ab17-5d1e-8e60-2b1854bc2a1c
+		summarizeBy: none
+		sourceColumn: part_cumulee_pct
+
+		annotation SummarizationSetBy = User
+
+	/// Volume de l'année précédente ; vide la première année
+	column volume_precedent
+		dataType: int64
+		formatString: 0
+		lineageTag: 834fe9da-fb67-5b36-9fc7-e031cca2e610
+		summarizeBy: none
+		sourceColumn: volume_precedent
+
+		annotation SummarizationSetBy = User
+
+	/// volume - volume_precedent
+	column evolution_volume
+		dataType: int64
+		formatString: 0
+		lineageTag: d866ab9c-077e-50d2-8e3a-886136de2920
+		summarizeBy: none
+		sourceColumn: evolution_volume
+
+		annotation SummarizationSetBy = User
+
+	/// 100 x evolution_volume / volume_precedent
+	column evolution_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1ea81fa7-a86b-5dd2-a0b1-5cb70169b2af
+		summarizeBy: none
+		sourceColumn: evolution_pct
+
+		annotation SummarizationSetBy = User
+
+	/// Rang précédent - rang : positif si la place s'améliore
+	column variation_rang
+		dataType: int64
+		formatString: 0
+		lineageTag: 0632e693-c5ad-5141-b30e-91f0ea06127e
+		summarizeBy: none
+		sourceColumn: variation_rang
+
+		annotation SummarizationSetBy = User
+
+	/// Faux si le périmètre de la source a changé depuis l'année précédente
+	column comparaison_fiable
+		dataType: boolean
+		lineageTag: 3dc204e4-44d9-579c-96df-018079656ef0
+		summarizeBy: none
+		sourceColumn: comparaison_fiable
+
+		annotation SummarizationSetBy = User
+
+	partition indicateurs_modeles = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierExports & "indicateurs_modeles.parquet"))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

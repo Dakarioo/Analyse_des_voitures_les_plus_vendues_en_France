@@ -1,0 +1,6 @@
+/// Dossier local des exports Gold, terminé par une barre oblique inverse. À adapter après un clonage.
+expression DossierExports = "C:\Users\anton\Desktop\Data_projets\Vente_Voiture_FR\data\exports\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c1ee1381-e789-5bb5-934f-531922a75122
+
+	annotation PBI_ResultType = Text
+
