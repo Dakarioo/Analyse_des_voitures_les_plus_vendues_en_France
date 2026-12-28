@@ -1,12 +1,14 @@
 /**
- * Captures du site compilé pour le rapport et le README : npm run vues
- * Le site doit être servi en local par « npm run preview ».
+ * Captures du site publié, pour le rapport et le README : npm run vues
+ * SITE_URL permet de photographier une autre version, par exemple celle de « npm run preview ».
  */
 import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
 
-const site = 'http://localhost:4173/Analyse_des_voitures_les_plus_vendues_en_France/'
+const site =
+  process.env.SITE_URL ??
+  'https://dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France/'
 const folder = new URL('../../reports/captures_site/', import.meta.url)
 await mkdir(folder, { recursive: true })
 

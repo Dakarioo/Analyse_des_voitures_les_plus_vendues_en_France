@@ -85,6 +85,25 @@ Le fichier `.env.example` rappelle cette variable. Le programme ne lit pas de fi
 
 **Nouveau modèle.** Il apparaît seul, avec son libellé remis en forme. Ajouter une ligne dans `config/model_mapping.csv` s'il doit rejoindre une gamme existante, puis relancer `transform` et les étapes suivantes. La première règle qui correspond l'emporte, dans l'ordre du fichier.
 
+## Mettre à jour le site
+
+Le site lit des fichiers calculés à partir des exports Gold. Après un nouveau `run-all` :
+
+```powershell
+python scripts/build_site_data.py
+python -m pytest tests/unit/test_site_data.py
+Set-Location site
+npm ci
+npm run partage
+npm run build
+npm test
+```
+
+1. Le script recalcule les fichiers JSON et s'arrête si une valeur diffère des tables d'indicateurs.
+2. Les tests signalent les phrases du site qui ne seraient plus vraies avec les nouvelles données. Elles sont à corriger dans `site/src/sections`.
+3. `npm run partage` refait l'image affichée quand le lien est partagé.
+4. Un push sur `main` publie le site, puis contrôle la version en ligne. `npm run vues` photographie ensuite le site public pour le README.
+
 ## Tests
 
 ```powershell

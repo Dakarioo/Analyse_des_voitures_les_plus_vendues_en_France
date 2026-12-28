@@ -6,7 +6,9 @@ Quels modèles et quels constructeurs dominent le marché français des voitures
 
 Ce projet rassemble les données publiques d'immatriculation de 2010 à 2026, les contrôle et les présente dans un rapport Power BI. Il porte sur les voitures particulières neuves. L'indicateur est la première immatriculation, qui diffère un peu de la vente : une voiture de démonstration est immatriculée sans avoir été vendue à un client.
 
-![Vue d'ensemble du rapport Power BI](powerbi/exports/captures/01_vue_ensemble.png)
+**L'étude se lit en ligne : [dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France](https://dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France/)**
+
+[![Page d'accueil du site de l'étude](reports/captures_site/01_introduction.png)](https://dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France/)
 
 ## Objectifs
 
@@ -40,6 +42,7 @@ flowchart LR
     S --> G[Gold<br>schéma en étoile DuckDB]
     G --> E[Exports<br>CSV et Parquet]
     E --> P[Rapport Power BI<br>quatre pages]
+    E --> W[Site de l'étude<br>GitHub Pages]
 ```
 
 - **Bronze** conserve les fichiers d'origine. Une nouvelle version n'écrase jamais la précédente.
@@ -47,6 +50,17 @@ flowchart LR
 - **Gold** n'est construite que si tous les contrôles critiques réussissent.
 
 Le fonctionnement complet est décrit dans l'[architecture](docs/02_ARCHITECTURE_ETL.md).
+
+| Dossier | Contenu |
+|---|---|
+| [src](src) | Pipeline : ingestion, extraction, transformation, validation, modélisation, export |
+| [config](config) | Sources, règles de normalisation, seuils |
+| [data](data) | Manifeste des fichiers d'origine et exports Gold |
+| [powerbi](powerbi) | Rapport PBIX, projet PBIP, mesures, thème, contrôles |
+| [site](site) | Site de l'étude, en React et TypeScript |
+| [scripts](scripts) | Préparation des données du site |
+| [tests](tests) | Tests du pipeline, du projet Power BI et des données du site |
+| [docs](docs), [reports](reports) | Documentation et rapports de chaque phase |
 
 ## Données
 
@@ -92,6 +106,8 @@ Le rapport répond à la question du projet en quatre pages. Il s'ouvre avec Pow
 
 Une page de méthode, accessible par un bouton, rappelle les sources et leurs limites.
 
+![Vue d'ensemble du rapport Power BI](powerbi/exports/captures/01_vue_ensemble.png)
+
 | Modèles et constructeurs | Évolution historique |
 |---|---|
 | ![Page Modèles et constructeurs](powerbi/exports/captures/02_modeles_constructeurs.png) | ![Page Évolution historique](powerbi/exports/captures/03_evolution_historique.png) |
@@ -112,13 +128,23 @@ Un script compare les mesures du rapport ouvert à un calcul SQL indépendant su
 
 - **Marché.** 1 664 674 voitures neuves en 2025, soit 26,3 % de moins qu'en 2019. De janvier à novembre 2026, la hausse est de 4,9 % à période égale.
 - **Modèles.** La Renault Clio est première treize années sur quinze. La Renault 5 E-Tech atteint la septième place en 2025.
-- **Marques.** Entre 2011 et 2025, Dacia passe de 4,1 à 8,6 % du total, et Citroën de 14,6 à 7,2 %.
+- **Marques.** Entre 2011 et 2025, Dacia passe de 4,1 à 8,6 % du total, et Citroën de 14,5 à 7,2 %.
 - **Motorisations.** Une voiture neuve sur deux est hybride en 2025. L'électrique atteint 19,9 % et le diesel 5,8 %.
 - **Acheteurs.** 53,0 % des voitures neuves de 2025 sont immatriculées par des personnes morales. Un classement de modèles ne reflète donc pas les seuls choix des particuliers.
 
 Les marques et les modèles viennent de l'AEE, avec des données 2025 provisoires. Le reste vient du SDES. Les quatorze résultats, avec leurs limites, sont dans [docs/08_PREMIERS_RESULTATS.md](docs/08_PREMIERS_RESULTATS.md).
 
 Pour aller plus loin : [guide d'ouverture](docs/09_GUIDE_POWERBI.md), [modèle de données](docs/04_MODELE_POWERBI.md), [conception visuelle](docs/10_DESIGN_POWERBI.md).
+
+## Site de l'étude
+
+Le [site](https://dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France/) présente les résultats, le pipeline, le rapport Power BI et la méthode en cinq sections. Ses graphiques se lisent à la souris, au doigt et au clavier.
+
+Il est statique, sans serveur ni appel extérieur. Aucun chiffre n'est saisi dans le code : [build_site_data.py](scripts/build_site_data.py) les calcule à partir des exports Gold et s'arrête si une valeur diffère des tables d'indicateurs.
+
+| Classement des modèles | Part de l'électrique par département |
+|---|---|
+| ![Classement annuel des modèles sur le site](reports/captures_site/02_classement.png) | ![Carte des départements sur le site](reports/captures_site/03_carte.png) |
 
 ## Installation
 
@@ -145,6 +171,14 @@ Les quatre alertes sont à connaître avant toute analyse :
 
 La [documentation de la qualité](docs/03_QUALITE_DONNEES.md) explique chaque contrôle.
 
+## Limites
+
+- Une immatriculation n'est pas une vente, et 53,0 % de celles de 2025 sont au nom de personnes morales.
+- Les volumes de l'AEE et du SDES ne s'additionnent pas : leurs périmètres diffèrent.
+- Les générations d'un modèle sont confondues dans la source.
+- L'année 2026 s'arrête en novembre. Elle n'est comparée qu'aux mêmes mois de 2025.
+- Aucun classement de modèles n'existe par département ou par région.
+
 ## Reproductibilité
 
 ```powershell
@@ -153,6 +187,17 @@ python -m pytest
 ```
 
 La première exécution télécharge 1,9 Go et dure moins de dix minutes. Les suivantes prennent environ 15 secondes et redonnent des fichiers identiques si les sources n'ont pas changé.
+
+Pour le site, il faut aussi [Node.js](https://nodejs.org/) 22.12 ou plus récent et Google Chrome, qui sert aux tests :
+
+```powershell
+python scripts/build_site_data.py
+Set-Location site
+npm ci
+npm run build
+npm test
+npm run preview
+```
 
 Les données brutes ne sont pas dans le dépôt. Le [manifeste](data/bronze/manifeste.jsonl) donne l'adresse, la version et l'empreinte de chaque fichier utilisé. Les commandes sont détaillées dans le [guide d'exécution](docs/05_GUIDE_EXECUTION.md).
 
@@ -163,10 +208,10 @@ Les données brutes ne sont pas dans le dépôt. Le [manifeste](data/bronze/mani
 | 01. Audit des sources | Terminée, voir le [rapport](reports/PHASE_01_AUDIT_REPORT.md) |
 | 02. ETL et préparation Power BI | Terminée, voir le [rapport](reports/PHASE_02_ETL_REPORT.md) |
 | 03. Rapport Power BI | Terminée, voir le [rapport](reports/PHASE_03_POWERBI_REPORT.md) |
-| 04. Site GitHub Pages | À faire |
+| 04. Site GitHub Pages | Terminée, voir le [rapport](reports/PHASE_04_GITHUB_PAGES_REPORT.md) |
 
 ## Auteur
 
-Projet de [Dakarioo](https://github.com/Dakarioo).
+Antonin CAVORY--DUPUIS, [profil GitHub](https://github.com/Dakarioo).
 
 Sources à citer pour toute réutilisation : « SDES, Rsvero » et « Agence européenne pour l'environnement (AEE) ». Le fond de carte vient des contours Admin Express de l'IGN, sous Licence Ouverte.
