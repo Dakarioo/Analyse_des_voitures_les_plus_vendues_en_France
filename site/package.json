@@ -1,0 +1,54 @@
+{
+  "name": "site-analyse-voitures-france",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site de l'étude « Analyse des voitures les plus vendues en France »",
+  "author": "Antonin CAVORY--DUPUIS",
+  "homepage": "https://dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France/",
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26"
+  },
+  "scripts": {
+    "captures": "node scripts/captures.mjs",
+    "dev": "npm run captures && vite",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings && prettier --check .",
+    "format": "prettier --write .",
+    "build": "npm run captures && npm run typecheck && vite build && node scripts/prerender.mjs",
+    "partage": "node scripts/partage.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "playwright test",
+    "verifier": "node scripts/verifier.mjs",
+    "vues": "node scripts/vues.mjs"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 100
+  },
+  "dependencies": {
+    "@fontsource/barlow": "6.0.1",
+    "@fontsource/barlow-condensed": "6.0.1",
+    "d3-scale": "4.0.3",
+    "d3-shape": "3.2.1",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/d3-scale": "4.0.9",
+    "@types/d3-shape": "3.2.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "oxlint": "1.100.0",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

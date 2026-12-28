@@ -24,6 +24,12 @@ data/quarantine/
 **/.pbi/localSettings.json
 **/.pbi/editorSettings.json
 
+# Site : dépendances, compilation, captures converties et résultats de tests
+node_modules/
+site/public/captures/
+site/test-results/
+site/playwright-report/
+
 # Éditeurs et système
 .vscode/
 .idea/

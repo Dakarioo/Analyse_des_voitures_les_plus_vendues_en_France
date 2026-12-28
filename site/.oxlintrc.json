@@ -1,0 +1,16 @@
+{
+  "plugins": ["react", "jsx-a11y", "typescript", "import"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
+    // Les graphiques reçoivent une fonction de rendu en propriété.
+    "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
+    // Groupes de boutons et zones défilantes suivent les modèles ARIA du W3C.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/no-noninteractive-tabindex": ["error", { "roles": ["region", "tabpanel"] }],
+    // La ponctuation française demande des espaces insécables.
+    "no-irregular-whitespace": ["error", { "skipJSXText": true, "skipTemplates": true }]
+  },
+  "ignorePatterns": ["node_modules", "dist", "public", "test-results"]
+}

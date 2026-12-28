@@ -1,0 +1,433 @@
+/* Couleurs du rapport Power BI : docs/10_DESIGN_POWERBI.md */
+:root {
+  --ground: #f1f3f5;
+  --paper: #ffffff;
+  --ink: #23282e;
+  --ink-soft: #5b6470;
+  --night: #1b2f45;
+  --night-deep: #14243a;
+  --accent: #c8442b;
+  --accent-text: #b23a23; /* même teinte, assez foncée pour un petit texte sur fond gris */
+  --rule: #d9dde3;
+  --plate-blue: #2f66b0;
+  --on-night: #e9eef3;
+  --on-night-soft: #b7c3cf;
+  --night-rule: rgb(255 255 255 / 0.2);
+  --radius: 6px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section: clamp(72px, 9vw, 120px);
+  --text: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --digits: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --header: 60px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 28px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--text);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--night);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6.4vw, 5.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+
+h3 {
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  line-height: 1.16;
+  letter-spacing: -0.014em;
+}
+
+h4 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--night);
+  text-decoration-color: rgb(27 47 69 / 0.4);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid var(--plate-blue);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button svg {
+  flex: none;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 9px 14px 9px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  color: var(--ink-soft);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+tbody th {
+  font-weight: 500;
+}
+
+select {
+  padding: 7px 10px;
+  border: 1px solid #aeb7c2;
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  max-width: 100%;
+}
+
+/* Une section a déjà sa propre marge : elle s'arrête au ras de l'en-tête. */
+main > section {
+  scroll-margin-top: -28px;
+}
+
+.wrap {
+  width: min(1280px, 100%);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  z-index: 30;
+  left: 16px;
+  top: -60px;
+  padding: 10px 16px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+.caption,
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  max-width: 78ch;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* Boutons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1.5px solid var(--night);
+  border-radius: var(--radius);
+  background: var(--night);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+}
+
+.button:hover {
+  background: var(--night-deep);
+}
+
+.button-plain {
+  background: transparent;
+  color: var(--night);
+}
+
+.button-plain:hover {
+  background: var(--paper);
+}
+
+.button-light {
+  background: #fff;
+  border-color: #fff;
+  color: var(--night);
+}
+
+.button-light:hover {
+  background: var(--ground);
+}
+
+.button-outline {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.55);
+}
+
+.button-outline:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+/* En-tête : même bandeau que le rapport Power BI, page active en blanc */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--night);
+  color: #fff;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: min(1376px, 100%);
+  min-height: var(--header);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.header a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.header :focus-visible {
+  outline-color: #fff;
+}
+
+.header-name {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.header nav ul {
+  display: flex;
+  gap: 4px;
+}
+
+.header nav a {
+  display: block;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.header nav a:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.header nav a[aria-current] {
+  background: #fff;
+  color: var(--night);
+}
+
+.header-toggle {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .header-name {
+    font-size: 0.98rem;
+    max-width: 15.5rem;
+  }
+
+  .header-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: var(--radius);
+    background: none;
+    color: #fff;
+  }
+
+  .header nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 8px var(--gutter) 20px;
+    background: var(--night);
+    border-top: 1px solid var(--night-rule);
+    box-shadow: 0 18px 30px rgb(20 36 58 / 0.3);
+  }
+
+  .header nav.is-open {
+    display: block;
+  }
+
+  .header nav ul {
+    flex-direction: column;
+  }
+
+  .header nav a {
+    padding: 12px 14px;
+    font-size: 1.1rem;
+  }
+}
+
+/* Pied de page */
+.footer {
+  background: var(--night-deep);
+  color: var(--on-night-soft);
+  font-size: 0.98rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px 56px;
+  padding-block: 56px 64px;
+}
+
+.footer h2,
+.footer-name {
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.author {
+  font-variant-ligatures: none;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.footer p + p {
+  margin-top: 10px;
+}
+
+.footer a {
+  color: #fff;
+  text-decoration-color: rgb(255 255 255 / 0.45);
+}
+
+.footer :focus-visible,
+.bi :focus-visible {
+  outline-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

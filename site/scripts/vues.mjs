@@ -1,0 +1,56 @@
+/**
+ * Captures du site compilé pour le rapport et le README : npm run vues
+ * Le site doit être servi en local par « npm run preview ».
+ */
+import { mkdir } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { chromium } from '@playwright/test'
+
+const site = 'http://localhost:4173/Analyse_des_voitures_les_plus_vendues_en_France/'
+const folder = new URL('../../reports/captures_site/', import.meta.url)
+await mkdir(folder, { recursive: true })
+
+const browser = await chromium.launch({ channel: 'chrome' })
+const open = async (options) => {
+  const page = await browser.newPage({ reducedMotion: 'reduce', ...options })
+  await page.goto(site, { waitUntil: 'networkidle' })
+  return page
+}
+/** Amène un élément sous l'en-tête, laisse les graphiques se charger, puis photographie l'écran. */
+const shoot = async (page, selector, name) => {
+  for (let i = 0; i < 3; i++) {
+    await page
+      .locator(selector)
+      .first()
+      .evaluate((element) => element.scrollIntoView())
+    await page.waitForTimeout(350)
+  }
+  await page.waitForLoadState('networkidle')
+  await page.screenshot({ path: fileURLToPath(new URL(`${name}.png`, folder)) })
+}
+
+const desktop = { viewport: { width: 1440, height: 900 } }
+await Promise.all([
+  (async () => {
+    const page = await open(desktop)
+    await shoot(page, '#introduction', '01_introduction')
+    await shoot(page, '#modeles', '02_classement')
+    await shoot(page, '#territoires .finding-chart', '03_carte')
+  })(),
+  (async () => {
+    const page = await open(desktop)
+    await shoot(page, '.pipeline', '04_pipeline')
+    await shoot(page, '#power-bi', '05_power_bi')
+    await shoot(page, '#modele', '06_modele')
+  })(),
+  (async () => {
+    const page = await open({ viewport: { width: 768, height: 1024 } })
+    await shoot(page, '#constructeurs .finding-chart', '07_tablette')
+  })(),
+  (async () => {
+    const page = await open({ viewport: { width: 390, height: 844 }, isMobile: true })
+    await shoot(page, '#introduction', '08_telephone_introduction')
+    await shoot(page, '#modeles .finding-chart', '09_telephone_classement')
+  })(),
+])
+await browser.close()

@@ -1,0 +1,542 @@
+.frame {
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.frame figcaption {
+  margin-bottom: 18px;
+}
+
+.frame-title {
+  display: block;
+  color: var(--night);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.frame-subtitle {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.frame-waiting {
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.frame-data {
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.frame-data summary {
+  width: fit-content;
+  padding-top: 12px;
+  color: var(--night);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.frame-data .table-scroll {
+  max-height: 340px;
+  margin-top: 10px;
+  overflow: auto;
+}
+
+.frame-data td,
+.frame-data thead th:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.frame-data thead th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+}
+
+/* Tracés */
+.plot {
+  position: relative;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.plot svg {
+  overflow: visible;
+}
+
+.plot text {
+  fill: var(--ink-soft);
+  font: 400 13px var(--text);
+}
+
+.plot .grid line {
+  stroke: var(--rule);
+}
+
+.plot .axis,
+.plot .value,
+.plot .mark {
+  text-anchor: middle;
+}
+
+.plot .value {
+  fill: var(--ink);
+  font-size: 12.5px;
+}
+
+.plot .mark {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.plot .zero {
+  stroke: #8a93a0;
+}
+
+.plot .cursor {
+  stroke: var(--ink-soft);
+  stroke-dasharray: 3 4;
+}
+
+.plot .line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.plot .dot {
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.plot .average line {
+  stroke: #8a93a0;
+  stroke-width: 2;
+}
+
+.plot .end-label text {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stack {
+  transition:
+    y 0.35s,
+    height 0.35s,
+    opacity 0.2s;
+}
+
+.tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: min(280px, 92%);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--night);
+  color: #fff;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.tooltip strong {
+  font-weight: 600;
+}
+
+.tooltip dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.tooltip dt {
+  color: var(--on-night-soft);
+}
+
+.tooltip dt i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 50%;
+}
+
+.tooltip dd {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Réglages */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.frame > .chips {
+  margin-bottom: 20px;
+}
+
+.chips button,
+.segments button {
+  padding: 6px 12px;
+  border: 1px solid #aeb7c2;
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.chips button:hover,
+.segments button:hover {
+  border-color: var(--night);
+}
+
+.chips i,
+.legend i,
+.map-legend i,
+.map-key i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 3px;
+}
+
+.chips button[aria-pressed='true'] {
+  border-color: var(--night);
+  box-shadow: inset 0 0 0 1px var(--night);
+  font-weight: 500;
+}
+
+.controls .chips button[aria-pressed='false'] {
+  color: var(--ink-soft);
+}
+
+.controls .chips button[aria-pressed='false'] i {
+  opacity: 0.25;
+}
+
+.chips .chip-reset {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.segments {
+  display: flex;
+}
+
+.segments button {
+  margin-left: -1px;
+  border-radius: 0;
+}
+
+.segments button:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.segments button:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.segments button[aria-pressed='true'] {
+  border-color: var(--night);
+  background: var(--night);
+  color: #fff;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  height: 400px;
+  color: var(--ink-soft);
+}
+
+/* Classement des modèles */
+.year-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.year-control button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #aeb7c2;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.year-control button:not(:disabled):hover {
+  border-color: var(--night);
+}
+
+.year-control label {
+  flex: 1;
+}
+
+.year-control input {
+  display: block;
+  width: 100%;
+  accent-color: var(--night);
+}
+
+.year-control output {
+  color: var(--night);
+  font: 600 2.2rem/1 var(--digits);
+}
+
+.ranking {
+  --row: 41px;
+  position: relative;
+}
+
+.ranking li {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--row);
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.ranking button {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(8.5rem, 13rem) minmax(0, 1fr) 9.2rem;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: calc(100% - 4px);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.ranking-rank {
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.ranking-name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranking button:hover .ranking-name {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.ranking-track {
+  height: 24px;
+}
+
+.ranking-track span {
+  display: block;
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+  background: var(--night);
+  transition: width 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.ranking-value {
+  color: var(--ink-soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ranking-value b {
+  margin-right: 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.ranking button[aria-pressed='true'] .ranking-track span {
+  background: var(--accent);
+}
+
+.ranking button[aria-pressed='true'] .ranking-name {
+  color: var(--accent);
+}
+
+.follow {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.follow > label {
+  display: block;
+  margin-bottom: 14px;
+}
+
+/* Carte */
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px clamp(24px, 4vw, 56px);
+}
+
+.map svg path {
+  stroke: var(--paper);
+  stroke-width: 1.4;
+  cursor: pointer;
+  transition: fill 0.25s;
+}
+
+.map-zoom path {
+  stroke-width: 2;
+}
+
+.map svg .map-shown {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  pointer-events: none;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.map-detail {
+  align-self: center;
+}
+
+.map-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  color: var(--night);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tag {
+  padding: 5px 8px 6px;
+  border-radius: 4px;
+  background: var(--plate-blue);
+  color: #fff;
+  font: 600 1.2rem/1 var(--digits);
+}
+
+.map-value {
+  margin-top: 8px;
+  color: var(--night);
+  font: 600 3.6rem/1 var(--digits);
+}
+
+.map-note {
+  min-height: 5.2em;
+  margin-block: 8px 12px;
+}
+
+.map-key {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.map-key .dashed {
+  width: 20px;
+  height: 0;
+  margin-left: 20px;
+  border-top: 2.5px dashed var(--night);
+  border-radius: 0;
+  vertical-align: middle;
+}
+
+@media (max-width: 960px) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ranking {
+    --row: 54px;
+  }
+
+  .ranking button {
+    grid-template-columns: 1.3rem minmax(0, 1fr) auto;
+    gap: 3px 10px;
+    align-content: center;
+  }
+
+  .ranking-track {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    height: 9px;
+  }
+
+  .ranking-name {
+    font-size: 0.98rem;
+  }
+
+  .ranking-value {
+    font-size: 0.92rem;
+  }
+
+  .ranking-value b {
+    margin-right: 5px;
+  }
+
+  .map-note {
+    min-height: 0;
+  }
+
+  .segments {
+    width: 100%;
+  }
+
+  .segments button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+}

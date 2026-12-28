@@ -1,0 +1,6 @@
+dist
+public/data
+public/captures
+src/data
+package-lock.json
+test-results
