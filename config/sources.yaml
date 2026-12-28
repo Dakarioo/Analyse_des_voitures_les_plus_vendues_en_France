@@ -1,0 +1,75 @@
+# Sources du pipeline. Une source désactivée n'est ni téléchargée ni extraite.
+# Sans une source obligatoire, les tables Gold ne sont pas construites.
+# Les URL ont été testées le 28/12/2026 (voir docs/01_AUDIT_SOURCES.md).
+sources:
+  sdes_annuel:
+    actif: true
+    obligatoire: true
+    usage: Volumes par département et motorisation, total national de référence
+    connecteur: sdes_dido
+    libelle: Immatriculations de véhicules achetés neufs au niveau communal
+    producteur: SDES, ministère chargé des transports (Rsvero)
+    licence: Licence Ouverte 2.0 (fr-lo)
+    attribution: "SDES, Rsvero"
+    page: https://www.data.gouv.fr/datasets/immatriculations-de-vehicules-routiers
+    ressources:
+      - id: neufs_communal
+        rid: 47354cb5-a501-446c-a4f7-1840d6e92f05
+        fichier: sdes_neufs_communal.csv
+        periode: 2010-2025
+
+  sdes_mensuel:
+    actif: true
+    obligatoire: true
+    usage: Série mensuelle nationale
+    connecteur: sdes_page
+    libelle: Immatriculations mensuelles de voitures particulières neuves
+    producteur: SDES, ministère chargé des transports (Rsvero)
+    licence: Licence Ouverte 2.0 (fr-lo)
+    attribution: "SDES, Rsvero"
+    page: https://www.statistiques.developpement-durable.gouv.fr/immatriculation-des-vehicules-routiers
+    ressources:
+      # Adresse à actualiser à chaque nouvelle publication mensuelle.
+      - id: mensuel_national
+        page: https://www.statistiques.developpement-durable.gouv.fr/immatriculations-de-voitures-particulieres-neuves-en-novembre-2026
+        lien_contient: données mensuelles complémentaires
+        fichier: sdes_mensuel_national.csv
+        periode: 2010-01/2026-11
+
+  aee_co2:
+    actif: true
+    obligatoire: true
+    usage: Volumes par marque, modèle et motorisation
+    connecteur: fichier_http
+    libelle: Monitoring of CO2 emissions from passenger cars, règlement (UE) 2019/631
+    producteur: Agence européenne pour l'environnement (AEE)
+    licence: Réutilisation libre avec mention de la source (politique de réutilisation de l'AEE)
+    attribution: "Agence européenne pour l'environnement (AEE), DAT-116-en"
+    page: https://www.eea.europa.eu/en/datahub/datahubitem-view/fa8b1229-3db6-495d-b18e-9c9b3267c02b
+    # Stockage public des tables Discodata. Le service SQL discodata.eea.europa.eu
+    # répondait 503 pendant l'audit ; ce stockage, lui, répondait.
+    base: https://dis2datalake.blob.core.windows.net/discodata/co2emission/
+    ressources:
+      - { id: co2cars_2010_2019, chemin: v7r1/co2cars.zip, fichier: co2cars.zip, periode: 2010-2019, statut: F }
+      - { id: co2cars_2020, chemin: v2r2/co2cars_2020fv22.zip, fichier: co2cars_2020fv22.zip, periode: "2020", statut: F }
+      - { id: co2cars_2021, chemin: v4r3/co2cars_2021fv24.zip, fichier: co2cars_2021fv24.zip, periode: "2021", statut: F }
+      - { id: co2cars_2022, chemin: v7r1/co2cars_2022fv26.zip, fichier: co2cars_2022fv26.zip, periode: "2022", statut: F }
+      - { id: co2cars_2023, chemin: v7r1/co2cars_2023fv28.zip, fichier: co2cars_2023fv28.zip, periode: "2023", statut: F }
+      - { id: co2cars_2024, chemin: v7r2/co2cars_2024fv30.zip, fichier: co2cars_2024fv30.zip, periode: "2024", statut: F }
+      - { id: co2cars_2025, chemin: v7r2/co2cars_2025pv31.zip, fichier: co2cars_2025pv31.zip, periode: "2025", statut: P }
+
+  insee_tef:
+    actif: true
+    obligatoire: false
+    usage: Contrôle externe des volumes par constructeur, 2010-2013
+    connecteur: fichier_http
+    libelle: Tableaux de l'économie française, fiche Automobile (source CCFA)
+    producteur: Insee
+    licence: Licence Ouverte 2.0
+    attribution: "Insee, d'après CCFA"
+    page: https://www.insee.fr/fr/information/2008466
+    base: https://www.insee.fr/fr/statistiques/fichier/
+    ressources:
+      - { id: tef_2013, chemin: 1374186/T13F183.pdf, fichier: T13F183.pdf, periode: 2010-2011 }
+      - { id: tef_2014, chemin: 1288391/T14F183.pdf, fichier: T14F183.pdf, periode: 2011-2012 }
+      - { id: tef_2015, chemin: 1288591/T15F183.pdf, fichier: T15F183.pdf, periode: 2012-2013 }

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "analyse-voitures-france"
+version = "0.2.0"
+description = "Analyse des voitures les plus vendues en France : audit des sources, ETL et préparation Power BI."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Antonin Cavory-Dupuis" }]
+keywords = ["automobile", "immatriculations", "etl", "duckdb", "power-bi", "open-data"]
+dependencies = [
+    "duckdb>=1.2",
+    "httpx>=0.28,<1",
+    "pandas>=2.2",
+    "pyarrow>=18",
+    "pymupdf>=1.25",
+    "pyyaml>=6.0.2,<7",
+]
+
+[project.scripts]
+immatriculations = "src.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Dakarioo/Analyse_des_voitures_les_plus_vendues_en_France"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m 'not reseau'"
+markers = ["reseau: interroge les sources réelles, à lancer avec pytest -m reseau"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "C4", "SIM", "PTH", "RUF"]
+ignore = [
+    "RUF001", # French typography in user-facing strings
+    "RUF002",
+    "RUF003",
+    "S608", # SQL is built from local constants, never from user input
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]

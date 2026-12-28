@@ -1,0 +1,30 @@
+# Réglages du pipeline.
+annees:
+  debut: 2010          # première année importée
+  fin: 2025            # dernière année importée
+  reference_debut: 2011  # première année de la période de référence des analyses
+
+reseau:
+  agent: "analyse-voitures-france/0.2 (ETL de donnees ouvertes)"
+  delai_connexion_s: 20
+  delai_lecture_s: 90
+  tentatives: 4
+  attente_initiale_s: 2
+  pause_entre_requetes_s: 1
+
+# Nombre de fichiers lus en parallèle, un coeur chacun. À réduire si la mémoire manque.
+extraction:
+  processus: 3
+
+qualite:
+  ecart_mensuel_annuel_pct: 0.1       # somme des douze mois face au total annuel du SDES
+  ecart_aee_sdes_alerte_pct: 5.0      # total AEE face au total SDES
+  ecart_aee_sdes_bloquant_pct: 10.0
+  rupture_perimetre_pts: 1.5          # variation de cet écart d'une année à l'autre
+  ecart_marque_insee_pct: 5.0         # volume d'une marque face au tableau Insee
+  ecart_energie_pts: 2.0              # part d'une énergie, AEE face au SDES
+  variation_annuelle_pct: 30.0        # marché national d'une année à l'autre
+  chute_marque_pct: 80.0              # recul annuel d'une marque
+  chute_marque_volume_min: 3000       # volume de l'année précédente à partir duquel on contrôle
+  part_modele_regle_min_pct: 90.0     # volume couvert par une règle explicite de modèle
+  part_modele_inconnu_max_pct: 0.1    # volume sans nom commercial

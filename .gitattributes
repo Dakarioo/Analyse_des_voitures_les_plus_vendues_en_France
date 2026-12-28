@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+*.parquet binary
+data/exports/powerbi/*.csv text eol=lf linguist-generated
+uv.lock linguist-generated

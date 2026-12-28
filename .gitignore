@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environnement local
+.env
+
+# Données : brutes et intermédiaires sont reconstruites par le pipeline.
+# Seuls le manifeste de provenance et les exports Power BI sont publiés.
+data/bronze/*
+!data/bronze/manifeste.jsonl
+data/silver/
+data/gold/
+data/quarantine/
+
+# Éditeurs et système
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
