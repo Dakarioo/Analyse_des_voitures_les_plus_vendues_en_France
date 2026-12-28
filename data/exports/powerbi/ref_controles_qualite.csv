@@ -1,0 +1,29 @@
+controle,famille,libelle,niveau,statut,mesure
+A1,Agrégats,Somme des mois = total annuel du SDES,Critique,Réussi,"écart maximal 0,0000 %"
+A2,Agrégats,Total AEE à moins de 10 % du total SDES,Critique,Réussi,"de -2,41 % à +5,19 %"
+A3,Agrégats,Total AEE à moins de 5 % du total SDES,Alerte,Échoué,"dépassements : 2016 (+5,19 %)"
+A4,Agrégats,Périmètre AEE stable d'une année à l'autre,Alerte,Échoué,"ruptures : 2012, 2015, 2016, 2019, 2020"
+A5,Agrégats,Répartition par énergie de l'AEE proche de celle du SDES,Alerte,Réussi,"écart maximal 1,92 points (Diesel, 2018)"
+A6,Agrégats,"Volumes de Peugeot, Citroën et Renault-Dacia face au tableau Insee",Alerte,Réussi,"12 comparaisons, écart maximal -3,46 % (Peugeot, 2011)"
+G1,Gold,Unicité des clés primaires,Critique,Réussi,"15 tables, en défaut : aucun"
+G2,Gold,Intégrité des clés étrangères,Critique,Réussi,"18 relations, orphelines : aucun"
+G3,Gold,Totaux des faits égaux à ceux de Silver,Critique,Réussi,tables en écart : aucun
+G4,Gold,Parts de marché totalisant 100 % chaque année,Critique,Réussi,tables en défaut : aucun
+G5,Gold,Rangs annuels commençant à 1 et sans dépassement,Critique,Réussi,0 année(s) en défaut
+G6,Gold,Marque du fait identique à celle du modèle,Critique,Réussi,0 ligne(s) en défaut
+H1,Historique,Présence de toutes les années demandées,Critique,Réussi,"2010-2025, absentes : aucun"
+H2,Historique,Continuité de la série mensuelle depuis janvier,Critique,Réussi,"203 mois, années incomplètes à tort : aucun"
+H3,Historique,Évolution annuelle du marché dans les limites fixées,Alerte,Réussi,"extrêmes : -25,01 % et +15,24 %"
+H4,Historique,Absence d'effondrement d'une marque d'une année à l'autre,Alerte,Échoué,"Chevrolet 2015 (4808 puis 307), Smart 2020 (10295 puis 1694), Lynk & Co 2024 (3307 puis 519), Land Rover 2025 (11000 puis 818)"
+H5,Historique,Données par modèle définitives pour toutes les années,Alerte,Échoué,provisoires : 2025
+M1,Métier,Volumes entiers et strictement positifs,Critique,Réussi,tables concernées : aucun
+M2,Métier,Conservation : volume extrait = volume Silver + volume rejeté,Critique,Réussi,écarts : aucun ; 1 ligne(s) rejetée(s)
+M3,Métier,Volume dont le modèle vient d'une règle explicite,Alerte,Réussi,"96,48 % (seuil 90 %)"
+M4,Métier,Volume sans nom de modèle dans la source,Alerte,Réussi,"0,0012 % (seuil 0,1 %)"
+M5,Métier,Noms de modèles uniques sans tenir compte de la casse,Critique,Réussi,1037 modèles
+S1,Structure,Empreinte SHA-256 des fichiers Bronze,Critique,Réussi,"12 fichiers, altérés : aucun"
+S2,Structure,Colonnes et types des tables Silver,Critique,Réussi,"3 tables, non conformes : aucun"
+S3,Structure,Absence de valeur manquante dans les tables Silver,Critique,Réussi,tables concernées : aucun
+S4,Structure,Unicité du grain des tables Silver,Critique,Réussi,tables concernées : aucun
+S5,Structure,Absence d'identifiant répété dans les sources,Critique,Réussi,0 doublon(s) sur 17995621 lignes retenues
+S6,Structure,Lecture de tous les documents,Alerte,Réussi,0 document(s) en quarantaine

@@ -1,0 +1,10 @@
+id_motorisation,motorisation,energie_principale,ordre,note
+1,Essence thermique,Essence,1,
+2,Essence hybride non rechargeable,Essence,2,Micro-hybridation comprise
+3,Essence (hybridation non distinguée),Essence,3,AEE avant 2019 : les hybrides non rechargeables sont déclarés avec l'essence
+4,Diesel thermique,Diesel,4,
+5,Diesel hybride non rechargeable,Diesel,5,Micro-hybridation comprise
+6,Diesel (hybridation non distinguée),Diesel,6,AEE avant 2019 : les hybrides non rechargeables sont déclarés avec le diesel
+7,Hybride rechargeable,Hybride rechargeable,7,Essence ou diesel
+8,Électrique et hydrogène,Électrique et hydrogène,8,
+9,Gaz et autres,Gaz et autres,9,"GPL, gaz naturel et énergie non déterminée"

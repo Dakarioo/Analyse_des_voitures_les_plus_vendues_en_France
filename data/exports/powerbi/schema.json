@@ -1,0 +1,1050 @@
+{
+  "formats": {
+    "encodage": "UTF-8 sans BOM",
+    "separateur": ",",
+    "decimale": ".",
+    "date": "AAAA-MM-JJ",
+    "booleen": "true ou false",
+    "valeur_absente": "champ vide"
+  },
+  "tables": [
+    {
+      "table": "dim_annee",
+      "role": "dimension",
+      "grain": "Une ligne par année civile",
+      "cle": [
+        "annee"
+      ],
+      "lignes": 17,
+      "colonnes": [
+        {
+          "nom": "annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Année civile"
+        },
+        {
+          "nom": "mois_disponibles",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Nombre de mois publiés par le SDES"
+        },
+        {
+          "nom": "annee_complete",
+          "type": "BOOLEAN",
+          "type_power_query": "type logical",
+          "vide_possible": false,
+          "description": "Vrai si les douze mois sont publiés"
+        },
+        {
+          "nom": "periode_reference",
+          "type": "BOOLEAN",
+          "type_power_query": "type logical",
+          "vide_possible": false,
+          "description": "Vrai dans la période de référence des analyses"
+        },
+        {
+          "nom": "statut_aee",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Définitif, provisoire ou absent, pour les modèles"
+        },
+        {
+          "nom": "ecart_aee_sdes_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": true,
+          "description": "Écart du total AEE au total SDES"
+        },
+        {
+          "nom": "rupture_perimetre",
+          "type": "BOOLEAN",
+          "type_power_query": "type logical",
+          "vide_possible": false,
+          "description": "Vrai si cet écart varie plus que le seuil fixé"
+        },
+        {
+          "nom": "periode_homogene",
+          "type": "BOOLEAN",
+          "type_power_query": "type logical",
+          "vide_possible": false,
+          "description": "Vrai depuis la dernière rupture de périmètre"
+        }
+      ]
+    },
+    {
+      "table": "dim_date",
+      "role": "dimension",
+      "grain": "Une ligne par jour, du 1er janvier de la première année au 31 décembre de la dernière",
+      "cle": [
+        "date"
+      ],
+      "lignes": 6209,
+      "colonnes": [
+        {
+          "nom": "date",
+          "type": "DATE",
+          "type_power_query": "type date",
+          "vide_possible": false,
+          "description": "Jour"
+        },
+        {
+          "nom": "annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Année civile"
+        },
+        {
+          "nom": "trimestre",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Trimestre, de 1 à 4"
+        },
+        {
+          "nom": "mois",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Mois, de 1 à 12"
+        },
+        {
+          "nom": "nom_mois",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Nom du mois ; à trier par la colonne mois"
+        },
+        {
+          "nom": "annee_mois",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Mois au format AAAA-MM"
+        }
+      ]
+    },
+    {
+      "table": "dim_marque",
+      "role": "dimension",
+      "grain": "Une ligne par marque commerciale",
+      "cle": [
+        "id_marque"
+      ],
+      "lignes": 112,
+      "colonnes": [
+        {
+          "nom": "id_marque",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Clé technique, recalculée à chaque construction"
+        },
+        {
+          "nom": "marque",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Marque commerciale normalisée"
+        },
+        {
+          "nom": "premiere_annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Première année présente dans les données"
+        },
+        {
+          "nom": "derniere_annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Dernière année présente dans les données"
+        }
+      ]
+    },
+    {
+      "table": "dim_modele",
+      "role": "dimension",
+      "grain": "Une ligne par gamme commerciale au sein d'une marque",
+      "cle": [
+        "id_modele"
+      ],
+      "lignes": 1037,
+      "colonnes": [
+        {
+          "nom": "id_modele",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Clé technique, recalculée à chaque construction"
+        },
+        {
+          "nom": "marque",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Marque commerciale normalisée"
+        },
+        {
+          "nom": "modele",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Gamme commerciale, générations confondues"
+        },
+        {
+          "nom": "modele_complet",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Marque et modèle, unique : libellé pour les visuels"
+        },
+        {
+          "nom": "gamme_identifiee",
+          "type": "BOOLEAN",
+          "type_power_query": "type logical",
+          "vide_possible": false,
+          "description": "Faux si la source ne précise pas le modèle"
+        },
+        {
+          "nom": "libelles_source",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Nombre de libellés d'origine regroupés"
+        },
+        {
+          "nom": "premiere_annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Première année présente dans les données"
+        },
+        {
+          "nom": "derniere_annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Dernière année présente dans les données"
+        }
+      ]
+    },
+    {
+      "table": "dim_motorisation",
+      "role": "dimension",
+      "grain": "Une ligne par catégorie de motorisation",
+      "cle": [
+        "id_motorisation"
+      ],
+      "lignes": 9,
+      "colonnes": [
+        {
+          "nom": "id_motorisation",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Clé technique"
+        },
+        {
+          "nom": "motorisation",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Catégorie détaillée"
+        },
+        {
+          "nom": "energie_principale",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Regroupement comparable sur toute la période"
+        },
+        {
+          "nom": "ordre",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Ordre d'affichage"
+        },
+        {
+          "nom": "note",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": true,
+          "description": "Précision de périmètre"
+        }
+      ]
+    },
+    {
+      "table": "dim_geographie",
+      "role": "dimension",
+      "grain": "Une ligne par département, plus une ligne pour les volumes non localisés",
+      "cle": [
+        "id_geographie"
+      ],
+      "lignes": 102,
+      "colonnes": [
+        {
+          "nom": "id_geographie",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Clé technique"
+        },
+        {
+          "nom": "code_departement",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Code Insee du département, en texte"
+        },
+        {
+          "nom": "departement",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Nom du département"
+        },
+        {
+          "nom": "code_region",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": true,
+          "description": "Code Insee de la région, en texte"
+        },
+        {
+          "nom": "region",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Nom de la région"
+        },
+        {
+          "nom": "zone",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Métropole, Outre-mer ou Non localisé"
+        }
+      ]
+    },
+    {
+      "table": "dim_source",
+      "role": "dimension",
+      "grain": "Une ligne par source",
+      "cle": [
+        "id_source"
+      ],
+      "lignes": 4,
+      "colonnes": [
+        {
+          "nom": "id_source",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Clé technique"
+        },
+        {
+          "nom": "source",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Identifiant de la source dans le projet"
+        },
+        {
+          "nom": "libelle",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Intitulé du jeu de données"
+        },
+        {
+          "nom": "producteur",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Organisme producteur"
+        },
+        {
+          "nom": "licence",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Conditions de réutilisation"
+        },
+        {
+          "nom": "attribution",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Mention à faire figurer sous les visuels"
+        },
+        {
+          "nom": "page",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Page de présentation"
+        },
+        {
+          "nom": "usage",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Rôle dans le projet"
+        },
+        {
+          "nom": "derniere_publication",
+          "type": "DATE",
+          "type_power_query": "type date",
+          "vide_possible": true,
+          "description": "Date de publication du fichier le plus récent"
+        },
+        {
+          "nom": "date_recuperation",
+          "type": "DATE",
+          "type_power_query": "type date",
+          "vide_possible": false,
+          "description": "Date de téléchargement du fichier le plus récent"
+        }
+      ]
+    },
+    {
+      "table": "fait_immatriculations_modeles",
+      "role": "fait",
+      "grain": "Année x modèle x motorisation, France entière",
+      "cle": [
+        "annee",
+        "id_modele",
+        "id_motorisation"
+      ],
+      "lignes": 11347,
+      "colonnes": [
+        {
+          "nom": "annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Année civile d'immatriculation"
+        },
+        {
+          "nom": "id_marque",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Marque"
+        },
+        {
+          "nom": "id_modele",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Modèle"
+        },
+        {
+          "nom": "id_motorisation",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Motorisation"
+        },
+        {
+          "nom": "id_source",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Source de la mesure"
+        },
+        {
+          "nom": "volume",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Nombre de voitures particulières neuves immatriculées"
+        }
+      ]
+    },
+    {
+      "table": "fait_immatriculations_geographiques",
+      "role": "fait",
+      "grain": "Année x département x motorisation x statut de l'utilisateur",
+      "cle": [
+        "annee",
+        "id_geographie",
+        "id_motorisation",
+        "statut_utilisateur"
+      ],
+      "lignes": 23518,
+      "colonnes": [
+        {
+          "nom": "annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Année civile d'immatriculation"
+        },
+        {
+          "nom": "id_geographie",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Département"
+        },
+        {
+          "nom": "id_motorisation",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Motorisation"
+        },
+        {
+          "nom": "statut_utilisateur",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Personne physique, personne morale ou inconnu"
+        },
+        {
+          "nom": "id_source",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Source de la mesure"
+        },
+        {
+          "nom": "volume",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Nombre de voitures particulières neuves immatriculées"
+        }
+      ]
+    },
+    {
+      "table": "fait_marche_mensuel",
+      "role": "fait",
+      "grain": "Une ligne par mois, France entière",
+      "cle": [
+        "date"
+      ],
+      "lignes": 203,
+      "colonnes": [
+        {
+          "nom": "date",
+          "type": "DATE",
+          "type_power_query": "type date",
+          "vide_possible": false,
+          "description": "Premier jour du mois"
+        },
+        {
+          "nom": "id_source",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Source de la mesure"
+        },
+        {
+          "nom": "volume",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Nombre de voitures particulières neuves immatriculées"
+        },
+        {
+          "nom": "volume_cvs_cjo",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Volume corrigé des saisons et des jours ouvrables"
+        },
+        {
+          "nom": "cumul_annuel",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Cumul depuis janvier : ne jamais additionner"
+        }
+      ]
+    },
+    {
+      "table": "indicateurs_modeles",
+      "role": "indicateur",
+      "grain": "Année x modèle",
+      "cle": [
+        "annee",
+        "id_modele"
+      ],
+      "lignes": 6623,
+      "colonnes": [
+        {
+          "nom": "annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Année civile d'immatriculation"
+        },
+        {
+          "nom": "id_modele",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Modèle"
+        },
+        {
+          "nom": "volume",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Nombre de voitures particulières neuves immatriculées"
+        },
+        {
+          "nom": "part_marche_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": false,
+          "description": "100 x volume / total AEE de l'année"
+        },
+        {
+          "nom": "rang",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": true,
+          "description": "Rang annuel par volume décroissant ; vide hors classement"
+        },
+        {
+          "nom": "part_cumulee_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": true,
+          "description": "Part cumulée des rangs 1 à n ; vide hors classement"
+        },
+        {
+          "nom": "volume_precedent",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": true,
+          "description": "Volume de l'année précédente ; vide la première année"
+        },
+        {
+          "nom": "evolution_volume",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": true,
+          "description": "volume - volume_precedent"
+        },
+        {
+          "nom": "evolution_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": true,
+          "description": "100 x evolution_volume / volume_precedent"
+        },
+        {
+          "nom": "variation_rang",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": true,
+          "description": "Rang précédent - rang : positif si la place s'améliore"
+        },
+        {
+          "nom": "comparaison_fiable",
+          "type": "BOOLEAN",
+          "type_power_query": "type logical",
+          "vide_possible": false,
+          "description": "Faux si le périmètre de la source a changé depuis l'année précédente"
+        }
+      ]
+    },
+    {
+      "table": "indicateurs_marques",
+      "role": "indicateur",
+      "grain": "Année x marque",
+      "cle": [
+        "annee",
+        "id_marque"
+      ],
+      "lignes": 1019,
+      "colonnes": [
+        {
+          "nom": "annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Année civile d'immatriculation"
+        },
+        {
+          "nom": "id_marque",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Marque"
+        },
+        {
+          "nom": "volume",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Nombre de voitures particulières neuves immatriculées"
+        },
+        {
+          "nom": "part_marche_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": false,
+          "description": "100 x volume / total AEE de l'année"
+        },
+        {
+          "nom": "rang",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": true,
+          "description": "Rang annuel par volume décroissant ; vide hors classement"
+        },
+        {
+          "nom": "part_cumulee_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": true,
+          "description": "Part cumulée des rangs 1 à n ; vide hors classement"
+        },
+        {
+          "nom": "volume_precedent",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": true,
+          "description": "Volume de l'année précédente ; vide la première année"
+        },
+        {
+          "nom": "evolution_volume",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": true,
+          "description": "volume - volume_precedent"
+        },
+        {
+          "nom": "evolution_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": true,
+          "description": "100 x evolution_volume / volume_precedent"
+        },
+        {
+          "nom": "variation_rang",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": true,
+          "description": "Rang précédent - rang : positif si la place s'améliore"
+        },
+        {
+          "nom": "comparaison_fiable",
+          "type": "BOOLEAN",
+          "type_power_query": "type logical",
+          "vide_possible": false,
+          "description": "Faux si le périmètre de la source a changé depuis l'année précédente"
+        }
+      ]
+    },
+    {
+      "table": "indicateurs_marche",
+      "role": "indicateur",
+      "grain": "Une ligne par année complète",
+      "cle": [
+        "annee"
+      ],
+      "lignes": 16,
+      "colonnes": [
+        {
+          "nom": "annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Année civile d'immatriculation"
+        },
+        {
+          "nom": "volume_sdes",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Total officiel du marché, source SDES"
+        },
+        {
+          "nom": "evolution_sdes_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": true,
+          "description": "Évolution annuelle du total SDES"
+        },
+        {
+          "nom": "volume_aee",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Total de la source par modèle, source AEE"
+        },
+        {
+          "nom": "ecart_aee_sdes_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": false,
+          "description": "100 x (volume_aee - volume_sdes) / volume_sdes"
+        },
+        {
+          "nom": "marques",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Nombre de marques présentes"
+        },
+        {
+          "nom": "modeles",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Nombre de modèles identifiés présents"
+        },
+        {
+          "nom": "part_top_10_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": false,
+          "description": "Part des dix premiers modèles dans le total AEE"
+        },
+        {
+          "nom": "part_top_20_pct",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": false,
+          "description": "Part des vingt premiers modèles dans le total AEE"
+        },
+        {
+          "nom": "hhi_marques",
+          "type": "DOUBLE",
+          "type_power_query": "type number",
+          "vide_possible": false,
+          "description": "Somme des carrés des parts des marques, de 0 à 10 000"
+        }
+      ]
+    },
+    {
+      "table": "ref_correspondance_modeles",
+      "role": "reference",
+      "grain": "Une ligne par libellé d'origine et règle appliquée",
+      "cle": [
+        "id_modele",
+        "marque_source",
+        "libelle_source",
+        "regle_marque",
+        "regle_modele"
+      ],
+      "lignes": 2874,
+      "colonnes": [
+        {
+          "nom": "id_modele",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Modèle"
+        },
+        {
+          "nom": "marque_source",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Marque telle que publiée"
+        },
+        {
+          "nom": "libelle_source",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Dénomination commerciale telle que publiée"
+        },
+        {
+          "nom": "regle_marque",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Ligne de config/marques.csv, ou libelle_nettoye"
+        },
+        {
+          "nom": "regle_modele",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Règle de config/model_mapping.csv, ou libelle_nettoye"
+        },
+        {
+          "nom": "premiere_annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Première année du libellé"
+        },
+        {
+          "nom": "derniere_annee",
+          "type": "INTEGER",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Dernière année du libellé"
+        },
+        {
+          "nom": "volume",
+          "type": "BIGINT",
+          "type_power_query": "Int64.Type",
+          "vide_possible": false,
+          "description": "Nombre de voitures particulières neuves immatriculées"
+        }
+      ]
+    },
+    {
+      "table": "ref_controles_qualite",
+      "role": "reference",
+      "grain": "Une ligne par contrôle",
+      "cle": [
+        "controle"
+      ],
+      "lignes": 28,
+      "colonnes": [
+        {
+          "nom": "controle",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Identifiant du contrôle"
+        },
+        {
+          "nom": "famille",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Structure, métier, historique ou agrégats"
+        },
+        {
+          "nom": "libelle",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Ce qui est vérifié"
+        },
+        {
+          "nom": "niveau",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Critique (bloque Gold) ou alerte"
+        },
+        {
+          "nom": "statut",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Réussi, échoué ou non exécuté"
+        },
+        {
+          "nom": "mesure",
+          "type": "VARCHAR",
+          "type_power_query": "type text",
+          "vide_possible": false,
+          "description": "Résultat observé"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "table": "dim_date",
+      "colonne": "annee",
+      "vers": "dim_annee"
+    },
+    {
+      "table": "fait_immatriculations_modeles",
+      "colonne": "annee",
+      "vers": "dim_annee"
+    },
+    {
+      "table": "fait_immatriculations_modeles",
+      "colonne": "id_marque",
+      "vers": "dim_marque"
+    },
+    {
+      "table": "fait_immatriculations_modeles",
+      "colonne": "id_modele",
+      "vers": "dim_modele"
+    },
+    {
+      "table": "fait_immatriculations_modeles",
+      "colonne": "id_motorisation",
+      "vers": "dim_motorisation"
+    },
+    {
+      "table": "fait_immatriculations_modeles",
+      "colonne": "id_source",
+      "vers": "dim_source"
+    },
+    {
+      "table": "fait_immatriculations_geographiques",
+      "colonne": "annee",
+      "vers": "dim_annee"
+    },
+    {
+      "table": "fait_immatriculations_geographiques",
+      "colonne": "id_geographie",
+      "vers": "dim_geographie"
+    },
+    {
+      "table": "fait_immatriculations_geographiques",
+      "colonne": "id_motorisation",
+      "vers": "dim_motorisation"
+    },
+    {
+      "table": "fait_immatriculations_geographiques",
+      "colonne": "id_source",
+      "vers": "dim_source"
+    },
+    {
+      "table": "fait_marche_mensuel",
+      "colonne": "date",
+      "vers": "dim_date"
+    },
+    {
+      "table": "fait_marche_mensuel",
+      "colonne": "id_source",
+      "vers": "dim_source"
+    },
+    {
+      "table": "indicateurs_modeles",
+      "colonne": "annee",
+      "vers": "dim_annee"
+    },
+    {
+      "table": "indicateurs_modeles",
+      "colonne": "id_modele",
+      "vers": "dim_modele"
+    },
+    {
+      "table": "indicateurs_marques",
+      "colonne": "annee",
+      "vers": "dim_annee"
+    },
+    {
+      "table": "indicateurs_marques",
+      "colonne": "id_marque",
+      "vers": "dim_marque"
+    },
+    {
+      "table": "indicateurs_marche",
+      "colonne": "annee",
+      "vers": "dim_annee"
+    },
+    {
+      "table": "ref_correspondance_modeles",
+      "colonne": "id_modele",
+      "vers": "dim_modele"
+    }
+  ]
+}

@@ -1,0 +1,1038 @@
+id_modele,marque,modele,modele_complet,gamme_identifiee,libelles_source,premiere_annee,derniere_annee
+1,API CZ,Partner API,API CZ Partner API,true,1,2010,2010
+2,Abarth,Abarth 124 Spider,Abarth 124 Spider,true,1,2016,2019
+3,Abarth,Abarth 500,Abarth 500,true,8,2010,2025
+4,Abarth,Abarth 600,Abarth 600,true,1,2025,2025
+5,Abarth,Abarth Punto,Abarth Punto,true,2,2010,2014
+6,Aiways,U5,Aiways U5,true,1,2020,2025
+7,Aiways,U6,Aiways U6,true,1,2024,2025
+8,Alfa Romeo,147,Alfa Romeo 147,true,2,2010,2011
+9,Alfa Romeo,159,Alfa Romeo 159,true,3,2010,2013
+10,Alfa Romeo,4C,Alfa Romeo 4C,true,1,2013,2019
+11,Alfa Romeo,4C Spider,Alfa Romeo 4C Spider,true,1,2015,2019
+12,Alfa Romeo,500L,Alfa Romeo 500L,true,1,2017,2017
+13,Alfa Romeo,8C Competizione,Alfa Romeo 8C Competizione,true,1,2010,2010
+14,Alfa Romeo,AR8C Spider,Alfa Romeo AR8C Spider,true,1,2010,2010
+15,Alfa Romeo,Alfa 8C Spider,Alfa Romeo Alfa 8C Spider,true,1,2012,2013
+16,Alfa Romeo,Alfa Spider,Alfa Romeo Alfa Spider,true,1,2011,2012
+17,Alfa Romeo,Brera,Alfa Romeo Brera,true,2,2010,2011
+18,Alfa Romeo,GT,Alfa Romeo GT,true,2,2010,2011
+19,Alfa Romeo,Giulia,Alfa Romeo Giulia,true,3,2016,2025
+20,Alfa Romeo,Giulietta,Alfa Romeo Giulietta,true,2,2010,2021
+21,Alfa Romeo,Junior,Alfa Romeo Junior,true,2,2024,2025
+22,Alfa Romeo,MiTo,Alfa Romeo MiTo,true,2,2010,2019
+23,Alfa Romeo,Spider,Alfa Romeo Spider,true,1,2010,2010
+24,Alfa Romeo,Sport Wagon,Alfa Romeo Sport Wagon,true,1,2011,2011
+25,Alfa Romeo,Stelvio,Alfa Romeo Stelvio,true,2,2017,2025
+26,Alfa Romeo,Tonale,Alfa Romeo Tonale,true,1,2022,2025
+27,Alpina,B3,Alpina B3,true,2,2013,2024
+28,Alpina,B3 GT Touring,Alpina B3 GT Touring,true,1,2025,2025
+29,Alpina,B3 S,Alpina B3 S,true,2,2010,2012
+30,Alpina,B4,Alpina B4,true,2,2014,2024
+31,Alpina,B4 GT,Alpina B4 GT,true,1,2024,2024
+32,Alpina,B5,Alpina B5,true,2,2011,2023
+33,Alpina,B6,Alpina B6,true,1,2015,2018
+34,Alpina,B7,Alpina B7,true,1,2017,2020
+35,Alpina,BMW Alpina D3 S,Alpina BMW Alpina D3 S,true,1,2023,2023
+36,Alpina,BMW Alpina D3 S Limousine,Alpina BMW Alpina D3 S Limousine,true,1,2022,2023
+37,Alpina,BMW Alpina D3 S Touring,Alpina BMW Alpina D3 S Touring,true,1,2023,2025
+38,Alpina,BMW Alpina D4 S Gran Coupe,Alpina BMW Alpina D4 S Gran Coupe,true,1,2023,2024
+39,Alpina,BMW Alpina XB7,Alpina BMW Alpina XB7,true,1,2023,2024
+40,Alpina,BMW Alpina XD3,Alpina BMW Alpina XD3,true,1,2024,2025
+41,Alpina,BMW Alpina XD4,Alpina BMW Alpina XD4,true,1,2024,2025
+42,Alpina,D3,Alpina D3,true,2,2011,2019
+43,Alpina,D3 S,Alpina D3 S,true,1,2021,2021
+44,Alpina,D4,Alpina D4,true,1,2015,2018
+45,Alpina,D5,Alpina D5,true,1,2012,2019
+46,Alpina,XD3,Alpina XD3,true,1,2014,2021
+47,Alpina,XD4,Alpina XD4,true,1,2019,2021
+48,Alpine,A110,Alpine A110,true,3,2017,2025
+49,Alpine,A290,Alpine A290,true,1,2024,2025
+50,Alpine,A390,Alpine A390,true,1,2025,2025
+51,Artega,GT,Artega GT,true,1,2010,2011
+52,Aston Martin,Cygnet,Aston Martin Cygnet,true,1,2011,2014
+53,Aston Martin,DB11,Aston Martin DB11,true,1,2016,2023
+54,Aston Martin,DB11 AMR,Aston Martin DB11 AMR,true,1,2018,2021
+55,Aston Martin,DB11 Volante,Aston Martin DB11 Volante,true,1,2018,2023
+56,Aston Martin,DB12,Aston Martin DB12,true,1,2023,2025
+57,Aston Martin,DB12 Volante,Aston Martin DB12 Volante,true,1,2023,2025
+58,Aston Martin,DB9,Aston Martin DB9,true,1,2010,2016
+59,Aston Martin,DB9 GT,Aston Martin DB9 GT,true,1,2015,2016
+60,Aston Martin,DB9 GT Volante,Aston Martin DB9 GT Volante,true,1,2016,2016
+61,Aston Martin,DB9 Volante,Aston Martin DB9 Volante,true,1,2011,2015
+62,Aston Martin,DBS,Aston Martin DBS,true,1,2010,2023
+63,Aston Martin,DBS 770 Ultimate,Aston Martin DBS 770 Ultimate,true,1,2023,2025
+64,Aston Martin,DBS 770 Ultimate Volante,Aston Martin DBS 770 Ultimate Volante,true,1,2023,2024
+65,Aston Martin,DBS Volante,Aston Martin DBS Volante,true,1,2011,2023
+66,Aston Martin,DBX,Aston Martin DBX,true,1,2020,2025
+67,Aston Martin,DBX S,Aston Martin DBX S,true,1,2025,2025
+68,Aston Martin,DBX707,Aston Martin DBX707,true,1,2022,2025
+69,Aston Martin,ONE-77,Aston Martin ONE-77,true,1,2011,2012
+70,Aston Martin,Rapide,Aston Martin Rapide,true,1,2010,2013
+71,Aston Martin,Rapide AMR,Aston Martin Rapide AMR,true,1,2019,2020
+72,Aston Martin,Rapide S,Aston Martin Rapide S,true,1,2013,2019
+73,Aston Martin,Speedster,Aston Martin Speedster,true,1,2021,2024
+74,Aston Martin,V12 Vantage,Aston Martin V12 Vantage,true,1,2011,2023
+75,Aston Martin,V12 Vantage AMR,Aston Martin V12 Vantage AMR,true,1,2017,2018
+76,Aston Martin,V12 Vantage Roadster,Aston Martin V12 Vantage Roadster,true,1,2023,2023
+77,Aston Martin,V12 Vantage S,Aston Martin V12 Vantage S,true,1,2013,2019
+78,Aston Martin,V12 Vantage S Roadster,Aston Martin V12 Vantage S Roadster,true,1,2015,2018
+79,Aston Martin,V12 Zagato,Aston Martin V12 Zagato,true,1,2018,2018
+80,Aston Martin,V8 Vantage,Aston Martin V8 Vantage,true,1,2011,2017
+81,Aston Martin,V8 Vantage AMR,Aston Martin V8 Vantage AMR,true,1,2017,2019
+82,Aston Martin,V8 Vantage AMR Roadster,Aston Martin V8 Vantage AMR Roadster,true,1,2018,2018
+83,Aston Martin,V8 Vantage Roadster,Aston Martin V8 Vantage Roadster,true,1,2013,2017
+84,Aston Martin,V8 Vantage S,Aston Martin V8 Vantage S,true,1,2017,2018
+85,Aston Martin,Valhalla,Aston Martin Valhalla,true,1,2025,2025
+86,Aston Martin,Valour,Aston Martin Valour,true,1,2024,2025
+87,Aston Martin,Vanquish,Aston Martin Vanquish,true,1,2012,2025
+88,Aston Martin,Vanquish S,Aston Martin Vanquish S,true,1,2017,2019
+89,Aston Martin,Vanquish S Volante,Aston Martin Vanquish S Volante,true,1,2017,2018
+90,Aston Martin,Vanquish Volante,Aston Martin Vanquish Volante,true,1,2014,2025
+91,Aston Martin,Vanquish Zagato,Aston Martin Vanquish Zagato,true,1,2017,2017
+92,Aston Martin,Vanquish Zagato Shooting Brake,Aston Martin Vanquish Zagato Shooting Brake,true,1,2019,2020
+93,Aston Martin,Vanquish Zagato Volante,Aston Martin Vanquish Zagato Volante,true,1,2017,2018
+94,Aston Martin,Vantage,Aston Martin Vantage,true,1,2010,2025
+95,Aston Martin,Vantage AMR,Aston Martin Vantage AMR,true,1,2019,2020
+96,Aston Martin,Vantage F1 Edition,Aston Martin Vantage F1 Edition,true,1,2022,2024
+97,Aston Martin,Vantage GT12,Aston Martin Vantage GT12,true,1,2016,2019
+98,Aston Martin,Vantage GT8,Aston Martin Vantage GT8,true,1,2017,2019
+99,Aston Martin,Vantage Roadster,Aston Martin Vantage Roadster,true,1,2022,2025
+100,Aston Martin,Vantage Roadster F1 Edition,Aston Martin Vantage Roadster F1 Edition,true,1,2023,2023
+101,Aston Martin,Vantage S,Aston Martin Vantage S,true,1,2025,2025
+102,Aston Martin,Vantage S Roadster,Aston Martin Vantage S Roadster,true,1,2025,2025
+103,Aston Martin,Virage,Aston Martin Virage,true,1,2011,2012
+104,Audi,A1,Audi A1,true,8,2010,2025
+105,Audi,A3,Audi A3,true,23,2010,2025
+106,Audi,A4,Audi A4,true,11,2010,2025
+107,Audi,A5,Audi A5,true,27,2010,2025
+108,Audi,A6,Audi A6,true,23,2010,2025
+109,Audi,A6 e-tron,Audi A6 e-tron,true,8,2024,2025
+110,Audi,A7,Audi A7,true,8,2010,2025
+111,Audi,A8,Audi A8,true,7,2010,2025
+112,Audi,A8LW12,Audi A8LW12,true,1,2014,2017
+113,Audi,Hybrid,Audi Hybrid,true,1,2013,2014
+114,Audi,Q2,Audi Q2,true,2,2016,2025
+115,Audi,Q3,Audi Q3,true,9,2011,2025
+116,Audi,Q4 e-tron,Audi Q4 e-tron,true,10,2021,2025
+117,Audi,Q5,Audi Q5,true,20,2010,2025
+118,Audi,Q6 e-tron,Audi Q6 e-tron,true,8,2024,2025
+119,Audi,Q7,Audi Q7,true,6,2010,2025
+120,Audi,Q8,Audi Q8,true,5,2018,2025
+121,Audi,R8,Audi R8,true,5,2010,2025
+122,Audi,TT,Audi TT,true,15,2010,2024
+123,Audi,e-tron / Q8 e-tron,Audi e-tron / Q8 e-tron,true,15,2019,2025
+124,Audi,e-tron GT,Audi e-tron GT,true,4,2021,2025
+125,BEE BEE,XS,BEE BEE XS,true,2,2017,2018
+126,BMW,30 CSL,BMW 30 CSL,true,1,2023,2023
+127,BMW,Série 1,BMW Série 1,true,42,2010,2025
+128,BMW,Série 2,BMW Série 2,true,82,2013,2025
+129,BMW,Série 3,BMW Série 3,true,66,2010,2025
+130,BMW,Série 4,BMW Série 4,true,43,2013,2025
+131,BMW,Série 5,BMW Série 5,true,52,2010,2025
+132,BMW,Série 6,BMW Série 6,true,20,2010,2023
+133,BMW,Série 7,BMW Série 7,true,45,2010,2025
+134,BMW,Série 8,BMW Série 8,true,9,2018,2025
+135,BMW,X (modèle non précisé),BMW X (modèle non précisé),false,2,2010,2024
+136,BMW,X Reihe,BMW X Reihe,true,1,2013,2015
+137,BMW,X1,BMW X1,true,30,2013,2025
+138,BMW,X2,BMW X2,true,22,2019,2025
+139,BMW,X3,BMW X3,true,28,2013,2025
+140,BMW,X4,BMW X4,true,19,2014,2025
+141,BMW,X5,BMW X5,true,24,2010,2025
+142,BMW,X6,BMW X6,true,18,2010,2025
+143,BMW,X7,BMW X7,true,8,2019,2025
+144,BMW,XM,BMW XM,true,3,2023,2025
+145,BMW,Z (modèle non précisé),BMW Z (modèle non précisé),false,1,2010,2017
+146,BMW,Z Reihe,BMW Z Reihe,true,1,2013,2014
+147,BMW,Z4,BMW Z4,true,10,2013,2025
+148,BMW,i (modèle non précisé),BMW i (modèle non précisé),false,1,2017,2020
+149,BMW,i3,BMW i3,true,13,2013,2023
+150,BMW,i4,BMW i4,true,9,2021,2025
+151,BMW,i5,BMW i5,true,3,2023,2025
+152,BMW,i7,BMW i7,true,4,2022,2025
+153,BMW,i8,BMW i8,true,2,2014,2021
+154,BMW,iX,BMW iX,true,9,2021,2025
+155,BMW,iX1,BMW iX1,true,3,2022,2025
+156,BMW,iX2,BMW iX2,true,2,2023,2025
+157,BMW,iX3,BMW iX3,true,3,2021,2025
+158,BYD,Atto 2,BYD Atto 2,true,1,2025,2025
+159,BYD,Atto 3,BYD Atto 3,true,1,2022,2025
+160,BYD,Dolphin,BYD Dolphin,true,2,2023,2025
+161,BYD,Dolphin Surf,BYD Dolphin Surf,true,1,2025,2025
+162,BYD,E6Y,BYD E6Y,true,1,2015,2015
+163,BYD,Han,BYD Han,true,1,2023,2025
+164,BYD,Seal,BYD Seal,true,4,2023,2025
+165,BYD,Seal U,BYD Seal U,true,4,2024,2025
+166,BYD,Sealion 7,BYD Sealion 7,true,2,2024,2025
+167,BYD,Tang,BYD Tang,true,1,2023,2025
+168,Bentley,Bentayga,Bentley Bentayga,true,13,2016,2025
+169,Bentley,Brooklands,Bentley Brooklands,true,1,2010,2010
+170,Bentley,CS'SPORTS Convertible,Bentley CS'SPORTS Convertible,true,1,2010,2012
+171,Bentley,CS'SPORTS Convertible ISR,Bentley CS'SPORTS Convertible ISR,true,1,2012,2012
+172,Bentley,Continental,Bentley Continental,true,27,2010,2025
+173,Bentley,Flying Spur,Bentley Flying Spur,true,11,2013,2025
+174,Bentley,Mulsanne,Bentley Mulsanne,true,1,2010,2019
+175,Bentley,Mulsanne Extended Wheelbase,Bentley Mulsanne Extended Wheelbase,true,1,2017,2018
+176,Bentley,Mulsanne Speed,Bentley Mulsanne Speed,true,1,2015,2020
+177,Bluecar,Bluecar,Bluecar,true,3,2011,2019
+178,Bluecar,Bluesummer,Bluecar Bluesummer,true,1,2014,2017
+179,Bugatti,Chiron,Bugatti Chiron,true,2,2017,2022
+180,Bugatti,Chiron PUR Sport,Bugatti Chiron PUR Sport,true,1,2022,2022
+181,Bugatti,Chiron Super Sport,Bugatti Chiron Super Sport,true,1,2023,2023
+182,Bugatti,Grand Sport,Bugatti Grand Sport,true,1,2010,2010
+183,Bugatti,Super Sport,Bugatti Super Sport,true,1,2010,2010
+184,CRD CAR Research & Development Gmbh & CO KG,Infiniti FX Vettel Edition,CRD CAR Research & Development Gmbh & CO KG Infiniti FX Vettel Edition,true,1,2014,2014
+185,Cadillac,ATS,Cadillac ATS,true,1,2013,2019
+186,Cadillac,ATS-V,Cadillac ATS-V,true,1,2016,2017
+187,Cadillac,BLS,Cadillac BLS,true,1,2010,2010
+188,Cadillac,CT6,Cadillac CT6,true,1,2017,2019
+189,Cadillac,CTS,Cadillac CTS,true,1,2010,2017
+190,Cadillac,CTS-V,Cadillac CTS-V,true,1,2010,2018
+191,Cadillac,Escalade,Cadillac Escalade,true,1,2010,2019
+192,Cadillac,Escalade ESV,Cadillac Escalade ESV,true,1,2015,2017
+193,Cadillac,Escalade Hybrid,Cadillac Escalade Hybrid,true,1,2011,2013
+194,Cadillac,Lyriq,Cadillac Lyriq,true,1,2024,2025
+195,Cadillac,SRX,Cadillac SRX,true,1,2010,2016
+196,Cadillac,XT4,Cadillac XT4,true,1,2021,2023
+197,Cadillac,XT5,Cadillac XT5,true,1,2016,2019
+198,Caselani,Fourgonnette,Caselani Fourgonnette,true,1,2025,2025
+199,Caselani,Type HG,Caselani Type HG,true,1,2022,2024
+200,Caterham,CSR,Caterham CSR,true,1,2010,2010
+201,Caterham,S3,Caterham S3,true,1,2010,2010
+202,Caterham,SV,Caterham SV,true,1,2010,2010
+203,Caterham,Seven CSR,Caterham Seven CSR,true,1,2010,2025
+204,Caterham,Seven S3,Caterham Seven S3,true,1,2010,2025
+205,Caterham,Seven SV,Caterham Seven SV,true,1,2010,2025
+206,Chevrolet,Aveo,Chevrolet Aveo,true,1,2010,2015
+207,Chevrolet,Camaro,Chevrolet Camaro,true,1,2011,2019
+208,Chevrolet,Captiva,Chevrolet Captiva,true,1,2010,2016
+209,Chevrolet,Corvette,Chevrolet Corvette,true,1,2010,2024
+210,Chevrolet,Corvette Z06,Chevrolet Corvette Z06,true,1,2010,2013
+211,Chevrolet,Corvette ZR1,Chevrolet Corvette ZR1,true,1,2010,2013
+212,Chevrolet,Cruze,Chevrolet Cruze,true,1,2010,2016
+213,Chevrolet,Epica,Chevrolet Epica,true,1,2010,2010
+214,Chevrolet,Lacetti,Chevrolet Lacetti,true,1,2010,2010
+215,Chevrolet,Malibu,Chevrolet Malibu,true,1,2012,2015
+216,Chevrolet,Matiz,Chevrolet Matiz,true,1,2010,2011
+217,Chevrolet,Nubira,Chevrolet Nubira,true,1,2010,2010
+218,Chevrolet,Orlando,Chevrolet Orlando,true,1,2010,2015
+219,Chevrolet,Spark,Chevrolet Spark,true,2,2010,2015
+220,Chevrolet,Trax,Chevrolet Trax,true,1,2013,2016
+221,Chevrolet,Volt,Chevrolet Volt,true,1,2011,2013
+222,Chrysler,300C,Chrysler 300C,true,1,2010,2011
+223,Chrysler,300C SRT8,Chrysler 300C SRT8,true,1,2010,2010
+224,Chrysler,Crossfire,Chrysler Crossfire,true,1,2010,2010
+225,Chrysler,Cruiser,Chrysler Cruiser,true,1,2010,2010
+226,Chrysler,Grand Voyager,Chrysler Grand Voyager,true,1,2010,2011
+227,Chrysler,Sebring,Chrysler Sebring,true,1,2010,2011
+228,Chrysler,Voyager,Chrysler Voyager,true,1,2010,2010
+229,Citroën,Berlingo,Citroën Berlingo,true,2,2010,2025
+230,Citroën,C-Crosser,Citroën C-Crosser,true,1,2010,2013
+231,Citroën,C-QUATRE,Citroën C-QUATRE,true,1,2012,2012
+232,Citroën,C-Zéro,Citroën C-Zéro,true,1,2010,2020
+233,Citroën,C-Élysée,Citroën C-Élysée,true,1,2012,2021
+234,Citroën,C1,Citroën C1,true,1,2010,2022
+235,Citroën,C2,Citroën C2,true,1,2010,2011
+236,Citroën,C3,Citroën C3,true,2,2010,2025
+237,Citroën,C3 Aircross,Citroën C3 Aircross,true,2,2017,2025
+238,Citroën,C3 Picasso,Citroën C3 Picasso,true,1,2010,2019
+239,Citroën,C3 Pluriel,Citroën C3 Pluriel,true,1,2010,2011
+240,Citroën,C4,Citroën C4,true,2,2010,2025
+241,Citroën,C4 Aircross,Citroën C4 Aircross,true,1,2012,2019
+242,Citroën,C4 Cactus,Citroën C4 Cactus,true,1,2014,2021
+243,Citroën,C4 Picasso / SpaceTourer,Citroën C4 Picasso / SpaceTourer,true,2,2010,2023
+244,Citroën,C4 X,Citroën C4 X,true,3,2022,2025
+245,Citroën,C5,Citroën C5,true,1,2010,2018
+246,Citroën,C5 Aircross,Citroën C5 Aircross,true,1,2018,2025
+247,Citroën,C5 X,Citroën C5 X,true,1,2021,2025
+248,Citroën,C6,Citroën C6,true,1,2010,2014
+249,Citroën,C8,Citroën C8,true,1,2010,2015
+250,Citroën,DS3,Citroën DS3,true,3,2010,2019
+251,Citroën,DS4,Citroën DS4,true,1,2010,2018
+252,Citroën,DS5,Citroën DS5,true,1,2011,2019
+253,Citroën,E-Méhari,Citroën E-Méhari,true,1,2016,2019
+254,Citroën,Jumper,Citroën Jumper,true,1,2010,2020
+255,Citroën,Jumpy,Citroën Jumpy,true,1,2010,2025
+256,Citroën,Nemo,Citroën Nemo,true,1,2010,2018
+257,Citroën,SpaceTourer,Citroën SpaceTourer,true,3,2015,2025
+258,Citroën,Xsara Picasso,Citroën Xsara Picasso,true,1,2010,2011
+259,Cupra,Ateca,Cupra Ateca,true,3,2018,2025
+260,Cupra,Born,Cupra Born,true,14,2021,2025
+261,Cupra,Formentor,Cupra Formentor,true,3,2020,2025
+262,Cupra,Leon,Cupra Leon,true,15,2020,2025
+263,Cupra,Tavascan,Cupra Tavascan,true,1,2024,2025
+264,Cupra,Terramar,Cupra Terramar,true,2,2024,2025
+265,DFSK,Seres 3,DFSK Seres 3,true,1,2021,2025
+266,DR,5.0,DR 5.0,true,1,2022,2022
+267,DR,60,DR 60,true,1,2023,2023
+268,DR,DR3,DR3,true,1,2021,2021
+269,DR,DR5 Special,DR5 Special,true,1,2016,2016
+270,DR,EVO3,DR EVO3,true,1,2024,2024
+271,DR,F35,DR F35,true,1,2021,2021
+272,DR,Zero,DR Zero,true,1,2016,2019
+273,DS,DS 3,DS 3,true,1,2015,2019
+274,DS,DS 3 Crossback,DS 3 Crossback,true,5,2018,2025
+275,DS,DS 4,DS 4,true,2,2015,2025
+276,DS,DS 5,DS 5,true,1,2015,2019
+277,DS,DS 7,DS 7,true,2,2017,2025
+278,DS,DS 9,DS 9,true,2,2021,2025
+279,DS,N 7,DS N 7,true,1,2025,2025
+280,DS,N°4,DS N°4,true,1,2025,2025
+281,DS,N°8,DS N°8,true,1,2025,2025
+282,Dacia,Bigster,Dacia Bigster,true,1,2025,2025
+283,Dacia,Dokker,Dacia Dokker,true,1,2012,2021
+284,Dacia,Duster,Dacia Duster,true,1,2010,2025
+285,Dacia,Jogger,Dacia Jogger,true,1,2021,2025
+286,Dacia,Lodgy,Dacia Lodgy,true,1,2012,2023
+287,Dacia,Logan,Dacia Logan,true,1,2010,2025
+288,Dacia,Sandero,Dacia Sandero,true,1,2010,2025
+289,Dacia,Spring,Dacia Spring,true,1,2020,2025
+290,Daihatsu,Charade,Daihatsu Charade,true,1,2011,2014
+291,Daihatsu,Copen,Daihatsu Copen,true,1,2010,2011
+292,Daihatsu,Cuore,Daihatsu Cuore,true,1,2010,2011
+293,Daihatsu,Materia,Daihatsu Materia,true,1,2010,2011
+294,Daihatsu,Sirion,Daihatsu Sirion,true,1,2010,2013
+295,Daihatsu,Terios,Daihatsu Terios,true,1,2010,2013
+296,Daihatsu,Trevis,Daihatsu Trevis,true,1,2010,2011
+297,Dallara,Stradale,Dallara Stradale,true,2,2018,2025
+298,Dangel,Berlingo,Dangel Berlingo,true,1,2010,2019
+299,Dangel,Bipper Trek,Dangel Bipper Trek,true,1,2012,2012
+300,Dangel,Expert 4X4,Dangel Expert 4X4,true,1,2012,2012
+301,Dangel,Expert Traveller 4X4,Dangel Expert Traveller 4X4,true,1,2019,2019
+302,Dangel,Jumper 4X4,Dangel Jumper 4X4,true,1,2013,2013
+303,Dangel,Jumpy 4X4,Dangel Jumpy 4X4,true,1,2017,2017
+304,Dangel,Jumpy Spacetourer 4X4,Dangel Jumpy Spacetourer 4X4,true,1,2017,2017
+305,Dangel,Nemo Trek,Dangel Nemo Trek,true,1,2012,2016
+306,Dangel,Partner,Dangel Partner,true,1,2010,2018
+307,Dangel,Proace,Dangel Proace,true,1,2018,2018
+308,Dangel,Scudo,Dangel Scudo,true,1,2010,2010
+309,Dangel,Scudo 4X4,Dangel Scudo 4X4,true,1,2013,2013
+310,Dethleffs,Campster,Dethleffs Campster,true,1,2018,2019
+311,Dodge,Avenger,Dodge Avenger,true,1,2010,2010
+312,Dodge,Caliber,Dodge Caliber,true,1,2010,2012
+313,Dodge,Journey,Dodge Journey,true,1,2010,2011
+314,Dodge,Nitro,Dodge Nitro,true,1,2010,2011
+315,Dodge,Viper,Dodge Viper,true,1,2010,2010
+316,Dongfeng,BOX,Dongfeng BOX,true,1,2025,2025
+317,Donkervoort,D8 GTO,Donkervoort D8 GTO,true,1,2013,2016
+318,Donkervoort,F22,Donkervoort F22,true,1,2023,2023
+319,Donkervoort,GTO-JD70,Donkervoort GTO-JD70,true,1,2022,2022
+320,Donkervoort,GTO-RS,Donkervoort GTO-RS,true,1,2017,2018
+321,FAW,E-HS9,FAW E-HS9,true,1,2024,2025
+322,Ferrari,12CILINDRI,Ferrari 12CILINDRI,true,1,2024,2025
+323,Ferrari,12CILINDRI Spider,Ferrari 12CILINDRI Spider,true,1,2025,2025
+324,Ferrari,296 GTB,Ferrari 296 GTB,true,1,2022,2025
+325,Ferrari,296 GTS,Ferrari 296 GTS,true,1,2023,2025
+326,Ferrari,430,Ferrari 430,true,1,2010,2011
+327,Ferrari,458,Ferrari 458,true,1,2010,2016
+328,Ferrari,488,Ferrari 488,true,1,2015,2025
+329,Ferrari,488 GTB,Ferrari 488 GTB,true,1,2019,2020
+330,Ferrari,488 Pista,Ferrari 488 Pista,true,1,2019,2022
+331,Ferrari,488 Pista Spider,Ferrari 488 Pista Spider,true,1,2019,2021
+332,Ferrari,488 Spider,Ferrari 488 Spider,true,1,2019,2020
+333,Ferrari,599,Ferrari 599,true,1,2010,2012
+334,Ferrari,599 GTO,Ferrari 599 GTO,true,1,2010,2012
+335,Ferrari,599 SA,Ferrari 599 SA,true,1,2011,2012
+336,Ferrari,612,Ferrari 612,true,1,2010,2011
+337,Ferrari,812,Ferrari 812,true,1,2017,2025
+338,Ferrari,812 Competizione,Ferrari 812 Competizione,true,1,2022,2025
+339,Ferrari,812 Competizione A,Ferrari 812 Competizione A,true,1,2023,2025
+340,Ferrari,812 GTS,Ferrari 812 GTS,true,1,2020,2024
+341,Ferrari,812 Superfast,Ferrari 812 Superfast,true,1,2019,2021
+342,Ferrari,California,Ferrari California,true,1,2010,2018
+343,Ferrari,Daytona SP3,Ferrari Daytona SP3,true,1,2023,2025
+344,Ferrari,F12,Ferrari F12,true,1,2012,2018
+345,Ferrari,F8 Spider,Ferrari F8 Spider,true,2,2020,2024
+346,Ferrari,F8 Tributo,Ferrari F8 Tributo,true,1,2019,2022
+347,Ferrari,FF,Ferrari FF,true,1,2012,2018
+348,Ferrari,GTC4 Lusso,Ferrari GTC4 Lusso,true,1,2020,2020
+349,Ferrari,GTC4 Lusso T,Ferrari GTC4 Lusso T,true,1,2020,2020
+350,Ferrari,GTC4LUSSO,Ferrari GTC4LUSSO,true,1,2016,2021
+351,Ferrari,GTC4LUSSO T,Ferrari GTC4LUSSO T,true,1,2017,2019
+352,Ferrari,GTC4LUSSOT,Ferrari GTC4LUSSOT,true,1,2021,2021
+353,Ferrari,Laferrari,Ferrari Laferrari,true,1,2013,2018
+354,Ferrari,Monza SP1,Ferrari Monza SP1,true,1,2021,2022
+355,Ferrari,Monza SP2,Ferrari Monza SP2,true,1,2020,2022
+356,Ferrari,Non renseigné,Ferrari Non renseigné,false,1,2011,2011
+357,Ferrari,Portofino,Ferrari Portofino,true,1,2018,2021
+358,Ferrari,Portofino M,Ferrari Portofino M,true,1,2021,2025
+359,Ferrari,Purosangue,Ferrari Purosangue,true,1,2023,2025
+360,Ferrari,Roma,Ferrari Roma,true,1,2020,2025
+361,Ferrari,Roma Spider,Ferrari Roma Spider,true,1,2023,2025
+362,Ferrari,SF90 Spider,Ferrari SF90 Spider,true,1,2021,2025
+363,Ferrari,SF90 Stradale,Ferrari SF90 Stradale,true,1,2021,2025
+364,Ferrari,SF90 XX Spider,Ferrari SF90 XX Spider,true,1,2024,2025
+365,Ferrari,SF90 XX Stradale,Ferrari SF90 XX Stradale,true,1,2024,2025
+366,Fiat,124 Spider,Fiat 124 Spider,true,1,2016,2020
+367,Fiat,500,Fiat 500,true,4,2010,2025
+368,Fiat,500L,Fiat 500L,true,2,2012,2022
+369,Fiat,500X,Fiat 500X,true,2,2014,2025
+370,Fiat,600,Fiat 600,true,1,2023,2025
+371,Fiat,Bravo,Fiat Bravo,true,2,2010,2015
+372,Fiat,Croma,Fiat Croma,true,2,2010,2011
+373,Fiat,Doblò,Fiat Doblò,true,4,2010,2022
+374,Fiat,Ducato,Fiat Ducato,true,2,2010,2019
+375,Fiat,Fiorino,Fiat Fiorino,true,2,2010,2020
+376,Fiat,Freemont,Fiat Freemont,true,1,2011,2016
+377,Fiat,Idea,Fiat Idea,true,2,2010,2012
+378,Fiat,Multipla,Fiat Multipla,true,1,2010,2010
+379,Fiat,Panda,Fiat Panda,true,4,2010,2025
+380,Fiat,Punto,Fiat Punto,true,2,2010,2019
+381,Fiat,Qubo,Fiat Qubo,true,2,2011,2013
+382,Fiat,Scudo,Fiat Scudo,true,2,2010,2025
+383,Fiat,Sedici,Fiat Sedici,true,1,2010,2015
+384,Fiat,Stilo,Fiat Stilo,true,1,2010,2010
+385,Fiat,Talento,Fiat Talento,true,1,2016,2021
+386,Fiat,Tipo,Fiat Tipo,true,2,2016,2025
+387,Fiat,Ulysse,Fiat Ulysse,true,1,2010,2025
+388,Fisker,Karma,Fisker Karma,true,1,2012,2015
+389,Fisker,Ocean,Fisker Ocean,true,1,2023,2024
+390,Ford,B-Max,Ford B-Max,true,1,2012,2018
+391,Ford,C-Max,Ford C-Max,true,2,2010,2020
+392,Ford,Capri,Ford Capri,true,1,2024,2025
+393,Ford,EcoSport,Ford EcoSport,true,1,2014,2025
+394,Ford,Edge,Ford Edge,true,1,2016,2019
+395,Ford,Explorer,Ford Explorer,true,1,2020,2025
+396,Ford,Fiesta,Ford Fiesta,true,1,2010,2025
+397,Ford,Focus,Ford Focus,true,4,2010,2025
+398,Ford,Fusion,Ford Fusion,true,1,2010,2012
+399,Ford,GT,Ford GT,true,1,2018,2025
+400,Ford,Galaxy,Ford Galaxy,true,1,2010,2024
+401,Ford,Ka,Ford Ka,true,1,2010,2019
+402,Ford,Ka+,Ford Ka+,true,1,2016,2020
+403,Ford,Kuga,Ford Kuga,true,1,2010,2025
+404,Ford,Mondeo,Ford Mondeo,true,2,2010,2022
+405,Ford,Mustang,Ford Mustang,true,1,2015,2025
+406,Ford,Mustang Mach-E,Ford Mustang Mach-E,true,1,2020,2025
+407,Ford,Puma,Ford Puma,true,1,2020,2025
+408,Ford,S-Max,Ford S-Max,true,1,2010,2024
+409,Ford,Tourneo,Ford Tourneo,true,1,2010,2021
+410,Ford,Tourneo Connect,Ford Tourneo Connect,true,1,2022,2025
+411,Ford,Tourneo Courier,Ford Tourneo Courier,true,1,2014,2025
+412,Ford,Tourneo Custom,Ford Tourneo Custom,true,1,2013,2025
+413,Ford,Transit,Ford Transit,true,1,2010,2025
+414,Ford,Transit Courier,Ford Transit Courier,true,1,2021,2021
+415,Ford,Transit Custom,Ford Transit Custom,true,1,2012,2025
+416,Geely,Geometry C,Geely Geometry C,true,1,2023,2025
+417,Genesis,GV60,Genesis GV60,true,1,2025,2025
+418,Genesis,GV70,Genesis GV70,true,1,2025,2025
+419,Great Wall Motor Company Limited,ORA Funky CAT,Great Wall Motor Company Limited ORA Funky CAT,true,1,2024,2024
+420,Great Wall Motor Company Limited,ORA Funky CAT GT,Great Wall Motor Company Limited ORA Funky CAT GT,true,1,2024,2024
+421,Gumpert,Apollo,Gumpert Apollo,true,1,2010,2010
+422,Honda,Accord,Honda Accord,true,2,2010,2016
+423,Honda,CR-V,Honda CR-V,true,2,2010,2025
+424,Honda,CR-Z,Honda CR-Z,true,1,2010,2015
+425,Honda,Civic,Honda Civic,true,5,2010,2025
+426,Honda,FR-V,Honda FR-V,true,1,2010,2011
+427,Honda,HR-V,Honda HR-V,true,1,2015,2025
+428,Honda,Honda e,Honda e,true,1,2020,2025
+429,Honda,Insight,Honda Insight,true,1,2010,2015
+430,Honda,Jazz,Honda Jazz,true,2,2010,2025
+431,Honda,NSX,Honda NSX,true,1,2016,2021
+432,Honda,S2000,Honda S2000,true,1,2010,2010
+433,Honda,ZR-V,Honda ZR-V,true,1,2023,2025
+434,Honda,e:Ny1,Honda e:Ny1,true,1,2023,2025
+435,Hummer,H3,Hummer H3,true,1,2010,2011
+436,Hyundai,Accent,Hyundai Accent,true,1,2010,2012
+437,Hyundai,Bayon,Hyundai Bayon,true,1,2021,2025
+438,Hyundai,Coupe,Hyundai Coupe,true,1,2010,2010
+439,Hyundai,Elantra,Hyundai Elantra,true,1,2012,2012
+440,Hyundai,Equus,Hyundai Equus,true,1,2011,2011
+441,Hyundai,G80 Genesis G80,Hyundai G80 Genesis G80,true,1,2023,2023
+442,Hyundai,G90 Genesis G90,Hyundai G90 Genesis G90,true,1,2024,2024
+443,Hyundai,GV70 Genesis GV70,Hyundai GV70 Genesis GV70,true,1,2024,2024
+444,Hyundai,GV80 Genesis GV80,Hyundai GV80 Genesis GV80,true,1,2024,2024
+445,Hyundai,Genesis,Hyundai Genesis,true,1,2010,2016
+446,Hyundai,Getz,Hyundai Getz,true,1,2010,2011
+447,Hyundai,Grandeur,Hyundai Grandeur,true,1,2010,2011
+448,Hyundai,H-1,Hyundai H-1,true,1,2010,2019
+449,Hyundai,Inster,Hyundai Inster,true,1,2025,2025
+450,Hyundai,Ioniq,Hyundai Ioniq,true,1,2016,2023
+451,Hyundai,Ioniq 5,Hyundai Ioniq 5,true,2,2021,2025
+452,Hyundai,Ioniq 6,Hyundai Ioniq 6,true,1,2022,2025
+453,Hyundai,Ioniq 9,Hyundai Ioniq 9,true,1,2025,2025
+454,Hyundai,Kona,Hyundai Kona,true,3,2017,2025
+455,Hyundai,Matrix,Hyundai Matrix,true,1,2010,2011
+456,Hyundai,Nexo,Hyundai Nexo,true,1,2018,2024
+457,Hyundai,Santa Fe,Hyundai Santa Fe,true,2,2010,2025
+458,Hyundai,Sonata,Hyundai Sonata,true,1,2010,2011
+459,Hyundai,Staria,Hyundai Staria,true,1,2023,2025
+460,Hyundai,Tucson,Hyundai Tucson,true,3,2010,2025
+461,Hyundai,Veloster,Hyundai Veloster,true,1,2011,2016
+462,Hyundai,i10,Hyundai i10,true,2,2010,2025
+463,Hyundai,i20,Hyundai i20,true,4,2010,2025
+464,Hyundai,i30,Hyundai i30,true,3,2010,2025
+465,Hyundai,i40,Hyundai i40,true,1,2011,2020
+466,Hyundai,ix20,Hyundai ix20,true,1,2010,2019
+467,Hyundai,ix35,Hyundai ix35,true,2,2010,2018
+468,Hyundai,ix55,Hyundai ix55,true,1,2010,2014
+469,Ineos,Grenadier,Ineos Grenadier,true,1,2023,2023
+470,Infiniti,EX30,Infiniti EX30,true,1,2010,2013
+471,Infiniti,EX37,Infiniti EX37,true,1,2010,2013
+472,Infiniti,FX30,Infiniti FX30,true,1,2010,2014
+473,Infiniti,FX37,Infiniti FX37,true,1,2010,2013
+474,Infiniti,FX50,Infiniti FX50,true,1,2010,2014
+475,Infiniti,G37,Infiniti G37,true,1,2010,2015
+476,Infiniti,M,Infiniti M,true,1,2010,2015
+477,Infiniti,Q30,Infiniti Q30,true,2,2016,2019
+478,Infiniti,Q50,Infiniti Q50,true,1,2013,2019
+479,Infiniti,Q60,Infiniti Q60,true,1,2014,2019
+480,Infiniti,Q70,Infiniti Q70,true,1,2014,2019
+481,Infiniti,QX30,Infiniti QX30,true,1,2016,2019
+482,Infiniti,QX50,Infiniti QX50,true,1,2013,2016
+483,Infiniti,QX70,Infiniti QX70,true,1,2013,2018
+484,Jaecoo,JAECOO7,JAECOO7,true,1,2025,2025
+485,Jaecoo,JAECOO7 Phev,JAECOO7 Phev,true,1,2025,2025
+486,Jaguar,E-PACE,Jaguar E-PACE,true,2,2017,2024
+487,Jaguar,F-PACE,Jaguar F-PACE,true,2,2016,2024
+488,Jaguar,F-TYPE,Jaguar F-TYPE,true,3,2013,2024
+489,Jaguar,I-PACE,Jaguar I-PACE,true,2,2018,2025
+490,Jaguar,X-TYPE,Jaguar X-TYPE,true,1,2010,2011
+491,Jaguar,XE,Jaguar XE,true,3,2015,2024
+492,Jaguar,XF,Jaguar XF,true,9,2010,2024
+493,Jaguar,XJ,Jaguar XJ,true,3,2010,2019
+494,Jaguar,XK,Jaguar XK,true,15,2010,2016
+495,Jeep,Avenger,Jeep Avenger,true,1,2023,2025
+496,Jeep,Cherokee,Jeep Cherokee,true,1,2010,2020
+497,Jeep,Commander,Jeep Commander,true,1,2010,2010
+498,Jeep,Compass,Jeep Compass,true,1,2010,2025
+499,Jeep,Grand Cherokee,Jeep Grand Cherokee,true,4,2010,2025
+500,Jeep,Patriot,Jeep Patriot,true,1,2010,2012
+501,Jeep,Renegade,Jeep Renegade,true,1,2014,2025
+502,Jeep,Wrangler,Jeep Wrangler,true,5,2010,2025
+503,KTM,X-BOW,KTM X-BOW,true,1,2010,2019
+504,KTM,X-BOW GT-XR,KTM X-BOW GT-XR,true,1,2023,2025
+505,Kia,Carens,Kia Carens,true,1,2010,2019
+506,Kia,Carnival,Kia Carnival,true,1,2010,2011
+507,Kia,Ceed,Kia Ceed,true,2,2010,2025
+508,Kia,Cerato,Kia Cerato,true,1,2010,2010
+509,Kia,EV3,Kia EV3,true,1,2024,2025
+510,Kia,EV4,Kia EV4,true,1,2025,2025
+511,Kia,EV5,Kia EV5,true,1,2025,2025
+512,Kia,EV6,Kia EV6,true,1,2021,2025
+513,Kia,EV6 GT,Kia EV6 GT,true,1,2025,2025
+514,Kia,EV9,Kia EV9,true,1,2023,2025
+515,Kia,Magentis,Kia Magentis,true,1,2010,2011
+516,Kia,Niro,Kia Niro,true,1,2016,2025
+517,Kia,Optima,Kia Optima,true,1,2011,2020
+518,Kia,PV5,Kia PV5,true,1,2025,2025
+519,Kia,Picanto,Kia Picanto,true,1,2010,2025
+520,Kia,ProCeed,Kia ProCeed,true,1,2019,2025
+521,Kia,Rio,Kia Rio,true,1,2010,2025
+522,Kia,Sorento,Kia Sorento,true,1,2010,2025
+523,Kia,Soul,Kia Soul,true,1,2010,2025
+524,Kia,Sportage,Kia Sportage,true,1,2010,2025
+525,Kia,Stinger,Kia Stinger,true,1,2017,2022
+526,Kia,Stonic,Kia Stonic,true,1,2017,2025
+527,Kia,Venga,Kia Venga,true,1,2010,2019
+528,Kia,XCeed,Kia XCeed,true,1,2019,2025
+529,Lada,1117,Lada 1117,true,2,2010,2013
+530,Lada,1119,Lada 1119,true,2,2010,2012
+531,Lada,2171,Lada 2171,true,2,2010,2015
+532,Lada,2172,Lada 2172,true,1,2010,2014
+533,Lada,4 X 4,Lada 4 X 4,true,2,2010,2016
+534,Lada,4X4,Lada 4X4,true,2,2013,2015
+535,Lamborghini,Aventador,Lamborghini Aventador,true,2,2011,2024
+536,Lamborghini,Aventador (COUNTACH),Lamborghini Aventador (COUNTACH),true,1,2022,2022
+537,Lamborghini,Gallardo,Lamborghini Gallardo,true,1,2010,2014
+538,Lamborghini,Huracan,Lamborghini Huracan,true,2,2014,2025
+539,Lamborghini,Murcielago,Lamborghini Murcielago,true,1,2010,2011
+540,Lamborghini,Revuelto,Lamborghini Revuelto,true,2,2024,2025
+541,Lamborghini,Urus,Lamborghini Urus,true,2,2018,2025
+542,Lancia,Delta,Lancia Delta,true,2,2010,2015
+543,Lancia,Flavia,Lancia Flavia,true,1,2012,2014
+544,Lancia,Musa,Lancia Musa,true,2,2010,2013
+545,Lancia,Phedra,Lancia Phedra,true,2,2010,2011
+546,Lancia,Thema,Lancia Thema,true,1,2011,2015
+547,Lancia,Voyager,Lancia Voyager,true,1,2011,2016
+548,Lancia,Ypsilon,Lancia Ypsilon,true,3,2010,2025
+549,Land Rover,Defender,Land Rover Defender,true,1,2010,2025
+550,Land Rover,Discovery,Land Rover Discovery,true,2,2010,2025
+551,Land Rover,Discovery Sport,Land Rover Discovery Sport,true,2,2014,2025
+552,Land Rover,Freelander,Land Rover Freelander,true,2,2010,2015
+553,Land Rover,Range Rover,Land Rover Range Rover,true,2,2010,2025
+554,Land Rover,Range Rover Evoque,Land Rover Range Rover Evoque,true,2,2011,2025
+555,Land Rover,Range Rover Sport,Land Rover Range Rover Sport,true,2,2010,2025
+556,Land Rover,Range Rover Velar,Land Rover Range Rover Velar,true,1,2017,2025
+557,Leapmotor,B10,Leapmotor B10,true,1,2025,2025
+558,Leapmotor,C10,Leapmotor C10,true,1,2024,2025
+559,Leapmotor,Non renseigné,Leapmotor Non renseigné,false,1,2022,2024
+560,Leapmotor,T03,Leapmotor T03,true,1,2023,2025
+561,Lexus,CT,Lexus CT,true,2,2011,2021
+562,Lexus,ES,Lexus ES,true,2,2018,2025
+563,Lexus,GS,Lexus GS,true,6,2010,2019
+564,Lexus,GS F,Lexus GS F,true,1,2016,2017
+565,Lexus,IS,Lexus IS,true,8,2010,2021
+566,Lexus,IS F,Lexus IS F,true,1,2010,2013
+567,Lexus,LBX,Lexus LBX,true,1,2024,2025
+568,Lexus,LC,Lexus LC,true,4,2017,2024
+569,Lexus,LFA,Lexus LFA,true,2,2011,2013
+570,Lexus,LM,Lexus LM,true,1,2023,2025
+571,Lexus,LS,Lexus LS,true,6,2010,2023
+572,Lexus,NX,Lexus NX,true,7,2014,2025
+573,Lexus,RC,Lexus RC,true,3,2016,2020
+574,Lexus,RC F,Lexus RC F,true,2,2014,2019
+575,Lexus,RX,Lexus RX,true,11,2010,2025
+576,Lexus,RZ,Lexus RZ,true,2,2023,2025
+577,Lexus,UX,Lexus UX,true,5,2019,2025
+578,Lotus,Eletre,Lotus Eletre,true,1,2023,2025
+579,Lotus,Elise,Lotus Elise,true,8,2010,2022
+580,Lotus,Emeya,Lotus Emeya,true,1,2024,2025
+581,Lotus,Emira,Lotus Emira,true,1,2022,2025
+582,Lotus,Evora,Lotus Evora,true,6,2010,2020
+583,Lotus,Exige,Lotus Exige,true,10,2010,2022
+584,Lumeneo,Neoma,Lumeneo Neoma,true,1,2013,2013
+585,Lynk & Co,01,Lynk & Co 01,true,2,2021,2025
+586,Lynk & Co,02,Lynk & Co 02,true,1,2025,2025
+587,Lynk & Co,Lynk CO 08,Lynk & Co Lynk CO 08,true,1,2025,2025
+588,MG,Cyberster,MG Cyberster,true,2,2024,2025
+589,MG,HS / EHS,MG HS / EHS,true,3,2021,2025
+590,MG,MG3,MG3,true,1,2024,2025
+591,MG,MG4,MG4,true,1,2022,2025
+592,MG,MG5,MG5,true,1,2022,2025
+593,MG,Marvel R,MG Marvel R,true,2,2021,2025
+594,MG,RX6 PLUG-IN Hybrid,MG RX6 PLUG-IN Hybrid,true,1,2022,2023
+595,MG,S5 EV,MG S5 EV,true,1,2025,2025
+596,MG,ZS,MG ZS,true,2,2019,2025
+597,MICRO-VETT,Fiorino Elettrico,MICRO-VETT Fiorino Elettrico,true,1,2010,2010
+598,MPM Motors,Erelis,MPM Motors Erelis,true,1,2018,2021
+599,MPM Motors,PS160,MPM Motors PS160,true,1,2017,2019
+600,Maserati,Ghibli,Maserati Ghibli,true,9,2014,2025
+601,Maserati,Grancabrio,Maserati Grancabrio,true,6,2010,2025
+602,Maserati,Granturismo,Maserati Granturismo,true,9,2010,2025
+603,Maserati,Grecale,Maserati Grecale,true,4,2022,2025
+604,Maserati,Levante,Maserati Levante,true,9,2016,2025
+605,Maserati,MC20,Maserati MC20,true,2,2021,2025
+606,Maserati,Quattroporte,Maserati Quattroporte,true,8,2010,2025
+607,Mazda,CX-3,Mazda CX-3,true,2,2015,2023
+608,Mazda,CX-30,Mazda CX-30,true,2,2019,2025
+609,Mazda,CX-5,Mazda CX-5,true,3,2012,2025
+610,Mazda,CX-60,Mazda CX-60,true,1,2022,2025
+611,Mazda,CX-7,Mazda CX-7,true,2,2010,2013
+612,Mazda,CX-80,Mazda CX-80,true,1,2024,2025
+613,Mazda,CX-9,Mazda CX-9,true,1,2010,2011
+614,Mazda,MX-30,Mazda MX-30,true,2,2020,2025
+615,Mazda,MX-5,Mazda MX-5,true,3,2010,2025
+616,Mazda,Mazda 6e,Mazda 6e,true,1,2025,2025
+617,Mazda,Mazda2,Mazda2,true,3,2010,2025
+618,Mazda,Mazda2 Hybrid,Mazda2 Hybrid,true,1,2022,2025
+619,Mazda,Mazda3,Mazda3,true,3,2010,2025
+620,Mazda,Mazda5,Mazda5,true,2,2010,2015
+621,Mazda,Mazda6,Mazda6,true,3,2010,2023
+622,Mazda,RX-8,Mazda RX-8,true,1,2010,2011
+623,McLaren,540C Coupe,McLaren 540C Coupe,true,1,2016,2018
+624,McLaren,570GT,McLaren 570GT,true,1,2016,2018
+625,McLaren,570S Coupe,McLaren 570S Coupe,true,1,2016,2019
+626,McLaren,570S Spider,McLaren 570S Spider,true,1,2018,2018
+627,McLaren,600LT Coupe,McLaren 600LT Coupe,true,1,2019,2019
+628,McLaren,600LT Spider,McLaren 600LT Spider,true,1,2019,2020
+629,McLaren,650S CAN-AM,McLaren 650S CAN-AM,true,1,2016,2016
+630,McLaren,650S Coupe,McLaren 650S Coupe,true,2,2014,2016
+631,McLaren,650S LE Mans,McLaren 650S LE Mans,true,1,2015,2015
+632,McLaren,650S Spider,McLaren 650S Spider,true,3,2014,2017
+633,McLaren,675LT Coupe,McLaren 675LT Coupe,true,2,2015,2016
+634,McLaren,675LT Spider,McLaren 675LT Spider,true,1,2016,2017
+635,McLaren,720S Coupe,McLaren 720S Coupe,true,2,2017,2023
+636,McLaren,720S Spider,McLaren 720S Spider,true,2,2019,2023
+637,McLaren,750S Coupe,McLaren 750S Coupe,true,1,2025,2025
+638,McLaren,750S Spider,McLaren 750S Spider,true,2,2023,2025
+639,McLaren,765LT Coupe,McLaren 765LT Coupe,true,1,2020,2021
+640,McLaren,765LT Spider,McLaren 765LT Spider,true,2,2021,2023
+641,McLaren,Artura Coupe,McLaren Artura Coupe,true,1,2022,2025
+642,McLaren,Artura Spider,McLaren Artura Spider,true,1,2024,2025
+643,McLaren,GT,McLaren GT,true,2,2020,2023
+644,McLaren,MP4-12C,McLaren MP4-12C,true,1,2011,2013
+645,McLaren,MP4-12C Coupe,McLaren MP4-12C Coupe,true,1,2014,2014
+646,McLaren,MP4-12C Spider,McLaren MP4-12C Spider,true,1,2014,2014
+647,McLaren,Senna,McLaren Senna,true,1,2019,2019
+648,Mercedes-Benz,AMG GT,Mercedes-Benz AMG GT,true,21,2014,2025
+649,Mercedes-Benz,AMG ONE,Mercedes-Benz AMG ONE,true,1,2024,2024
+650,Mercedes-Benz,AMG Purespeed,Mercedes-Benz AMG Purespeed,true,1,2025,2025
+651,Mercedes-Benz,CL,Mercedes-Benz CL,true,2,2010,2014
+652,Mercedes-Benz,CLA,Mercedes-Benz CLA,true,17,2013,2025
+653,Mercedes-Benz,CLE,Mercedes-Benz CLE,true,9,2023,2025
+654,Mercedes-Benz,CLK,Mercedes-Benz CLK,true,1,2010,2010
+655,Mercedes-Benz,CLS,Mercedes-Benz CLS,true,8,2010,2023
+656,Mercedes-Benz,Citan / Classe T,Mercedes-Benz Citan / Classe T,true,6,2012,2025
+657,Mercedes-Benz,Classe A,Mercedes-Benz Classe A,true,19,2010,2025
+658,Mercedes-Benz,Classe B,Mercedes-Benz Classe B,true,11,2010,2025
+659,Mercedes-Benz,Classe C,Mercedes-Benz Classe C,true,26,2010,2025
+660,Mercedes-Benz,Classe E,Mercedes-Benz Classe E,true,26,2010,2025
+661,Mercedes-Benz,Classe G,Mercedes-Benz Classe G,true,7,2010,2025
+662,Mercedes-Benz,Classe M,Mercedes-Benz Classe M,true,3,2010,2017
+663,Mercedes-Benz,Classe R,Mercedes-Benz Classe R,true,2,2010,2014
+664,Mercedes-Benz,Classe S,Mercedes-Benz Classe S,true,25,2010,2025
+665,Mercedes-Benz,Classe V,Mercedes-Benz Classe V,true,5,2014,2025
+666,Mercedes-Benz,EQA,Mercedes-Benz EQA,true,5,2021,2025
+667,Mercedes-Benz,EQB,Mercedes-Benz EQB,true,6,2021,2025
+668,Mercedes-Benz,EQC,Mercedes-Benz EQC,true,2,2019,2025
+669,Mercedes-Benz,EQE,Mercedes-Benz EQE,true,9,2022,2025
+670,Mercedes-Benz,EQS,Mercedes-Benz EQS,true,5,2021,2025
+671,Mercedes-Benz,EQV,Mercedes-Benz EQV,true,2,2020,2025
+672,Mercedes-Benz,GL,Mercedes-Benz GL,true,3,2010,2016
+673,Mercedes-Benz,GLA,Mercedes-Benz GLA,true,18,2014,2025
+674,Mercedes-Benz,GLB,Mercedes-Benz GLB,true,12,2020,2025
+675,Mercedes-Benz,GLC,Mercedes-Benz GLC,true,21,2015,2025
+676,Mercedes-Benz,GLE,Mercedes-Benz GLE,true,24,2015,2025
+677,Mercedes-Benz,GLK,Mercedes-Benz GLK,true,2,2010,2016
+678,Mercedes-Benz,GLS,Mercedes-Benz GLS,true,10,2016,2025
+679,Mercedes-Benz,ML63 AMG,Mercedes-Benz ML63 AMG,true,1,2010,2010
+680,Mercedes-Benz,Maybach,Mercedes-Benz Maybach,true,1,2011,2011
+681,Mercedes-Benz,Maybach EQS 680,Mercedes-Benz Maybach EQS 680,true,1,2024,2024
+682,Mercedes-Benz,SL,Mercedes-Benz SL,true,11,2010,2025
+683,Mercedes-Benz,SLC,Mercedes-Benz SLC,true,4,2016,2021
+684,Mercedes-Benz,SLK,Mercedes-Benz SLK,true,4,2010,2016
+685,Mercedes-Benz,SLS AMG,Mercedes-Benz SLS AMG,true,3,2010,2014
+686,Mercedes-Benz,Sprinter,Mercedes-Benz Sprinter,true,2,2010,2025
+687,Mercedes-Benz,Viano,Mercedes-Benz Viano,true,2,2010,2016
+688,Mercedes-Benz,Vito,Mercedes-Benz Vito,true,6,2010,2025
+689,Mia,MIA,MIA,true,1,2011,2014
+690,Mia,Non renseigné,Mia Non renseigné,false,1,2011,2011
+691,Mini,Aceman,Mini Aceman,true,3,2024,2025
+692,Mini,Clubman,Mini Clubman,true,26,2013,2025
+693,Mini,Countryman,Mini Countryman,true,38,2013,2025
+694,Mini,Mini (gamme non précisée),Mini (gamme non précisée),false,53,2010,2025
+695,Mitsubishi,ASX,Mitsubishi ASX,true,1,2010,2025
+696,Mitsubishi,Colt,Mitsubishi Colt,true,1,2010,2025
+697,Mitsubishi,Eclipse Cross,Mitsubishi Eclipse Cross,true,4,2017,2025
+698,Mitsubishi,Grandis,Mitsubishi Grandis,true,1,2010,2025
+699,Mitsubishi,I-MIEV,Mitsubishi I-MIEV,true,1,2010,2017
+700,Mitsubishi,Lancer,Mitsubishi Lancer,true,1,2010,2018
+701,Mitsubishi,Outlander,Mitsubishi Outlander,true,2,2010,2025
+702,Mitsubishi,Pajero,Mitsubishi Pajero,true,1,2010,2019
+703,Mitsubishi,Space Star,Mitsubishi Space Star,true,4,2013,2025
+704,Mobilize,Limo,Mobilize Limo,true,1,2022,2023
+705,Moke,Moke,Moke,true,1,2023,2025
+706,Morgan,4/4,Morgan 4/4,true,1,2010,2018
+707,Morgan,Aero 8,Morgan Aero 8,true,1,2010,2017
+708,Morgan,Aero Super Sport,Morgan Aero Super Sport,true,1,2011,2011
+709,Morgan,Aeromax,Morgan Aeromax,true,1,2010,2010
+710,Morgan,Plus 4,Morgan Plus 4,true,1,2011,2019
+711,Morgan,Plus 4 SP,Morgan Plus 4 SP,true,1,2015,2015
+712,Morgan,Plus 6,Morgan Plus 6,true,1,2019,2023
+713,Morgan,Plus 8,Morgan Plus 8,true,1,2012,2018
+714,Morgan,Plus Four,Morgan Plus Four,true,1,2020,2025
+715,Morgan,Plus SIX,Morgan Plus SIX,true,1,2022,2025
+716,Morgan,Plus SIX Supersport,Morgan Plus SIX Supersport,true,1,2025,2025
+717,Morgan,Roadster,Morgan Roadster,true,1,2011,2019
+718,Morgan,Roadster Sport,Morgan Roadster Sport,true,1,2018,2019
+719,Nissan,350Z,Nissan 350Z,true,1,2010,2011
+720,Nissan,370Z,Nissan 370Z,true,1,2010,2020
+721,Nissan,370Z Roadster,Nissan 370Z Roadster,true,1,2010,2019
+722,Nissan,Ariya,Nissan Ariya,true,1,2022,2025
+723,Nissan,Cube,Nissan Cube,true,1,2010,2012
+724,Nissan,GT-R,Nissan GT-R,true,1,2010,2021
+725,Nissan,Interstar,Nissan Interstar,true,1,2010,2010
+726,Nissan,Juke,Nissan Juke,true,2,2010,2025
+727,Nissan,Leaf,Nissan Leaf,true,8,2011,2025
+728,Nissan,Micra,Nissan Micra,true,2,2010,2025
+729,Nissan,Murano,Nissan Murano,true,1,2010,2016
+730,Nissan,NV200,Nissan NV200,true,3,2010,2022
+731,Nissan,NV300,Nissan NV300,true,2,2016,2022
+732,Nissan,NV400,Nissan NV400,true,1,2015,2018
+733,Nissan,Note,Nissan Note,true,1,2010,2019
+734,Nissan,Pathfinder,Nissan Pathfinder,true,1,2010,2015
+735,Nissan,Patrol,Nissan Patrol,true,1,2010,2010
+736,Nissan,Pixo,Nissan Pixo,true,1,2010,2014
+737,Nissan,Primastar,Nissan Primastar,true,1,2010,2025
+738,Nissan,Pulsar,Nissan Pulsar,true,1,2014,2019
+739,Nissan,Qashqai,Nissan Qashqai,true,3,2010,2025
+740,Nissan,Townstar,Nissan Townstar,true,1,2022,2025
+741,Nissan,X-Trail,Nissan X-Trail,true,2,2010,2025
+742,Opel,Adam,Opel Adam,true,1,2012,2019
+743,Opel,Agila,Opel Agila,true,1,2010,2015
+744,Opel,Ampera,Opel Ampera,true,1,2011,2015
+745,Opel,Antara,Opel Antara,true,1,2010,2017
+746,Opel,Astra,Opel Astra,true,8,2010,2025
+747,Opel,Cascada,Opel Cascada,true,1,2013,2018
+748,Opel,Combo,Opel Combo,true,2,2010,2017
+749,Opel,Combo Life,Opel Combo Life,true,2,2018,2025
+750,Opel,Corsa,Opel Corsa,true,1,2010,2025
+751,Opel,Crossland,Opel Crossland,true,2,2017,2025
+752,Opel,E-COMBO Life,Opel E-COMBO Life,true,1,2024,2025
+753,Opel,Frontera,Opel Frontera,true,1,2025,2025
+754,Opel,GT,Opel GT,true,1,2010,2010
+755,Opel,Grandland,Opel Grandland,true,2,2017,2025
+756,Opel,Insignia,Opel Insignia,true,4,2010,2023
+757,Opel,Karl,Opel Karl,true,1,2015,2019
+758,Opel,Meriva,Opel Meriva,true,2,2010,2017
+759,Opel,Mokka,Opel Mokka,true,1,2012,2025
+760,Opel,Movano,Opel Movano,true,1,2012,2020
+761,Opel,Tigra,Opel Tigra,true,1,2010,2010
+762,Opel,Vivaro,Opel Vivaro,true,2,2010,2025
+763,Opel,Zafira,Opel Zafira,true,2,2010,2016
+764,Opel,Zafira Life,Opel Zafira Life,true,1,2019,2025
+765,Opel,Zafira Tourer,Opel Zafira Tourer,true,1,2012,2019
+766,PGO,Cevennes,PGO Cevennes,true,1,2010,2018
+767,PGO,Hemera,PGO Hemera,true,1,2010,2018
+768,PGO,Speedster II,PGO Speedster II,true,1,2010,2018
+769,Pagani,Huayra,Pagani Huayra,true,1,2015,2015
+770,Peugeot,1007,Peugeot 1007,true,1,2010,2011
+771,Peugeot,107,Peugeot 107,true,1,2010,2015
+772,Peugeot,108,Peugeot 108,true,1,2014,2023
+773,Peugeot,2008,Peugeot 2008,true,1,2013,2025
+774,Peugeot,206,Peugeot 206,true,1,2010,2011
+775,Peugeot,206+,Peugeot 206+,true,1,2010,2014
+776,Peugeot,207,Peugeot 207,true,1,2010,2016
+777,Peugeot,208,Peugeot 208,true,1,2011,2025
+778,Peugeot,3008,Peugeot 3008,true,1,2010,2025
+779,Peugeot,301,Peugeot 301,true,1,2012,2021
+780,Peugeot,307,Peugeot 307,true,1,2010,2011
+781,Peugeot,308,Peugeot 308,true,1,2010,2025
+782,Peugeot,4007,Peugeot 4007,true,1,2010,2013
+783,Peugeot,4008,Peugeot 4008,true,1,2012,2018
+784,Peugeot,407,Peugeot 407,true,1,2010,2013
+785,Peugeot,408,Peugeot 408,true,1,2022,2025
+786,Peugeot,5008,Peugeot 5008,true,1,2010,2025
+787,Peugeot,508,Peugeot 508,true,1,2010,2025
+788,Peugeot,607,Peugeot 607,true,1,2010,2011
+789,Peugeot,807,Peugeot 807,true,1,2010,2015
+790,Peugeot,Bipper,Peugeot Bipper,true,1,2010,2019
+791,Peugeot,Boxer,Peugeot Boxer,true,1,2010,2021
+792,Peugeot,Expert,Peugeot Expert,true,1,2010,2025
+793,Peugeot,Non renseigné,Peugeot Non renseigné,false,1,2010,2011
+794,Peugeot,Partner,Peugeot Partner,true,1,2010,2020
+795,Peugeot,RCZ,Peugeot RCZ,true,1,2010,2016
+796,Peugeot,Rifter,Peugeot Rifter,true,2,2018,2025
+797,Peugeot,Traveller,Peugeot Traveller,true,2,2015,2025
+798,Peugeot,iOn,Peugeot iOn,true,1,2010,2021
+799,Poclain Vehicules,Berlingo,Poclain Vehicules Berlingo,true,1,2017,2018
+800,Poclain Vehicules,Partner,Poclain Vehicules Partner,true,1,2018,2018
+801,Polestar,1,Polestar 1,true,1,2021,2021
+802,Polestar,2,Polestar 2,true,1,2024,2025
+803,Polestar,3,Polestar 3,true,1,2024,2025
+804,Polestar,4,Polestar 4,true,1,2025,2025
+805,Porsche,911,Porsche 911,true,24,2010,2025
+806,Porsche,918 Spyder,Porsche 918 Spyder,true,1,2014,2015
+807,Porsche,Boxster / Cayman,Porsche Boxster / Cayman,true,21,2010,2025
+808,Porsche,Cayenne,Porsche Cayenne,true,14,2010,2025
+809,Porsche,Macan,Porsche Macan,true,8,2014,2025
+810,Porsche,Panamera,Porsche Panamera,true,15,2010,2025
+811,Porsche,Taycan,Porsche Taycan,true,7,2020,2025
+812,Pössl,Campster,Pössl Campster,true,3,2017,2021
+813,Radical Sportscars,Radical RXC Turbo,Radical Sportscars Radical RXC Turbo,true,1,2016,2017
+814,Radical Sportscars,Radical SR3 SL,Radical Sportscars Radical SR3 SL,true,1,2012,2015
+815,Renault,Arkana,Renault Arkana,true,2,2021,2025
+816,Renault,Austral,Renault Austral,true,1,2022,2025
+817,Renault,Captur,Renault Captur,true,3,2013,2025
+818,Renault,Clio,Renault Clio,true,2,2010,2025
+819,Renault,Duster,Renault Duster,true,1,2018,2019
+820,Renault,Espace,Renault Espace,true,2,2010,2025
+821,Renault,Fluence,Renault Fluence,true,3,2010,2016
+822,Renault,Kadjar,Renault Kadjar,true,1,2015,2023
+823,Renault,Kangoo,Renault Kangoo,true,3,2010,2025
+824,Renault,Koleos,Renault Koleos,true,1,2010,2024
+825,Renault,Laguna,Renault Laguna,true,1,2010,2016
+826,Renault,Latitude,Renault Latitude,true,1,2010,2015
+827,Renault,Logan,Renault Logan,true,1,2014,2017
+828,Renault,Master,Renault Master,true,1,2010,2021
+829,Renault,Modus,Renault Modus,true,1,2010,2014
+830,Renault,Mégane,Renault Mégane,true,2,2010,2025
+831,Renault,Mégane E-Tech Electric,Renault Mégane E-Tech Electric,true,1,2021,2025
+832,Renault,Rafale,Renault Rafale,true,1,2024,2025
+833,Renault,Renault 4 E-Tech Electric,Renault 4 E-Tech Electric,true,1,2025,2025
+834,Renault,Renault 5 E-Tech Electric,Renault 5 E-Tech Electric,true,1,2024,2025
+835,Renault,Scénic,Renault Scénic,true,3,2010,2024
+836,Renault,Scénic E-Tech Electric,Renault Scénic E-Tech Electric,true,1,2023,2025
+837,Renault,Symbioz,Renault Symbioz,true,1,2024,2025
+838,Renault,Talisman,Renault Talisman,true,1,2015,2024
+839,Renault,Thalia OU Symbol,Renault Thalia OU Symbol,true,1,2011,2013
+840,Renault,Trafic,Renault Trafic,true,1,2010,2025
+841,Renault,Twingo,Renault Twingo,true,2,2010,2025
+842,Renault,VEL Satis,Renault VEL Satis,true,1,2010,2010
+843,Renault,Wind,Renault Wind,true,1,2010,2014
+844,Renault,ZOE,Renault ZOE,true,1,2012,2025
+845,Rolls-Royce,Black Badge Cullinan,Rolls-Royce Black Badge Cullinan,true,1,2025,2025
+846,Rolls-Royce,Black Badge Ghost,Rolls-Royce Black Badge Ghost,true,1,2025,2025
+847,Rolls-Royce,Black Badge Spectre,Rolls-Royce Black Badge Spectre,true,1,2025,2025
+848,Rolls-Royce,Cullinan,Rolls-Royce Cullinan,true,3,2019,2025
+849,Rolls-Royce,Cullinan Black Badge,Rolls-Royce Cullinan Black Badge,true,3,2020,2023
+850,Rolls-Royce,Dawn,Rolls-Royce Dawn,true,3,2016,2022
+851,Rolls-Royce,Ghost,Rolls-Royce Ghost,true,3,2010,2024
+852,Rolls-Royce,Ghost EWB,Rolls-Royce Ghost EWB,true,2,2021,2023
+853,Rolls-Royce,Phantom,Rolls-Royce Phantom,true,3,2010,2023
+854,Rolls-Royce,Phantom Drophead Coupe,Rolls-Royce Phantom Drophead Coupe,true,2,2012,2018
+855,Rolls-Royce,Phantom EWB,Rolls-Royce Phantom EWB,true,1,2024,2024
+856,Rolls-Royce,Spectre,Rolls-Royce Spectre,true,1,2023,2024
+857,Rolls-Royce,Wraith,Rolls-Royce Wraith,true,2,2014,2021
+858,Saab,9-3,Saab 9-3,true,1,2010,2013
+859,Saab,9-5,Saab 9-5,true,1,2010,2013
+860,Santana,300,Santana 300,true,1,2010,2011
+861,Santana,350,Santana 350,true,1,2010,2010
+862,Seat,Alhambra,Seat Alhambra,true,1,2010,2021
+863,Seat,Altea,Seat Altea,true,4,2010,2016
+864,Seat,Arona,Seat Arona,true,1,2017,2025
+865,Seat,Ateca,Seat Ateca,true,2,2016,2025
+866,Seat,Cordoba,Seat Cordoba,true,1,2010,2010
+867,Seat,Exeo,Seat Exeo,true,2,2010,2015
+868,Seat,Ibiza,Seat Ibiza,true,2,2010,2025
+869,Seat,Leon,Seat Leon,true,12,2010,2025
+870,Seat,Mii,Seat Mii,true,1,2012,2022
+871,Seat,Tarraco,Seat Tarraco,true,1,2019,2025
+872,Seat,Toledo,Seat Toledo,true,1,2010,2018
+873,Secma,FUN,Secma FUN,true,1,2010,2010
+874,Secma,FUN 1600,Secma FUN 1600,true,1,2010,2025
+875,Secma,FUN 1600 Buggy,Secma FUN 1600 Buggy,true,1,2017,2025
+876,Secma,FUN 1600 Turbo,Secma FUN 1600 Turbo,true,1,2016,2024
+877,Secma,FUN 1600 Turbo GT,Secma FUN 1600 Turbo GT,true,1,2022,2025
+878,Seikel,Caddy,Seikel Caddy,true,1,2014,2014
+879,Seres,3,Seres 3,true,1,2022,2024
+880,Seres,5,Seres 5,true,1,2023,2025
+881,Skoda,Citigo,Skoda Citigo,true,1,2012,2021
+882,Skoda,Elroq,Skoda Elroq,true,5,2025,2025
+883,Skoda,Enyaq,Skoda Enyaq,true,7,2021,2025
+884,Skoda,Fabia,Skoda Fabia,true,1,2010,2025
+885,Skoda,Kamiq,Skoda Kamiq,true,1,2019,2025
+886,Skoda,Karoq,Skoda Karoq,true,1,2017,2025
+887,Skoda,Kodiaq,Skoda Kodiaq,true,1,2017,2025
+888,Skoda,Octavia,Skoda Octavia,true,3,2010,2025
+889,Skoda,Rapid,Skoda Rapid,true,1,2012,2019
+890,Skoda,Roomster,Skoda Roomster,true,1,2010,2015
+891,Skoda,Scala,Skoda Scala,true,1,2019,2025
+892,Skoda,Superb,Skoda Superb,true,1,2010,2025
+893,Skoda,Yeti,Skoda Yeti,true,1,2010,2018
+894,Skyworth,"BE11, Skyworth K","Skyworth BE11, Skyworth K",true,1,2025,2025
+895,Skyworth,K,Skyworth K,true,1,2024,2025
+896,Smart,"#1","Smart #1",true,1,2023,2025
+897,Smart,"#3","Smart #3",true,1,2024,2025
+898,Smart,"#5","Smart #5",true,1,2025,2025
+899,Smart,Forfour,Smart Forfour,true,2,2014,2024
+900,Smart,Fortwo,Smart Fortwo,true,4,2010,2024
+901,SsangYong,Actyon,SsangYong Actyon,true,1,2010,2011
+902,SsangYong,Korando,SsangYong Korando,true,1,2011,2023
+903,SsangYong,Kyron,SsangYong Kyron,true,1,2010,2011
+904,SsangYong,Rexton,SsangYong Rexton,true,1,2010,2021
+905,SsangYong,Rodius,SsangYong Rodius,true,1,2010,2019
+906,SsangYong,Tivoli,SsangYong Tivoli,true,1,2015,2023
+907,SsangYong,Tivoli OR Ssangyong Luvi,SsangYong Tivoli OR Ssangyong Luvi,true,1,2022,2022
+908,SsangYong,Torres EVX,SsangYong Torres EVX,true,1,2025,2025
+909,SsangYong,XLV,SsangYong XLV,true,1,2016,2018
+910,Subaru,BRZ,Subaru BRZ,true,1,2012,2020
+911,Subaru,Crosstrek,Subaru Crosstrek,true,1,2023,2024
+912,Subaru,Forester,Subaru Forester,true,1,2010,2024
+913,Subaru,Impreza,Subaru Impreza,true,1,2010,2023
+914,Subaru,Justy,Subaru Justy,true,1,2010,2011
+915,Subaru,Legacy,Subaru Legacy,true,1,2010,2018
+916,Subaru,Levorg,Subaru Levorg,true,1,2015,2021
+917,Subaru,Outback,Subaru Outback,true,1,2017,2023
+918,Subaru,Solterra,Subaru Solterra,true,1,2022,2025
+919,Subaru,Trezia,Subaru Trezia,true,1,2011,2015
+920,Subaru,Tribeca,Subaru Tribeca,true,1,2010,2010
+921,Subaru,WRX,Subaru WRX,true,1,2014,2019
+922,Subaru,XV,Subaru XV,true,1,2012,2023
+923,Suzuki,Across,Suzuki Across,true,2,2020,2025
+924,Suzuki,Alto,Suzuki Alto,true,1,2010,2015
+925,Suzuki,Baleno,Suzuki Baleno,true,1,2016,2020
+926,Suzuki,Celerio,Suzuki Celerio,true,1,2014,2020
+927,Suzuki,Grand Vitara,Suzuki Grand Vitara,true,1,2010,2016
+928,Suzuki,Ignis,Suzuki Ignis,true,1,2010,2025
+929,Suzuki,Jimny,Suzuki Jimny,true,1,2010,2021
+930,Suzuki,Kizashi,Suzuki Kizashi,true,1,2010,2014
+931,Suzuki,SX4 / S-Cross,Suzuki SX4 / S-Cross,true,6,2010,2025
+932,Suzuki,Splash,Suzuki Splash,true,1,2010,2016
+933,Suzuki,Swace,Suzuki Swace,true,2,2020,2025
+934,Suzuki,Swift,Suzuki Swift,true,2,2010,2025
+935,Suzuki,Vitara,Suzuki Vitara,true,1,2015,2025
+936,Suzuki,e Vitara,Suzuki e Vitara,true,1,2025,2025
+937,THE London Taxi Company,Non renseigné,THE London Taxi Company Non renseigné,false,1,2011,2011
+938,Taiqi,Taichi,Taiqi Taichi,true,1,2016,2016
+939,Tazzari,Zero,Tazzari Zero,true,1,2014,2014
+940,Tesla,Model 3,Tesla Model 3,true,1,2019,2025
+941,Tesla,Model S,Tesla Model S,true,1,2013,2025
+942,Tesla,Model X,Tesla Model X,true,1,2016,2025
+943,Tesla,Model Y,Tesla Model Y,true,1,2021,2025
+944,Tesla,Roadster,Tesla Roadster,true,1,2010,2013
+945,Think,City,Think City,true,1,2010,2011
+946,Toyota,Auris,Toyota Auris,true,2,2010,2020
+947,Toyota,Avensis,Toyota Avensis,true,2,2010,2018
+948,Toyota,Aygo,Toyota Aygo,true,2,2010,2023
+949,Toyota,Aygo X,Toyota Aygo X,true,2,2022,2025
+950,Toyota,C-HR,Toyota C-HR,true,2,2016,2025
+951,Toyota,Camry,Toyota Camry,true,2,2019,2025
+952,Toyota,Corolla,Toyota Corolla,true,2,2010,2025
+953,Toyota,GR Yaris,Toyota GR Yaris,true,2,2020,2025
+954,Toyota,GR86,Toyota GR86,true,1,2022,2024
+955,Toyota,GT86,Toyota GT86,true,1,2012,2020
+956,Toyota,Hiace,Toyota Hiace,true,1,2010,2010
+957,Toyota,Highlander,Toyota Highlander,true,1,2021,2025
+958,Toyota,Land Cruiser,Toyota Land Cruiser,true,6,2010,2025
+959,Toyota,Mirai,Toyota Mirai,true,2,2016,2025
+960,Toyota,Non renseigné,Toyota Non renseigné,false,1,2018,2018
+961,Toyota,Prius,Toyota Prius,true,6,2010,2025
+962,Toyota,Prius+,Toyota Prius+,true,2,2012,2021
+963,Toyota,Proace,Toyota Proace,true,3,2016,2025
+964,Toyota,Proace City,Toyota Proace City,true,2,2020,2025
+965,Toyota,RAV4,Toyota RAV4,true,2,2010,2025
+966,Toyota,Supra,Toyota Supra,true,2,2019,2025
+967,Toyota,Urban Cruiser,Toyota Urban Cruiser,true,1,2010,2015
+968,Toyota,Verso,Toyota Verso,true,2,2010,2018
+969,Toyota,Verso-S,Toyota Verso-S,true,2,2011,2016
+970,Toyota,Yaris,Toyota Yaris,true,6,2010,2025
+971,Toyota,Yaris Cross,Toyota Yaris Cross,true,2,2021,2025
+972,Toyota,bZ4X,Toyota bZ4X,true,1,2022,2025
+973,Toyota,iQ,Toyota iQ,true,1,2010,2015
+974,VinFast,VF 6,VinFast VF 6,true,1,2024,2025
+975,VinFast,VF 8,VinFast VF 8,true,1,2023,2025
+976,Volkswagen,Arteon,Volkswagen Arteon,true,1,2017,2025
+977,Volkswagen,Beetle,Volkswagen Beetle,true,1,2011,2019
+978,Volkswagen,Caddy,Volkswagen Caddy,true,3,2010,2025
+979,Volkswagen,California,Volkswagen California,true,4,2010,2025
+980,Volkswagen,Caravelle,Volkswagen Caravelle,true,1,2010,2025
+981,Volkswagen,Crafter,Volkswagen Crafter,true,1,2010,2015
+982,Volkswagen,Eos,Volkswagen Eos,true,1,2010,2016
+983,Volkswagen,Fox,Volkswagen Fox,true,1,2010,2012
+984,Volkswagen,Golf,Volkswagen Golf,true,2,2010,2025
+985,Volkswagen,Golf Plus,Volkswagen Golf Plus,true,1,2010,2014
+986,Volkswagen,Golf Sportsvan,Volkswagen Golf Sportsvan,true,1,2014,2021
+987,Volkswagen,ID. Buzz,Volkswagen ID. Buzz,true,5,2022,2025
+988,Volkswagen,ID.3,Volkswagen ID.3,true,10,2020,2025
+989,Volkswagen,ID.4,Volkswagen ID.4,true,16,2021,2025
+990,Volkswagen,ID.5,Volkswagen ID.5,true,9,2022,2025
+991,Volkswagen,ID.7,Volkswagen ID.7,true,8,2023,2025
+992,Volkswagen,Jetta,Volkswagen Jetta,true,1,2010,2019
+993,Volkswagen,Kombi,Volkswagen Kombi,true,2,2010,2025
+994,Volkswagen,Multivan,Volkswagen Multivan,true,3,2010,2025
+995,Volkswagen,New Beetle,Volkswagen New Beetle,true,1,2010,2011
+996,Volkswagen,Passat,Volkswagen Passat,true,1,2010,2025
+997,Volkswagen,Passat CC,Volkswagen Passat CC,true,2,2010,2018
+998,Volkswagen,Phaeton,Volkswagen Phaeton,true,1,2010,2015
+999,Volkswagen,Polo,Volkswagen Polo,true,1,2010,2025
+1000,Volkswagen,Scirocco,Volkswagen Scirocco,true,1,2010,2018
+1001,Volkswagen,Sharan,Volkswagen Sharan,true,1,2010,2023
+1002,Volkswagen,T-Cross,Volkswagen T-Cross,true,1,2019,2025
+1003,Volkswagen,T-Roc,Volkswagen T-Roc,true,1,2017,2025
+1004,Volkswagen,Taigo,Volkswagen Taigo,true,1,2021,2025
+1005,Volkswagen,Tayron,Volkswagen Tayron,true,1,2025,2025
+1006,Volkswagen,Tiguan,Volkswagen Tiguan,true,1,2010,2025
+1007,Volkswagen,Touareg,Volkswagen Touareg,true,3,2010,2025
+1008,Volkswagen,Touran,Volkswagen Touran,true,1,2010,2025
+1009,Volkswagen,Transporter,Volkswagen Transporter,true,2,2010,2025
+1010,Volkswagen,XL1,Volkswagen XL1,true,1,2015,2016
+1011,Volkswagen,up!,Volkswagen up!,true,1,2011,2025
+1012,Volvo,C30,Volvo C30,true,1,2010,2014
+1013,Volvo,C40 / EC40,Volvo C40 / EC40,true,2,2021,2025
+1014,Volvo,C70,Volvo C70,true,1,2010,2014
+1015,Volvo,ES90,Volvo ES90,true,1,2025,2025
+1016,Volvo,EX30,Volvo EX30,true,2,2023,2025
+1017,Volvo,EX90,Volvo EX90,true,1,2024,2025
+1018,Volvo,S40,Volvo S40,true,1,2010,2013
+1019,Volvo,S60,Volvo S60,true,3,2010,2025
+1020,Volvo,S80,Volvo S80,true,1,2010,2016
+1021,Volvo,S90,Volvo S90,true,2,2016,2021
+1022,Volvo,V40,Volvo V40,true,2,2012,2020
+1023,Volvo,V50,Volvo V50,true,1,2010,2013
+1024,Volvo,V60,Volvo V60,true,5,2010,2025
+1025,Volvo,V70,Volvo V70,true,1,2010,2016
+1026,Volvo,V90,Volvo V90,true,3,2016,2024
+1027,Volvo,XC40 / EX40,Volvo XC40 / EX40,true,3,2017,2025
+1028,Volvo,XC60,Volvo XC60,true,2,2010,2025
+1029,Volvo,XC70,Volvo XC70,true,1,2010,2016
+1030,Volvo,XC90,Volvo XC90,true,1,2010,2025
+1031,Westfield,Non renseigné,Westfield Non renseigné,false,1,2010,2011
+1032,Wiesmann,GT MF4,Wiesmann GT MF4,true,1,2010,2010
+1033,Wiesmann,Roadster MF4-S,Wiesmann Roadster MF4-S,true,1,2011,2011
+1034,Wiesmann,Roadster MF5,Wiesmann Roadster MF5,true,1,2011,2013
+1035,Xpeng,G6,Xpeng G6,true,1,2024,2025
+1036,Xpeng,G9,Xpeng G9,true,1,2024,2025
+1037,Yudo,3,Yudo 3,true,1,2023,2024
