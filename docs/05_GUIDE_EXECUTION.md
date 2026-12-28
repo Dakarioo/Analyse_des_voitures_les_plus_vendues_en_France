@@ -94,14 +94,14 @@ python scripts/build_site_data.py
 python -m pytest tests/unit/test_site_data.py
 Set-Location site
 npm ci
-npm run partage
 npm run build
+npm run partage
 npm test
 ```
 
 1. Le script recalcule les fichiers JSON et s'arrête si une valeur diffère des tables d'indicateurs.
 2. Les tests signalent les phrases du site qui ne seraient plus vraies avec les nouvelles données. Elles sont à corriger dans `site/src/sections`.
-3. `npm run partage` refait l'image affichée quand le lien est partagé.
+3. `npm run partage` reprend la couverture compilée dans `dist` et enregistre la carte de partage dans `public` et `dist`.
 4. Un push sur `main` publie le site, puis contrôle la version en ligne. `npm run vues` photographie ensuite le site public pour le README.
 
 ## Tests

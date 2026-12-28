@@ -8,7 +8,7 @@ Ce projet rassemble les données publiques d'immatriculation de 2010 à 2026, le
 
 **L'étude se lit en ligne : [dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France](https://dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France/)**
 
-[![Page d'accueil du site de l'étude](reports/captures_site/01_introduction.png)](https://dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France/)
+[![Page d'accueil du site de l'étude](reports/captures_site/identite/01_introduction.png)](https://dakarioo.github.io/Analyse_des_voitures_les_plus_vendues_en_France/)
 
 ## Objectifs
 
@@ -144,7 +144,7 @@ Il est statique, sans serveur ni appel extérieur. Aucun chiffre n'est saisi dan
 
 | Classement des modèles | Part de l'électrique par département |
 |---|---|
-| ![Classement annuel des modèles sur le site](reports/captures_site/02_classement.png) | ![Carte des départements sur le site](reports/captures_site/03_carte.png) |
+| ![Classement annuel des modèles sur le site](reports/captures_site/identite/02_classement.png) | ![Carte des départements sur le site](reports/captures_site/identite/03_carte.png) |
 
 ## Installation
 
@@ -209,6 +209,7 @@ Les données brutes ne sont pas dans le dépôt. Le [manifeste](data/bronze/mani
 | 02. ETL et préparation Power BI | Terminée, voir le [rapport](reports/PHASE_02_ETL_REPORT.md) |
 | 03. Rapport Power BI | Terminée, voir le [rapport](reports/PHASE_03_POWERBI_REPORT.md) |
 | 04. Site GitHub Pages | Terminée, voir le [rapport](reports/PHASE_04_GITHUB_PAGES_REPORT.md) |
+| 04B. Identité visuelle | Voir la [charte](docs/11_IDENTITE_SITE.md) et le [bilan illustré](reports/PHASE_04B_IDENTITE_SITE_REPORT.md) |
 
 ## Auteur
 
