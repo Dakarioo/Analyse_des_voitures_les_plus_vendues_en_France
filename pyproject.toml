@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Analyse des voitures les plus vendues en France : audit des sources, ETL et préparation Power BI."
 readme = "README.md"
 requires-python = ">=3.12"
-authors = [{ name = "Antonin Cavory-Dupuis" }]
+authors = [{ name = "Antonin CAVORY--DUPUIS" }]
 keywords = ["automobile", "immatriculations", "etl", "duckdb", "power-bi", "open-data"]
 dependencies = [
     "duckdb>=1.2",

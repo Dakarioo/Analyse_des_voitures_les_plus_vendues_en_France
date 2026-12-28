@@ -156,7 +156,7 @@ python -m pytest
 | Élément | État |
 |---|---|
 | Branche | `main`, suivie par `origin/main` |
-| Auteur et committer | Propriétaire du dépôt, identité Git reprise de ses autres dépôts locaux |
+| Auteur et committer | Propriétaire du dépôt, avec son adresse GitHub |
 | Trailers | Aucun |
 | Données brutes | Non publiées, seulement leur manifeste |
 | Secrets | Aucun |
