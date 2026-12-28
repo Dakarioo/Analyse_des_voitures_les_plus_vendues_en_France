@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  UV_LOCKED: "1"
+
+jobs:
+  verification:
+    name: Vérification (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - name: Installer les dépendances
+        run: uv sync
+      - name: Analyse statique
+        run: uv run ruff check .
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Tests, sans accès aux sources
+        run: uv run pytest
+      - name: Import de tous les modules
+        run: >-
+          uv run python -c "import importlib, pkgutil, src;
+          names = [m.name for m in pkgutil.walk_packages(src.__path__, 'src.')];
+          [importlib.import_module(n) for n in names]; print(len(names), 'modules')"
+      - name: Interface en ligne de commande
+        run: uv run python -m src.cli --help
+      - name: Paquet
+        run: uv build --wheel
