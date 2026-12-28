@@ -4,9 +4,9 @@
 
 Quels modèles et quels constructeurs dominent le marché français des voitures neuves, et comment les préférences des automobilistes ont-elles évolué ?
 
-Ce projet rassemble les données publiques d'immatriculation de 2010 à 2026, les contrôle et les prépare pour un rapport Power BI. Il porte sur les voitures particulières neuves. L'indicateur est la première immatriculation, qui diffère un peu de la vente : une voiture de démonstration est immatriculée sans avoir été vendue à un client.
+Ce projet rassemble les données publiques d'immatriculation de 2010 à 2026, les contrôle et les présente dans un rapport Power BI. Il porte sur les voitures particulières neuves. L'indicateur est la première immatriculation, qui diffère un peu de la vente : une voiture de démonstration est immatriculée sans avoir été vendue à un client.
 
-L'étape actuelle couvre l'audit des sources et le pipeline de données. Le rapport Power BI viendra ensuite.
+![Vue d'ensemble du rapport Power BI](powerbi/exports/captures/01_vue_ensemble.png)
 
 ## Objectifs
 
@@ -38,7 +38,8 @@ flowchart LR
     B[Bronze<br>fichiers d'origine, empreintes] --> S[Silver<br>typage, normalisation]
     S --> Q[Quarantaine]
     S --> G[Gold<br>schéma en étoile DuckDB]
-    G --> P[Power BI<br>CSV et Parquet]
+    G --> E[Exports<br>CSV et Parquet]
+    E --> P[Rapport Power BI<br>quatre pages]
 ```
 
 - **Bronze** conserve les fichiers d'origine. Une nouvelle version n'écrase jamais la précédente.
@@ -72,6 +73,52 @@ Quelques repères issus des tables Gold :
 | Premier modèle (AEE) | Renault Clio | Renault Clio | Renault Clio |
 
 Dans ces données, la Peugeot 208 occupe la première place en 2021 et en 2022.
+
+## Business Intelligence — Power BI
+
+Le rapport répond à la question du projet en quatre pages. Il s'ouvre avec Power BI Desktop, gratuit, sous Windows :
+
+- [Analyse_voitures_France.pbix](powerbi/Analyse_voitures_France.pbix) contient les données et s'ouvre directement ;
+- [powerbi/projet](powerbi/projet) contient le projet PBIP, lisible et versionné dans Git.
+
+### Pages
+
+| Page | Ce qu'elle permet de voir |
+|---|---|
+| Vue d'ensemble | Volume annuel, motorisations, premières marques, 2026 comparée à 2025 mois par mois |
+| Modèles et constructeurs | Classements, progression des rangs, comparaison de deux modèles |
+| Évolution historique | Années de rupture, parts des marques, rangs des modèles depuis 2011 |
+| Motorisations et territoires | Part de l'électrique par département, par région et par type d'acheteur |
+
+Une page de méthode, accessible par un bouton, rappelle les sources et leurs limites.
+
+| Modèles et constructeurs | Évolution historique |
+|---|---|
+| ![Page Modèles et constructeurs](powerbi/exports/captures/02_modeles_constructeurs.png) | ![Page Évolution historique](powerbi/exports/captures/03_evolution_historique.png) |
+
+| Motorisations et territoires | Méthode et limites |
+|---|---|
+| ![Page Motorisations et territoires](powerbi/exports/captures/04_motorisations_territoires.png) | ![Page Méthode et limites](powerbi/exports/captures/05_methode_limites.png) |
+
+Ces images sont des captures du rapport ouvert dans Power BI Desktop.
+
+### Modèle et mesures
+
+Le modèle est un schéma en étoile : trois tables de faits, sept dimensions et douze relations à sens unique. Il contient [91 mesures DAX](docs/07_MESURES_DAX.md) : volumes, parts, rangs, évolutions, concentration, comparaison à période égale.
+
+Un script compare les mesures du rapport ouvert à un calcul SQL indépendant sur les tables Gold : 52 995 valeurs vérifiées, aucun écart. Le détail est dans les [contrôles](powerbi/validation/controles_mesures.csv).
+
+### Principaux résultats
+
+- **Marché.** 1 664 674 voitures neuves en 2025, soit 26,3 % de moins qu'en 2019. De janvier à novembre 2026, la hausse est de 4,9 % à période égale.
+- **Modèles.** La Renault Clio est première treize années sur quinze. La Renault 5 E-Tech atteint la septième place en 2025.
+- **Marques.** Entre 2011 et 2025, Dacia passe de 4,1 à 8,6 % du total, et Citroën de 14,6 à 7,2 %.
+- **Motorisations.** Une voiture neuve sur deux est hybride en 2025. L'électrique atteint 19,9 % et le diesel 5,8 %.
+- **Acheteurs.** 53,0 % des voitures neuves de 2025 sont immatriculées par des personnes morales. Un classement de modèles ne reflète donc pas les seuls choix des particuliers.
+
+Les marques et les modèles viennent de l'AEE, avec des données 2025 provisoires. Le reste vient du SDES. Les quatorze résultats, avec leurs limites, sont dans [docs/08_PREMIERS_RESULTATS.md](docs/08_PREMIERS_RESULTATS.md).
+
+Pour aller plus loin : [guide d'ouverture](docs/09_GUIDE_POWERBI.md), [modèle de données](docs/04_MODELE_POWERBI.md), [conception visuelle](docs/10_DESIGN_POWERBI.md).
 
 ## Installation
 
@@ -115,10 +162,11 @@ Les données brutes ne sont pas dans le dépôt. Le [manifeste](data/bronze/mani
 |---|---|
 | 01. Audit des sources | Terminée, voir le [rapport](reports/PHASE_01_AUDIT_REPORT.md) |
 | 02. ETL et préparation Power BI | Terminée, voir le [rapport](reports/PHASE_02_ETL_REPORT.md) |
-| 03. Rapport Power BI | À faire, à partir du [modèle recommandé](docs/04_MODELE_POWERBI.md) |
+| 03. Rapport Power BI | Terminée, voir le [rapport](reports/PHASE_03_POWERBI_REPORT.md) |
+| 04. Site GitHub Pages | À faire |
 
 ## Auteur
 
 Projet de [Dakarioo](https://github.com/Dakarioo).
 
-Sources à citer pour toute réutilisation : « SDES, Rsvero » et « Agence européenne pour l'environnement (AEE) ».
+Sources à citer pour toute réutilisation : « SDES, Rsvero » et « Agence européenne pour l'environnement (AEE) ». Le fond de carte vient des contours Admin Express de l'IGN, sous Licence Ouverte.
