@@ -1,0 +1,111 @@
+controle,page,visuel,mesure,source,filtres,periode,valeurs_comparees,ecart_maximal,repere,valeur_attendue,valeur_power_bi,statut
+M01,1 et 3,"Courbe nationale, variation annuelle, carte du volume",Immatriculations marché,"SDES, Rsvero",aucun,2011-2025,15,0,2025,1664674,1664674,Conforme
+M01,1 et 3,"Courbe nationale, variation annuelle, carte du volume",Immatriculations marché N-1,"SDES, Rsvero",aucun,2011-2025,14,0,2025,1755167,1755167,Conforme
+M01,1 et 3,"Courbe nationale, variation annuelle, carte du volume",Variation marché (volume),"SDES, Rsvero",aucun,2011-2025,14,0,2025,-90493,-90493,Conforme
+M01,1 et 3,"Courbe nationale, variation annuelle, carte du volume",Variation marché %,"SDES, Rsvero",aucun,2011-2025,14,1.1e-16,2025,-0.051558,-0.051558,Conforme
+M01,1 et 3,"Courbe nationale, variation annuelle, carte du volume",Variation marché depuis 2019 %,"SDES, Rsvero",aucun,2011-2025,15,5.6e-17,2025,-0.262857,-0.262857,Conforme
+M02,1 et 3,Points repères des courbes nationales,Rupture du marché,"SDES, Rsvero",aucun,2011-2025,3,0,2020,1693530,1693530,Conforme
+M02,1 et 3,Points repères des courbes nationales,Point repère du marché,"SDES, Rsvero",aucun,2011-2025,3,0,2020,vide,vide,Conforme
+M03,"1, 3 et 4","Part de l'électrique, constat, courbe par acheteur",Part électrique,"SDES, Rsvero",aucun,2011-2025,15,0,2025,0.198958,0.198958,Conforme
+M03,"1, 3 et 4","Part de l'électrique, constat, courbe par acheteur",Immatriculations électriques,"SDES, Rsvero",aucun,2011-2025,15,0,2025,331200,331200,Conforme
+M03,"1, 3 et 4","Part de l'électrique, constat, courbe par acheteur",Part électrique N-1,"SDES, Rsvero",aucun,2011-2025,14,0,2025,0.168408,0.168408,Conforme
+M03,"1, 3 et 4","Part de l'électrique, constat, courbe par acheteur",Variation part électrique (points),"SDES, Rsvero",aucun,2011-2025,14,0,2025,3.054997,3.054997,Conforme
+M03,"1, 3 et 4","Part de l'électrique, constat, courbe par acheteur",Progression électrique %,"SDES, Rsvero",aucun,2011-2025,14,2.2e-16,2025,0.120494,0.120494,Conforme
+M03,"1, 3 et 4","Part de l'électrique, constat, courbe par acheteur",Part hybride,"SDES, Rsvero",aucun,2011-2025,15,0,2025,0.500608,0.500608,Conforme
+M03,"1, 3 et 4","Part de l'électrique, constat, courbe par acheteur",Part diesel,"SDES, Rsvero",aucun,2011-2025,15,0,2025,0.057524,0.057524,Conforme
+M03,"1, 3 et 4","Part de l'électrique, constat, courbe par acheteur",Part thermique,"SDES, Rsvero",aucun,2011-2025,15,0,2025,0.266886,0.266886,Conforme
+M04,1 et 4,Répartition et évolution des motorisations,Immatriculations marché,"SDES, Rsvero",aucun,2011-2025,90,0,2025 / Électrique et hydrogène,331200,331200,Conforme
+M04,1 et 4,Répartition et évolution des motorisations,Part de la motorisation,"SDES, Rsvero",aucun,2011-2025,90,0,2025 / Électrique et hydrogène,0.198958,0.198958,Conforme
+M04,1 et 4,Répartition et évolution des motorisations,Part de la motorisation N-1,"SDES, Rsvero",aucun,2011-2025,84,0,2025 / Électrique et hydrogène,0.168408,0.168408,Conforme
+M04,1 et 4,Répartition et évolution des motorisations,Variation de part (points),"SDES, Rsvero",aucun,2011-2025,84,0,2025 / Électrique et hydrogène,3.054997,3.054997,Conforme
+M05,1,Immatriculations par mois,Immatriculations mensuelles,"SDES, Rsvero",aucun,janvier 2010 à novembre 2026,203,0,2026 / 11,153548,153548,Conforme
+M05,1,Immatriculations par mois,Cumul depuis janvier,"SDES, Rsvero",aucun,janvier 2010 à novembre 2026,203,0,2026 / 11,1558310,1558310,Conforme
+M05,1,Immatriculations par mois,Cumul N-1 à période comparable,"SDES, Rsvero",aucun,janvier 2010 à novembre 2026,191,0,2026 / 11,1485470,1485470,Conforme
+M05,1,Immatriculations par mois,Variation à période comparable %,"SDES, Rsvero",aucun,janvier 2010 à novembre 2026,191,1.1e-16,2026 / 11,0.049035,0.049035,Conforme
+M08,1,Comparaison mensuelle des deux dernières années,Immatriculations mensuelles récentes,"SDES, Rsvero",aucun,janvier 2025 à novembre 2026,23,0,2026 / 11,153548,153548,Conforme
+M06,1,Carte du cumul 2026,Cumul de l'année en cours,"SDES, Rsvero",année 2025 choisie dans la page,janvier à novembre 2026,1,0,2025,1558310,1558310,Conforme
+M06,1,Carte du cumul 2026,Variation de l'année en cours %,"SDES, Rsvero",année 2025 choisie dans la page,janvier à novembre 2026,1,0,2025,0.049035,0.049035,Conforme
+M06,1,Carte du cumul 2026,Dernière année publiée,"SDES, Rsvero",année 2025 choisie dans la page,janvier à novembre 2026,1,0,2025,2026,2026,Conforme
+M07,1,Somme des mois et total annuel,Immatriculations mensuelles,"SDES, Rsvero",aucun,2011-2025,15,0,2025,1664674,1664674,Conforme
+M07,1,Somme des mois et total annuel,Immatriculations marché,"SDES, Rsvero",aucun,2011-2025,15,0,2025,1664674,1664674,Conforme
+C01,"1, 2 et 3","Classement des marques, parts depuis 2011",Immatriculations modèles,AEE,aucun,"2010-2025, toutes marques",1019,0,2025 / Renault,310641,310641,Conforme
+C01,"1, 2 et 3","Classement des marques, parts depuis 2011",Part de marché,AEE,aucun,"2010-2025, toutes marques",1019,0,2025 / Renault,0.179381,0.179381,Conforme
+C01,"1, 2 et 3","Classement des marques, parts depuis 2011",Rang marque,AEE,aucun,"2010-2025, toutes marques",1019,0,2025 / Renault,1,1,Conforme
+C01,"1, 2 et 3","Classement des marques, parts depuis 2011",Variation comparable %,AEE,aucun,"2010-2025, toutes marques",605,0,2025 / Renault,0.03785,0.03785,Conforme
+C01,"1, 2 et 3","Classement des marques, parts depuis 2011",Variation du rang marque,AEE,aucun,"2010-2025, toutes marques",888,0,2025 / Renault,0,0,Conforme
+C02,"1, 3 et méthode","Cartes des marques et des modèles, écart entre sources",Nombre de marques,AEE,aucun,2011-2025,15,0,2025,71,71,Conforme
+C02,"1, 3 et méthode","Cartes des marques et des modèles, écart entre sources",Nombre de modèles,AEE,aucun,2011-2025,15,0,2025,446,446,Conforme
+C02,"1, 3 et méthode","Cartes des marques et des modèles, écart entre sources",Part du Top 10,AEE,aucun,2011-2025,15,0,2025,0.341527,0.341527,Conforme
+C02,"1, 3 et méthode","Cartes des marques et des modèles, écart entre sources",Part du Top 20,AEE,aucun,2011-2025,15,0,2025,0.475277,0.475277,Conforme
+C02,"1, 3 et méthode","Cartes des marques et des modèles, écart entre sources",Indice de concentration des marques,AEE,aucun,2011-2025,15,6.8e-13,2025,809.090017,809.090017,Conforme
+C02,"1, 3 et méthode","Cartes des marques et des modèles, écart entre sources",Premier modèle,AEE,aucun,2011-2025,15,0,2025,Renault Clio,Renault Clio,Conforme
+C02,"1, 3 et méthode","Cartes des marques et des modèles, écart entre sources",Première marque,AEE,aucun,2011-2025,15,0,2025,Renault,Renault,Conforme
+C02,"1, 3 et méthode","Cartes des marques et des modèles, écart entre sources",Écart AEE / SDES %,AEE,aucun,2011-2025,15,1.0e-16,2025,0.040286,0.040286,Conforme
+C02,"1, 3 et méthode","Cartes des marques et des modèles, écart entre sources",Total AEE,AEE,aucun,2011-2025,15,0,2025,1731737,1731737,Conforme
+D01,2 et 3,"Classement des modèles, tableau détaillé, matrice des rangs",Immatriculations classées,AEE,modèles identifiés,"2010-2025, tous modèles",6580,0,2025 / Renault Clio,119322,119322,Conforme
+D01,2 et 3,"Classement des modèles, tableau détaillé, matrice des rangs",Part de marché,AEE,modèles identifiés,"2010-2025, tous modèles",6580,8.7e-19,2025 / Renault Clio,0.068903,0.068903,Conforme
+D01,2 et 3,"Classement des modèles, tableau détaillé, matrice des rangs",Rang modèle,AEE,modèles identifiés,"2010-2025, tous modèles",6580,0,2025 / Renault Clio,1,1,Conforme
+D01,2 et 3,"Classement des modèles, tableau détaillé, matrice des rangs",Variation comparable %,AEE,modèles identifiés,"2010-2025, tous modèles",3635,0,2025 / Renault Clio,0.115086,0.115086,Conforme
+D01,2 et 3,"Classement des modèles, tableau détaillé, matrice des rangs",Variation du rang,AEE,modèles identifiés,"2010-2025, tous modèles",5422,0,2025 / Renault Clio,0,0,Conforme
+D02,2,Classement des modèles filtré par énergie,Immatriculations classées,AEE,énergie = Électrique et hydrogène,2010-2025,850,0,2025 / Renault 5 E-Tech Electric,40836,40836,Conforme
+D02,2,Classement des modèles filtré par énergie,Part de marché,AEE,énergie = Électrique et hydrogène,2010-2025,850,0,2025 / Renault 5 E-Tech Electric,0.120049,0.120049,Conforme
+D02,2,Classement des modèles filtré par énergie,Rang modèle,AEE,énergie = Électrique et hydrogène,2010-2025,850,0,2025 / Renault 5 E-Tech Electric,1,1,Conforme
+D02,2,Classement des modèles filtré par énergie,Variation comparable %,AEE,énergie = Électrique et hydrogène,2010-2025,521,0,2025 / Renault 5 E-Tech Electric,3.091374,3.091374,Conforme
+D02,2,Classement des modèles filtré par énergie,Variation du rang,AEE,énergie = Électrique et hydrogène,2010-2025,615,0,2025 / Renault 5 E-Tech Electric,6,6,Conforme
+D03,2,Classement des modèles filtré par marque,Immatriculations classées,AEE,marque = Peugeot,2010-2025,245,0,2025 / Peugeot 208,86929,86929,Conforme
+D03,2,Classement des modèles filtré par marque,Part de marché,AEE,marque = Peugeot,2010-2025,245,0,2025 / Peugeot 208,0.050198,0.050198,Conforme
+D03,2,Classement des modèles filtré par marque,Rang modèle,AEE,marque = Peugeot,2010-2025,245,0,2025 / Peugeot 208,2,2,Conforme
+D03,2,Classement des modèles filtré par marque,Variation comparable %,AEE,marque = Peugeot,2010-2025,137,0,2025 / Peugeot 208,-0.151813,-0.151813,Conforme
+D03,2,Classement des modèles filtré par marque,Variation du rang,AEE,marque = Peugeot,2010-2025,216,0,2025 / Peugeot 208,0,0,Conforme
+D04,2,Contribution des marques à la variation du total,Contribution à la variation du marché,AEE,aucun,2011-2025,888,4.4e-16,2025 / Renault,0.62226,0.62226,Conforme
+D04,2,Contribution des marques à la variation du total,Variation modèles (volume),AEE,aucun,2011-2025,888,0,2025 / Renault,11329,11329,Conforme
+D05,2,Volume de l'année précédente et variation brute,Immatriculations modèles N-1,AEE,aucun,"2011-2025, toutes marques",948,0,2025 / Renault,299312,299312,Conforme
+D05,2,Volume de l'année précédente et variation brute,Variation modèles %,AEE,aucun,"2011-2025, toutes marques",888,2.2e-16,2025 / Renault,0.03785,0.03785,Conforme
+K01,2,Comparateur de deux modèles,Modèle A,AEE,"A = Renault Clio, B = Peugeot 208",2020-2025,6,0,2025,119322,119322,Conforme
+K01,2,Comparateur de deux modèles,Part modèle A,AEE,"A = Renault Clio, B = Peugeot 208",2020-2025,6,0,2025,0.068903,0.068903,Conforme
+K01,2,Comparateur de deux modèles,Rang modèle A,AEE,"A = Renault Clio, B = Peugeot 208",2020-2025,6,0,2025,1,1,Conforme
+K01,2,Comparateur de deux modèles,Modèle B,AEE,"A = Renault Clio, B = Peugeot 208",2020-2025,6,0,2025,86929,86929,Conforme
+K01,2,Comparateur de deux modèles,Part modèle B,AEE,"A = Renault Clio, B = Peugeot 208",2020-2025,6,0,2025,0.050198,0.050198,Conforme
+K01,2,Comparateur de deux modèles,Rang modèle B,AEE,"A = Renault Clio, B = Peugeot 208",2020-2025,6,0,2025,2,2,Conforme
+K01,2,Comparateur de deux modèles,Écart A - B,AEE,"A = Renault Clio, B = Peugeot 208",2020-2025,6,0,2025,32393,32393,Conforme
+K02,2,Comparateur de deux modèles,Modèle A,AEE,"A = Dacia Sandero, B = Citroën C3",2020-2025,6,0,2025,67786,67786,Conforme
+K02,2,Comparateur de deux modèles,Part modèle A,AEE,"A = Dacia Sandero, B = Citroën C3",2020-2025,6,0,2025,0.039143,0.039143,Conforme
+K02,2,Comparateur de deux modèles,Rang modèle A,AEE,"A = Dacia Sandero, B = Citroën C3",2020-2025,6,0,2025,3,3,Conforme
+K02,2,Comparateur de deux modèles,Modèle B,AEE,"A = Dacia Sandero, B = Citroën C3",2020-2025,6,0,2025,63774,63774,Conforme
+K02,2,Comparateur de deux modèles,Part modèle B,AEE,"A = Dacia Sandero, B = Citroën C3",2020-2025,6,0,2025,0.036827,0.036827,Conforme
+K02,2,Comparateur de deux modèles,Rang modèle B,AEE,"A = Dacia Sandero, B = Citroën C3",2020-2025,6,0,2025,4,4,Conforme
+K02,2,Comparateur de deux modèles,Écart A - B,AEE,"A = Dacia Sandero, B = Citroën C3",2020-2025,6,0,2025,4012,4012,Conforme
+K03,2,Comparateur de deux modèles,Modèle A,AEE,"A = Renault 5 E-Tech Electric, B = Tesla Model Y",2020-2025,2,0,2025,40836,40836,Conforme
+K03,2,Comparateur de deux modèles,Part modèle A,AEE,"A = Renault 5 E-Tech Electric, B = Tesla Model Y",2020-2025,2,0,2025,0.023581,0.023581,Conforme
+K03,2,Comparateur de deux modèles,Rang modèle A,AEE,"A = Renault 5 E-Tech Electric, B = Tesla Model Y",2020-2025,2,0,2025,7,7,Conforme
+K03,2,Comparateur de deux modèles,Modèle B,AEE,"A = Renault 5 E-Tech Electric, B = Tesla Model Y",2020-2025,5,0,2025,19232,19232,Conforme
+K03,2,Comparateur de deux modèles,Part modèle B,AEE,"A = Renault 5 E-Tech Electric, B = Tesla Model Y",2020-2025,5,0,2025,0.011106,0.011106,Conforme
+K03,2,Comparateur de deux modèles,Rang modèle B,AEE,"A = Renault 5 E-Tech Electric, B = Tesla Model Y",2020-2025,5,0,2025,17,17,Conforme
+K03,2,Comparateur de deux modèles,Écart A - B,AEE,"A = Renault 5 E-Tech Electric, B = Tesla Model Y",2020-2025,2,0,2025,21604,21604,Conforme
+H01,3,Avant et après 2020,Moyenne annuelle marché,"SDES, Rsvero et AEE",aucun,2011-2019 et 2020-2025,2,0,2020-2025,1702723.666667,1702723.666667,Conforme
+H01,3,Avant et après 2020,Part diesel,"SDES, Rsvero et AEE",aucun,2011-2019 et 2020-2025,2,0,2020-2025,0.159185,0.159185,Conforme
+H01,3,Avant et après 2020,Part hybride,"SDES, Rsvero et AEE",aucun,2011-2019 et 2020-2025,2,0,2020-2025,0.327296,0.327296,Conforme
+H01,3,Avant et après 2020,Part électrique,"SDES, Rsvero et AEE",aucun,2011-2019 et 2020-2025,2,0,2020-2025,0.138639,0.138639,Conforme
+H01,3,Avant et après 2020,Part du Top 10,"SDES, Rsvero et AEE",aucun,2011-2019 et 2020-2025,2,0,2020-2025,0.345097,0.345097,Conforme
+T01,4,Carte et classement des départements,Immatriculations marché,"SDES, Rsvero",101 départements,2011-2025,1515,0,2025 / Hauts-de-Seine,71838,71838,Conforme
+T01,4,Carte et classement des départements,Part électrique,"SDES, Rsvero",101 départements,2011-2025,1515,0,2025 / Hauts-de-Seine,0.308486,0.308486,Conforme
+T01,4,Carte et classement des départements,Variation part électrique (points),"SDES, Rsvero",101 départements,2011-2025,1414,1.1e-16,2025 / Hauts-de-Seine,10.450335,10.450335,Conforme
+T01,4,Carte et classement des départements,Rang départemental de la part électrique,"SDES, Rsvero",101 départements,2011-2025,1515,0,2025 / Hauts-de-Seine,1,1,Conforme
+T01,4,Carte et classement des départements,Part nationale du territoire,"SDES, Rsvero",101 départements,2011-2025,1515,8.7e-19,2025 / Hauts-de-Seine,0.043154,0.043154,Conforme
+T01,4,Carte et classement des départements,Écart à la part électrique nationale,"SDES, Rsvero",101 départements,2011-2025,1515,0,2025 / Hauts-de-Seine,10.952789,10.952789,Conforme
+T02,4,Classes de la carte,Classe de la carte,"SDES, Rsvero",101 départements,2019 et 2025,202,0,2025 / Hauts-de-Seine,5,5,Conforme
+T03,4,Bornes affichées dans la légende,Borne de classe,"SDES, Rsvero","101 départements, année = 2025",2025,5,0,1,0.169478,0.169478,Conforme
+T04,4,Motorisations par région,Part thermique,"SDES, Rsvero",année = 2025,2025,18,0,Provence-Alpes-Côte d'Azur,0.25335,0.25335,Conforme
+T04,4,Motorisations par région,Part hybride,"SDES, Rsvero",année = 2025,2025,18,0,Provence-Alpes-Côte d'Azur,0.472924,0.472924,Conforme
+T04,4,Motorisations par région,Part électrique,"SDES, Rsvero",année = 2025,2025,18,0,Provence-Alpes-Côte d'Azur,0.237255,0.237255,Conforme
+T05,4,"Motorisations par région, filtrées par acheteur",Part thermique,"SDES, Rsvero","année = 2025, acheteur = Personne physique",2025,18,0,Bretagne,0.245856,0.245856,Conforme
+T05,4,"Motorisations par région, filtrées par acheteur",Part hybride,"SDES, Rsvero","année = 2025, acheteur = Personne physique",2025,18,0,Bretagne,0.483827,0.483827,Conforme
+T05,4,"Motorisations par région, filtrées par acheteur",Part électrique,"SDES, Rsvero","année = 2025, acheteur = Personne physique",2025,18,0,Bretagne,0.211953,0.211953,Conforme
+T06,4,"Évolution des motorisations, filtrée par région",Part de la motorisation,"SDES, Rsvero",région = Bretagne,2011-2025,90,0,2025 / Électrique et hydrogène,0.201027,0.201027,Conforme
+T06,4,"Évolution des motorisations, filtrée par région",Immatriculations marché,"SDES, Rsvero",région = Bretagne,2011-2025,90,0,2025 / Électrique et hydrogène,13624,13624,Conforme
+T07,4,Répartition par type d'acheteur,Part du type d'acheteur,"SDES, Rsvero",aucun,2011-2025,41,0,2025 / Personne morale,0.53004,0.53004,Conforme
+T07,4,Répartition par type d'acheteur,Immatriculations marché,"SDES, Rsvero",aucun,2011-2025,41,0,2025 / Personne morale,882343,882343,Conforme
+T08,4,Part de l'électrique selon l'acheteur,"Part électrique, personnes physiques","SDES, Rsvero",aucun,2011-2025,15,0,2025,0.207936,0.207936,Conforme
+T08,4,Part de l'électrique selon l'acheteur,"Part électrique, personnes morales","SDES, Rsvero",aucun,2011-2025,15,0,2025,0.190997,0.190997,Conforme
+R01,modèle,Nombre de lignes chargées par table,Lignes,Gold,aucun,toutes,15,0,fait_immatriculations_geographiques,23518,23518,Conforme
+R02,modèle,Lignes sans correspondance dans la dimension,Lignes orphelines,Gold,aucun,toutes,12,0,fait_immatriculations_modeles vers dim_modele[id_modele],0,0,Conforme
