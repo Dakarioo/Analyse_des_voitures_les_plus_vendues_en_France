@@ -7,3 +7,7 @@ data/exports/powerbi/*.csv text eol=lf linguist-generated
 uv.lock linguist-generated
 powerbi/projet/** linguist-generated
 powerbi/carte/*.geojson linguist-generated
+*.webp binary
+site/public/data/*.json linguist-generated
+site/src/data/*.json linguist-generated
+site/package-lock.json linguist-generated

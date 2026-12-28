@@ -1,0 +1,94 @@
+{
+  "tables": 19,
+  "relations": [
+    {
+      "de": "fait_immatriculations_modeles",
+      "cle": "annee",
+      "vers": "dim_annee"
+    },
+    {
+      "de": "fait_immatriculations_geographiques",
+      "cle": "annee",
+      "vers": "dim_annee"
+    },
+    {
+      "de": "dim_date",
+      "cle": "annee",
+      "vers": "dim_annee"
+    },
+    {
+      "de": "fait_marche_mensuel",
+      "cle": "date",
+      "vers": "dim_date"
+    },
+    {
+      "de": "fait_immatriculations_modeles",
+      "cle": "id_marque",
+      "vers": "dim_marque"
+    },
+    {
+      "de": "fait_immatriculations_modeles",
+      "cle": "id_modele",
+      "vers": "dim_modele"
+    },
+    {
+      "de": "fait_immatriculations_modeles",
+      "cle": "id_motorisation",
+      "vers": "dim_motorisation"
+    },
+    {
+      "de": "fait_immatriculations_geographiques",
+      "cle": "id_motorisation",
+      "vers": "dim_motorisation"
+    },
+    {
+      "de": "fait_immatriculations_geographiques",
+      "cle": "id_geographie",
+      "vers": "dim_geographie"
+    },
+    {
+      "de": "fait_immatriculations_modeles",
+      "cle": "id_source",
+      "vers": "dim_source"
+    },
+    {
+      "de": "fait_immatriculations_geographiques",
+      "cle": "id_source",
+      "vers": "dim_source"
+    },
+    {
+      "de": "fait_marche_mensuel",
+      "cle": "id_source",
+      "vers": "dim_source"
+    }
+  ],
+  "mesures": 91,
+  "pages": [
+    "Vue d'ensemble",
+    "Modèles et constructeurs",
+    "Évolution historique",
+    "Motorisations et territoires",
+    "Méthode et limites"
+  ],
+  "comparaisons": 110,
+  "valeurs_controlees": 52995,
+  "octets_pbix": 1047561,
+  "dax": [
+    {
+      "nom": "Part de marché",
+      "code": "Part de marché =\nDIVIDE ( [Immatriculations modèles], [Total AEE] )"
+    },
+    {
+      "nom": "Variation comparable %",
+      "code": "Variation comparable % =\nIF (\n    SELECTEDVALUE ( dim_annee[rupture_perimetre] ) == FALSE (),\n    [Variation modèles %]\n)"
+    },
+    {
+      "nom": "Rang modèle",
+      "code": "Rang modèle =\nVAR Volume = [Immatriculations classées]\nRETURN\n    IF (\n        HASONEVALUE ( dim_modele[id_modele] ) && NOT ISBLANK ( Volume ),\n        CALCULATE (\n            RANKX (\n                FILTER ( ALL ( dim_modele ), dim_modele[gamme_identifiee] ),\n                [Immatriculations modèles],\n                Volume,\n                DESC,\n                SKIP\n            ),\n            REMOVEFILTERS ( dim_marque )\n        )\n    )"
+    },
+    {
+      "nom": "Cumul N-1 à période comparable",
+      "code": "Cumul N-1 à période comparable =\nVAR DernierMois =\n    CALCULATE (\n        MAX ( fait_marche_mensuel[date] ),\n        REMOVEFILTERS ( dim_date ),\n        REMOVEFILTERS ( dim_annee )\n    )\nVAR JoursPublies =\n    CALCULATETABLE (\n        VALUES ( dim_date[date] ),\n        KEEPFILTERS ( dim_date[date] <= EOMONTH ( DernierMois, 0 ) )\n    )\nVAR JoursCumules = DATESYTD ( TREATAS ( JoursPublies, dim_date[date] ) )\nRETURN\n    IF (\n        NOT ISBLANK ( [Immatriculations mensuelles] ),\n        CALCULATE (\n            [Immatriculations mensuelles],\n            REMOVEFILTERS ( dim_date ),\n            REMOVEFILTERS ( dim_annee ),\n            SAMEPERIODLASTYEAR ( JoursCumules )\n        )\n    )"
+    }
+  ]
+}

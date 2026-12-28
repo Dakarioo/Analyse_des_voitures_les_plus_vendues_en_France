@@ -1,0 +1,457 @@
+{
+  "sources_examinees": 11,
+  "fichiers_sources": 12,
+  "octets_sources": 1883766834,
+  "lignes_lues": 194069003,
+  "lignes_retenues": 17995621,
+  "lignes_rejetees": 1,
+  "tables_silver": 5,
+  "tables_gold": 15,
+  "lignes_gold": 53118,
+  "fichiers_exportes": 31,
+  "octets_exportes": 2564025,
+  "tables": {
+    "dim_annee": 17,
+    "dim_date": 6209,
+    "dim_geographie": 102,
+    "dim_marque": 112,
+    "dim_modele": 1037,
+    "dim_motorisation": 9,
+    "dim_source": 4,
+    "fait_immatriculations_geographiques": 23518,
+    "fait_immatriculations_modeles": 11347,
+    "fait_marche_mensuel": 203,
+    "indicateurs_marche": 16,
+    "indicateurs_marques": 1019,
+    "indicateurs_modeles": 6623,
+    "ref_controles_qualite": 28,
+    "ref_correspondance_modeles": 2874
+  },
+  "marques_declarees": 142,
+  "marques": 112,
+  "libelles": 2874,
+  "modeles": 1037,
+  "regles": 404,
+  "tests_etl": 152,
+  "tests_powerbi": 16,
+  "controles": [
+    {
+      "code": "S1",
+      "famille": "Structure",
+      "libelle": "Empreinte SHA-256 des fichiers Bronze",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "12 fichiers, altérés : aucun"
+    },
+    {
+      "code": "S2",
+      "famille": "Structure",
+      "libelle": "Colonnes et types des tables Silver",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "3 tables, non conformes : aucun"
+    },
+    {
+      "code": "S3",
+      "famille": "Structure",
+      "libelle": "Absence de valeur manquante dans les tables Silver",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "tables concernées : aucun"
+    },
+    {
+      "code": "S4",
+      "famille": "Structure",
+      "libelle": "Unicité du grain des tables Silver",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "tables concernées : aucun"
+    },
+    {
+      "code": "S5",
+      "famille": "Structure",
+      "libelle": "Absence d'identifiant répété dans les sources",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "0 doublon(s) sur 17995621 lignes retenues"
+    },
+    {
+      "code": "S6",
+      "famille": "Structure",
+      "libelle": "Lecture de tous les documents",
+      "niveau": "Alerte",
+      "statut": "Réussi",
+      "mesure": "0 document(s) en quarantaine"
+    },
+    {
+      "code": "M1",
+      "famille": "Métier",
+      "libelle": "Volumes entiers et strictement positifs",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "tables concernées : aucun"
+    },
+    {
+      "code": "M2",
+      "famille": "Métier",
+      "libelle": "Conservation : volume extrait = volume Silver + volume rejeté",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "écarts : aucun ; 1 ligne(s) rejetée(s)"
+    },
+    {
+      "code": "M3",
+      "famille": "Métier",
+      "libelle": "Volume dont le modèle vient d'une règle explicite",
+      "niveau": "Alerte",
+      "statut": "Réussi",
+      "mesure": "96,48 % (seuil 90 %)"
+    },
+    {
+      "code": "M4",
+      "famille": "Métier",
+      "libelle": "Volume sans nom de modèle dans la source",
+      "niveau": "Alerte",
+      "statut": "Réussi",
+      "mesure": "0,0012 % (seuil 0,1 %)"
+    },
+    {
+      "code": "M5",
+      "famille": "Métier",
+      "libelle": "Noms de modèles uniques sans tenir compte de la casse",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "1037 modèles"
+    },
+    {
+      "code": "H1",
+      "famille": "Historique",
+      "libelle": "Présence de toutes les années demandées",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "2010-2025, absentes : aucun"
+    },
+    {
+      "code": "H2",
+      "famille": "Historique",
+      "libelle": "Continuité de la série mensuelle depuis janvier",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "203 mois, années incomplètes à tort : aucun"
+    },
+    {
+      "code": "H3",
+      "famille": "Historique",
+      "libelle": "Évolution annuelle du marché dans les limites fixées",
+      "niveau": "Alerte",
+      "statut": "Réussi",
+      "mesure": "extrêmes : -25,01 % et +15,24 %"
+    },
+    {
+      "code": "H4",
+      "famille": "Historique",
+      "libelle": "Absence d'effondrement d'une marque d'une année à l'autre",
+      "niveau": "Alerte",
+      "statut": "Échoué",
+      "mesure": "Chevrolet 2015 (4808 puis 307), Smart 2020 (10295 puis 1694), Lynk & Co 2024 (3307 puis 519), Land Rover 2025 (11000 puis 818)"
+    },
+    {
+      "code": "H5",
+      "famille": "Historique",
+      "libelle": "Données par modèle définitives pour toutes les années",
+      "niveau": "Alerte",
+      "statut": "Échoué",
+      "mesure": "provisoires : 2025"
+    },
+    {
+      "code": "A1",
+      "famille": "Agrégats",
+      "libelle": "Somme des mois = total annuel du SDES",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "écart maximal 0,0000 %"
+    },
+    {
+      "code": "A2",
+      "famille": "Agrégats",
+      "libelle": "Total AEE à moins de 10 % du total SDES",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "de -2,41 % à +5,19 %"
+    },
+    {
+      "code": "A3",
+      "famille": "Agrégats",
+      "libelle": "Total AEE à moins de 5 % du total SDES",
+      "niveau": "Alerte",
+      "statut": "Échoué",
+      "mesure": "dépassements : 2016 (+5,19 %)"
+    },
+    {
+      "code": "A4",
+      "famille": "Agrégats",
+      "libelle": "Périmètre AEE stable d'une année à l'autre",
+      "niveau": "Alerte",
+      "statut": "Échoué",
+      "mesure": "ruptures : 2012, 2015, 2016, 2019, 2020"
+    },
+    {
+      "code": "A5",
+      "famille": "Agrégats",
+      "libelle": "Répartition par énergie de l'AEE proche de celle du SDES",
+      "niveau": "Alerte",
+      "statut": "Réussi",
+      "mesure": "écart maximal 1,92 points (Diesel, 2018)"
+    },
+    {
+      "code": "A6",
+      "famille": "Agrégats",
+      "libelle": "Volumes de Peugeot, Citroën et Renault-Dacia face au tableau Insee",
+      "niveau": "Alerte",
+      "statut": "Réussi",
+      "mesure": "12 comparaisons, écart maximal -3,46 % (Peugeot, 2011)"
+    },
+    {
+      "code": "G1",
+      "famille": "Gold",
+      "libelle": "Unicité des clés primaires",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "15 tables, en défaut : aucun"
+    },
+    {
+      "code": "G2",
+      "famille": "Gold",
+      "libelle": "Intégrité des clés étrangères",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "18 relations, orphelines : aucun"
+    },
+    {
+      "code": "G3",
+      "famille": "Gold",
+      "libelle": "Totaux des faits égaux à ceux de Silver",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "tables en écart : aucun"
+    },
+    {
+      "code": "G4",
+      "famille": "Gold",
+      "libelle": "Parts de marché totalisant 100 % chaque année",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "tables en défaut : aucun"
+    },
+    {
+      "code": "G5",
+      "famille": "Gold",
+      "libelle": "Rangs annuels commençant à 1 et sans dépassement",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "0 année(s) en défaut"
+    },
+    {
+      "code": "G6",
+      "famille": "Gold",
+      "libelle": "Marque du fait identique à celle du modèle",
+      "niveau": "Critique",
+      "statut": "Réussi",
+      "mesure": "0 ligne(s) en défaut"
+    }
+  ],
+  "libelles_exemples": {
+    "Toyota Yaris": {
+      "libelles": 6,
+      "volume": 514704,
+      "exemples": [
+        {
+          "marque": "TOYOTA",
+          "libelle": "TOYOTA YARIS",
+          "regle": "TOYOTA-03",
+          "volume": 213238
+        },
+        {
+          "marque": "TOYOTA",
+          "libelle": "YARIS",
+          "regle": "TOYOTA-03",
+          "volume": 164363
+        },
+        {
+          "marque": "TOYOTA",
+          "libelle": "YARIS HYBRID",
+          "regle": "TOYOTA-03",
+          "volume": 99616
+        },
+        {
+          "marque": "TOYOTA",
+          "libelle": "TOYOTA YARIS HYBRID",
+          "regle": "TOYOTA-03",
+          "volume": 37468
+        },
+        {
+          "marque": "TOYOTA",
+          "libelle": "TOYOTA YARIS GRMN",
+          "regle": "TOYOTA-03",
+          "volume": 15
+        },
+        {
+          "marque": "TOYOTA",
+          "libelle": "YARIS GRMN",
+          "regle": "TOYOTA-03",
+          "volume": 4
+        }
+      ]
+    },
+    "Renault Clio": {
+      "libelles": 2,
+      "volume": 2062342,
+      "exemples": [
+        {
+          "marque": "RENAULT",
+          "libelle": "CLIO",
+          "regle": "RENAULT-09",
+          "volume": 1973434
+        },
+        {
+          "marque": "RENAULT",
+          "libelle": "CLIO E-TECH HYBRID",
+          "regle": "RENAULT-09",
+          "volume": 88908
+        }
+      ]
+    },
+    "Audi A3": {
+      "libelles": 23,
+      "volume": 188882,
+      "exemples": [
+        {
+          "marque": "AUDI",
+          "libelle": "A3 SPORTBACK",
+          "regle": "AUDI-07",
+          "volume": 101652
+        },
+        {
+          "marque": "AUDI",
+          "libelle": "A3",
+          "regle": "AUDI-07",
+          "volume": 43584
+        },
+        {
+          "marque": "AUDI",
+          "libelle": "A3 LIMOUSINE",
+          "regle": "AUDI-07",
+          "volume": 12271
+        },
+        {
+          "marque": "AUDI",
+          "libelle": "A3 40 TFSIE",
+          "regle": "AUDI-07",
+          "volume": 7706
+        },
+        {
+          "marque": "AUDI",
+          "libelle": "A3 CABRIOLET",
+          "regle": "AUDI-07",
+          "volume": 6548
+        },
+        {
+          "marque": "AUDI",
+          "libelle": "A3 SPORTBACK PHEV 150",
+          "regle": "AUDI-07",
+          "volume": 3591
+        }
+      ]
+    },
+    "DS 7": {
+      "libelles": 2,
+      "volume": 77596,
+      "exemples": [
+        {
+          "marque": "DS",
+          "libelle": "DS 7 CROSSBACK",
+          "regle": "DS-06",
+          "volume": 57214
+        },
+        {
+          "marque": "DS",
+          "libelle": "DS7",
+          "regle": "DS-06",
+          "volume": 20382
+        }
+      ]
+    },
+    "BMW Série 1": {
+      "libelles": 42,
+      "volume": 175825,
+      "exemples": [
+        {
+          "marque": "BMW",
+          "libelle": "SERIE 1",
+          "regle": "BMW-06",
+          "volume": 58989
+        },
+        {
+          "marque": "BMW",
+          "libelle": "114D",
+          "regle": "BMW-08",
+          "volume": 12118
+        },
+        {
+          "marque": "BMW",
+          "libelle": "118i",
+          "regle": "BMW-08",
+          "volume": 10465
+        },
+        {
+          "marque": "BMW",
+          "libelle": "118D",
+          "regle": "BMW-08",
+          "volume": 10353
+        },
+        {
+          "marque": "BMW",
+          "libelle": "116D",
+          "regle": "BMW-08",
+          "volume": 9977
+        },
+        {
+          "marque": "BMW",
+          "libelle": "118I",
+          "regle": "BMW-08",
+          "volume": 9608
+        }
+      ]
+    }
+  },
+  "code": [
+    {
+      "fichier": "src/extraction/aee.py",
+      "nom": "extract",
+      "debut": 48,
+      "fin": 63,
+      "code": "def extract(archive: Path, first_year: int, last_year: int, status: str) -> AeeExtract:\n    \"\"\"Aggregate the French rows of the requested years and publication status.\n\n    Provisional and final figures of a year may share an archive. Selecting one status is\n    what prevents counting every car twice.\n    \"\"\"\n    with zipfile.ZipFile(archive) as bundle:\n        members = [n for n in bundle.namelist() if n.lower().endswith(\".csv\")]\n        if len(members) != 1:\n            raise SchemaError(f\"{archive.name} : un seul CSV attendu, {len(members)} trouvé(s)\")\n        with bundle.open(members[0]) as header:\n            names = header.readline().decode(\"utf-8-sig\").strip().replace('\"', \"\").split(\";\")\n        if missing := {\"ID\", \"MS\", VOLUME, *KEYS} - set(names):\n            raise SchemaError(f\"{archive.name} : colonnes absentes {sorted(missing)}\")\n        with bundle.open(members[0]) as stream:\n            return _aggregate(_reader(stream), first_year, last_year, status)"
+    },
+    {
+      "fichier": "src/transformation/labels.py",
+      "nom": "Models.match",
+      "debut": 103,
+      "fin": 117,
+      "code": "def match(self, brand: str, brand_label: object, label: object, year: int) -> Match:\n    \"\"\"`brand` is the normalised make, `brand_label` the one written in the source.\"\"\"\n    name = clean(label)\n    if BLANKS.fullmatch(name):\n        return Match(UNKNOWN_MODEL, EMPTY)\n    # \"TOYOTA YARIS\" and \"YARIS\" are the same label: the repeated make goes first.\n    for prefix in {clean(brand), clean(brand).replace(\" & \", \"&\"), clean(brand_label)}:\n        if prefix and name.startswith(f\"{prefix} \"):\n            name = name.removeprefix(f\"{prefix} \")\n            break\n    for rule in self._rules.get(brand, []):\n        if rule.applies(name, year):\n            found = rule.pattern.search(name)\n            return Match(found.expand(rule.value) if found else rule.value, rule.id)\n    return Match(tidy(name), TIDIED)"
+    },
+    {
+      "fichier": "src/transformation/periods.py",
+      "nom": "add_up",
+      "debut": 82,
+      "fin": 96,
+      "code": "def add_up(measures: Iterable[Measure]) -> Measure:\n    \"\"\"Add adjacent periods of one year. Overlaps, gaps and mixed scopes are refused.\"\"\"\n    ordered = sorted(measures, key=lambda m: m.period)\n    if not ordered:\n        raise IncompatiblePeriods(\"Aucune mesure à additionner\")\n    total = ordered[0]\n    for item in ordered[1:]:\n        _require_same_scope(total, item)\n        if total.period.overlaps(item.period):\n            raise IncompatiblePeriods(f\"Double comptage : {total.period} et {item.period}\")\n        if item.period.first != total.period.last + 1:\n            raise IncompatiblePeriods(f\"Mois manquant entre {total.period} et {item.period}\")\n        period = Period(total.period.year, total.period.first, item.period.last)\n        total = Measure(period, total.volume + item.volume, total.scope, derived=True)\n    return total"
+    },
+    {
+      "fichier": "src/validation/checks.py",
+      "nom": "require",
+      "debut": 90,
+      "fin": 95,
+      "code": "def require(checks: list[Check]) -> None:\n    \"\"\"Raise when a critical check failed.\"\"\"\n    failed = [c for c in checks if c.niveau == CRITICAL and c.statut == FAILED]\n    if failed:\n        details = \" ; \".join(f\"{c.controle} {c.libelle} ({c.mesure})\" for c in failed)\n        raise QualityError(f\"{len(failed)} contrôle(s) critique(s) en échec : {details}\")"
+    }
+  ]
+}

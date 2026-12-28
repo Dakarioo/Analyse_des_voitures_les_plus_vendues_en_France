@@ -1,0 +1,231 @@
+{
+  "donnees_au": "2026-12-28",
+  "premiere_annee": 2011,
+  "derniere_annee": 2025,
+  "perimetre": {
+    "ruptures": [
+      2012,
+      2015,
+      2016,
+      2019,
+      2020
+    ],
+    "ecart_min_pct": 3.7293,
+    "ecart_max_pct": 4.0501
+  },
+  "marche": {
+    "volume": 1664674,
+    "volume_2019": 2258277,
+    "variation_2019_pct": -26.2857,
+    "variation_un_an_pct": -5.1558,
+    "moyenne_avant": 2049741,
+    "moyenne_apres": 1702724,
+    "variation_moyennes_pct": -16.9298,
+    "chute_2020": -564747,
+    "chute_2020_pct": -25.0079,
+    "rebond_2023_pct": 15.2444
+  },
+  "recent": {
+    "annee": 2026,
+    "dernier_mois": "novembre",
+    "mois_publies": 11,
+    "cumul": 1558310,
+    "cumul_precedent": 1485470,
+    "variation_pct": 4.9035,
+    "mois_en_hausse": 8,
+    "mois_en_baisse": [
+      "janvier",
+      "février",
+      "avril"
+    ]
+  },
+  "modeles": {
+    "premiers": [
+      {
+        "annee": 2011,
+        "modele": "Renault Clio",
+        "part_pct": 6.7637
+      },
+      {
+        "annee": 2012,
+        "modele": "Renault Clio",
+        "part_pct": 6.268
+      },
+      {
+        "annee": 2013,
+        "modele": "Renault Clio",
+        "part_pct": 6.9008
+      },
+      {
+        "annee": 2014,
+        "modele": "Renault Clio",
+        "part_pct": 6.5359
+      },
+      {
+        "annee": 2015,
+        "modele": "Renault Clio",
+        "part_pct": 6.4306
+      },
+      {
+        "annee": 2016,
+        "modele": "Renault Clio",
+        "part_pct": 6.9856
+      },
+      {
+        "annee": 2017,
+        "modele": "Renault Clio",
+        "part_pct": 6.8625
+      },
+      {
+        "annee": 2018,
+        "modele": "Renault Clio",
+        "part_pct": 6.7732
+      },
+      {
+        "annee": 2019,
+        "modele": "Renault Clio",
+        "part_pct": 6.7319
+      },
+      {
+        "annee": 2020,
+        "modele": "Renault Clio",
+        "part_pct": 6.7425
+      },
+      {
+        "annee": 2021,
+        "modele": "Peugeot 208",
+        "part_pct": 5.9334
+      },
+      {
+        "annee": 2022,
+        "modele": "Peugeot 208",
+        "part_pct": 6.3753
+      },
+      {
+        "annee": 2023,
+        "modele": "Renault Clio",
+        "part_pct": 6.1342
+      },
+      {
+        "annee": 2024,
+        "modele": "Renault Clio",
+        "part_pct": 5.8775
+      },
+      {
+        "annee": 2025,
+        "modele": "Renault Clio",
+        "part_pct": 6.8903
+      }
+    ],
+    "annees_en_tete": 13,
+    "clio": {
+      "volume": 119322,
+      "part_pct": 6.8903,
+      "rang": 1,
+      "rang_precedent": 1,
+      "volume_precedent": 107007
+    },
+    "peugeot_208": {
+      "volume": 86929,
+      "part_pct": 5.0198,
+      "rang": 2,
+      "rang_precedent": 2,
+      "volume_precedent": 102488
+    },
+    "renault_5": {
+      "volume": 40836,
+      "part_pct": 2.3581,
+      "rang": 7,
+      "rang_precedent": 48,
+      "volume_precedent": 9981,
+      "part_des_electriques_pct": 12.0049
+    },
+    "part_dix_premiers_pct": {
+      "2011": 34.4677,
+      "2025": 34.1527
+    }
+  },
+  "marques": {
+    "renault": {
+      "debut_pct": 20.4894,
+      "fin_pct": 17.9381
+    },
+    "peugeot": {
+      "debut_pct": 16.4314,
+      "fin_pct": 13.8778
+    },
+    "citroen": {
+      "debut_pct": 14.5486,
+      "fin_pct": 7.1719
+    },
+    "dacia": {
+      "debut_pct": 4.0734,
+      "fin_pct": 8.5579
+    },
+    "dacia_devant_depuis": 2023
+  },
+  "energies": {
+    "hybrides_pct": 50.0608,
+    "hybrides_2019_pct": 5.6757,
+    "non_rechargeables_pct": 43.4671,
+    "rechargeables_pct": 6.5937,
+    "diesel_debut_pct": 72.012,
+    "diesel_fin_pct": 5.7524,
+    "diesel_thermique_pct": 4.7927,
+    "electrique_pct": 19.8958,
+    "electrique_2019_pct": 1.9319,
+    "electriques": 331200
+  },
+  "territoires": {
+    "premiers": [
+      {
+        "code": "92",
+        "nom": "Hauts-de-Seine",
+        "part_pct": 30.8486,
+        "personnes_morales_pct": 81.3177
+      },
+      {
+        "code": "93",
+        "nom": "Seine-Saint-Denis",
+        "part_pct": 26.9152,
+        "personnes_morales_pct": 69.0213
+      },
+      {
+        "code": "82",
+        "nom": "Tarn-et-Garonne",
+        "part_pct": 26.5939,
+        "personnes_morales_pct": 40.5895
+      }
+    ],
+    "derniers": [
+      {
+        "code": "976",
+        "nom": "Mayotte",
+        "part_pct": 2.3256,
+        "personnes_morales_pct": 55.2874
+      },
+      {
+        "code": "973",
+        "nom": "Guyane",
+        "part_pct": 2.4917,
+        "personnes_morales_pct": 48.3389
+      }
+    ],
+    "paris": {
+      "code": "75",
+      "nom": "Paris",
+      "part_pct": 12.7778,
+      "personnes_morales_pct": 92.2011
+    },
+    "metropole_pct": 20.3736,
+    "outre_mer_pct": 6.8169
+  },
+  "acheteurs": {
+    "morales_du_marche_pct": 53.004,
+    "morales_du_marche_debut_pct": 39.4911,
+    "electrique_morales_pct": 19.0997,
+    "electrique_morales_2024_pct": 12.0172,
+    "electrique_physiques_pct": 20.7936,
+    "electrique_physiques_2024_pct": 22.1986
+  }
+}
