@@ -52,7 +52,7 @@ Les dix premiers modèles réunissent 34,2 % des immatriculations en 2025, contr
 
 ### 6. Dacia double sa part, Citroën perd la moitié de la sienne
 
-Dacia passe de 4,1 % en 2011 à 8,6 % en 2025, et Citroën de 14,6 % à 7,2 %. Dacia devance Citroën depuis 2023. Renault et Peugeot gardent les deux premières places, mais leur part cumulée recule de 36,9 % à 31,8 %. Toyota passe de la neuvième à la cinquième place.
+Dacia passe de 4,1 % en 2011 à 8,6 % en 2025, et Citroën de 14,5 % à 7,2 %. Dacia devance Citroën depuis 2023. Renault et Peugeot gardent les deux premières places, mais leur part cumulée recule de 36,9 % à 31,8 %. Toyota passe de la neuvième à la cinquième place.
 
 | Période | Source | Limite |
 |---|---|---|

@@ -132,7 +132,7 @@ Toutes viennent du fichier PBIX ouvert dans Power BI Desktop. Elles ont été re
 - Le marché compte 1 664 674 immatriculations en 2025, soit 26,3 % de moins qu'en 2019.
 - De janvier à novembre 2026, il progresse de 4,9 % à période égale.
 - La Renault Clio est première treize années sur quinze, avec 6,89 % du total en 2025.
-- Dacia passe de 4,1 à 8,6 % du total entre 2011 et 2025, Citroën de 14,6 à 7,2 %.
+- Dacia passe de 4,1 à 8,6 % du total entre 2011 et 2025, Citroën de 14,5 à 7,2 %.
 - Le diesel passe de 72,0 à 5,8 %, les hybrides atteignent 50,1 % et l'électrique 19,9 %.
 - La hausse de l'électrique en 2025 vient des personnes morales. Sa part recule chez les particuliers.
 
